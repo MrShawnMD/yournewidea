@@ -21,7 +21,7 @@ header .sub{color:#b7c9bf;font-size:13px;margin-top:4px;display:flex;gap:10px;al
 .tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
 .tile .k{font-size:12px;color:var(--mute);font-weight:600}
 .tile .v{font-family:'Bricolage Grotesque',sans-serif;font-size:24px;margin-top:2px}
-.games{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:18px}
 .game{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:13px}
 .game .sc{display:flex;justify-content:space-between;font-weight:700;font-size:15px;margin:2px 0}
 .game .st{color:var(--mute);font-size:12px}
@@ -71,23 +71,30 @@ h2{font-family:'Bricolage Grotesque',sans-serif;font-size:20px;margin:22px 0 10p
 const GAMES={
   '401873084':{label:'ATL @ MIN'},
   '401873085':{label:'BAL @ HOU'},
-  '401873090':{label:'TEN @ JAX'}
+  '401873090':{label:'TEN @ JAX'},
+  '401873091':{label:'SEA @ SF · 4:25 PM'},
+  '401873094':{label:'CAR @ TB · Mon 8:15 PM'}
 };
 // pre = pregame chance from the app; sd = typical full-game spread for that stat
 const LEGS={
   bijan70:   {game:'401873084',player:'Bijan Robinson',stat:'rushYds',target:70,pre:.59,sd:30,label:'Bijan Robinson: 70+ rushing yards'},
   hill15:    {game:'401873085',player:'Justice Hill',  stat:'rushYds',target:15,pre:.46,sd:14,label:'Justice Hill: 15+ rushing yards'},
-  pollard40: {game:'401873090',player:'Tony Pollard',  stat:'rushYds',target:40,pre:.68,sd:22,label:'Tony Pollard: 40+ rushing yards'}
+  pollard40: {game:'401873090',player:'Tony Pollard',  stat:'rushYds',target:40,pre:.68,sd:22,label:'Tony Pollard: 40+ rushing yards'},
+  price15:   {game:'401873091',player:'Jadarian Price', stat:'rushYds',target:15,pre:.72,sd:16,label:'Jadarian Price: 15+ rushing yards'},
+  hubbard60: {game:'401873094',player:'Chuba Hubbard',  stat:'rushYds',target:60,pre:.56,sd:26,label:'Chuba Hubbard: 60+ rushing yards'},
+  seaUnder:  {game:'401873091',player:'SEA @ SF',       stat:'under',  target:43.5,pre:.60,sd:13.5,label:'Seahawks–49ers: UNDER 43.5 total points'}
 };
 const SINGLES=[
   {leg:'bijan70',cost:100,pays:164.76},
   {leg:'hill15',cost:100,pays:209.47},
-  {leg:'pollard40',cost:100,pays:143.83}
+  {leg:'pollard40',cost:100,pays:143.83},
+  {leg:'seaUnder',cost:100,pays:162.12}
 ];
 const COMBOS=[
-  {name:'3-pick combo',cost:99.99,pays:555.86,legs:['bijan70','hill15','pollard40']}
+  {name:'3-pick combo',cost:99.99,pays:555.86,legs:['bijan70','hill15','pollard40']},
+  {name:'3-pick combo (Price / Pollard / Hubbard)',cost:100,pays:333,legs:['price15','pollard40','hubbard60']}
 ];
-const UNIT={rec:'catches',rushYds:'rush yds',recYds:'rec yds',rushAtt:'carries',td:'TD'};
+const UNIT={under:'pts',rec:'catches',rushYds:'rush yds',recYds:'rec yds',rushAtt:'carries',td:'TD'};
 
 const norm=s=>s.toLowerCase().replace(/[.'’]/g,'').replace(/\b(jr|sr|ii|iii|iv|v)\b/g,'').replace(/\s+/g,' ').trim();
 function erf(x){const t=1/(1+.3275911*Math.abs(x));const y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x);return x>=0?y:-y}
@@ -114,6 +121,11 @@ function legStatus(id){
   const L=LEGS[id];
   if(L.unknown)return{cur:null,p:L.pre,state:'pre',unknown:true};
   const g=STATE.games[L.game];const pl=STATE.players[L.game+'|'+norm(L.player)]||{};
+  if(L.stat==='under'){const cur=g?(+g.homeScore||0)+(+g.awayScore||0):0;const f=remaining(g);const st=g?g.state:'pre';
+    if(cur>L.target)return{cur,p:0,state:'lost'};
+    if(st==='post'||f===0)return{cur,p:1,state:'hit'};
+    const mean=L.target-L.sd*invPhi(L.pre);const p=Phi((L.target-cur-mean*f)/(L.sd*Math.sqrt(f)));
+    return{cur,p:Math.min(.999,Math.max(.001,p)),state:st==='in'?'live':'pre'}}
   const cur=L.stat==='td'?(pl.td||0):(pl[L.stat]||0);
   const f=remaining(g);const st=g?g.state:'pre';
   if(cur>=L.target)return{cur,p:1,state:'hit'};
@@ -133,8 +145,8 @@ function legHTML(id,small){
   let viz;
   if(L.stat==='td'){viz=`<div class="tds" data-tip="${L.player}: ${S.cur} touchdown${S.cur==1?'':'s'}"><span class="${S.cur>=1?'on':''}"></span><span style="border:0;width:auto;height:auto;font-size:13px;color:var(--ink2)">${S.cur} TD</span></div>`}
   else{const max=Math.max(L.target*1.35,S.cur*1.05);const w=Math.min(100,S.cur/max*100),tp=L.target/max*100;
-    viz=`<div class="bar" data-tip="${L.player}: ${S.cur} ${UNIT[L.stat]} of ${L.target} needed"><div class="f" style="width:${w}%;background:${S.state==='hit'?'var(--hit)':S.state==='lost'?'#b9c2bd':'var(--fill)'}"></div><div class="t" style="left:${tp}%"></div><div class="tl" style="left:${tp}%">${L.target}</div></div>`}
-  return `<div class="leg"><div class="row"><span class="nm">${L.label}${pill(S.state)}</span><span class="val">${L.stat==='td'?'':S.cur+' / '+L.target+' '+UNIT[L.stat]}</span></div>${viz}${small?`<div class="legpct">Chance: ${pct(S.p)}</div>`:''}</div>`;
+    viz=`<div class="bar" data-tip="${L.stat==='under'?L.player+': '+S.cur+' total points, must stay under '+L.target:L.player+': '+S.cur+' '+UNIT[L.stat]+' of '+L.target+' needed'}"><div class="f" style="width:${w}%;background:${S.state==='hit'?'var(--hit)':S.state==='lost'?'#b9c2bd':'var(--fill)'}"></div><div class="t" style="left:${tp}%"></div><div class="tl" style="left:${tp}%">${L.target}</div></div>`}
+  return `<div class="leg"><div class="row"><span class="nm">${L.label}${pill(S.state)}</span><span class="val">${L.stat==='td'?'':L.stat==='under'?S.cur+' pts scored · line '+L.target:S.cur+' / '+L.target+' '+UNIT[L.stat]}</span></div>${viz}${small?`<div class="legpct">Chance: ${pct(S.p)}</div>`:''}</div>`;
 }
 
 function render(){
