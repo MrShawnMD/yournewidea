@@ -1,0 +1,569 @@
+<title>Coordinator Board</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* Layout: sticky section nav, then this week's reads, a matchup lab, the league hole map,
+   the deviation table and a player band explorer. Single committed dark board. */
+:root{
+  --bg:#0d1013; --surface:#14181c; --surface-2:#1a2026; --line:#242c33; --line-soft:#1d242a;
+  --fg:#e9edf0; --dim:#919ca5; --faint:#626d76;
+  --gold:#d9a23b; --sage:#6fa88a; --rose:#d9736b; --ice:#7d9cc0;
+  --f-disp:'Archivo',system-ui,sans-serif; --f-body:'Inter',system-ui,sans-serif; --f-mono:'IBM Plex Mono',ui-monospace,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1140px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
+h1,h2,h3,h4{font-family:var(--f-disp);margin:0;text-wrap:balance;line-height:1.15}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:#121a1d}
+
+header{border-bottom:1px solid var(--line);background:linear-gradient(180deg,#121a1d,var(--bg))}
+header .wrap{padding-block:30px 24px}
+.kicker{font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+h1{font-size:clamp(28px,6vw,42px);font-weight:800;letter-spacing:-.02em;margin-top:8px}
+.sub{color:var(--dim);max-width:66ch;margin-top:10px;font-size:14px}
+.method{margin-top:18px;border-left:2px solid var(--line);padding:2px 0 2px 14px;font-size:13px;color:var(--faint);max-width:76ch}
+.method b{color:var(--dim);font-weight:600}
+.stats{display:flex;gap:22px;flex-wrap:wrap;margin-top:18px;font-family:var(--f-mono);font-size:12px;color:var(--faint)}
+.stats b{display:block;font-family:var(--f-disp);font-size:19px;color:var(--fg);font-weight:700}
+
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:rgba(13,16,19,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding-block:9px}
+nav a{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--faint);text-decoration:none;padding:5px 10px;border-radius:3px;white-space:nowrap;border:1px solid transparent}
+nav a:hover,nav a:focus-visible{color:var(--fg);border-color:var(--line);background:var(--surface)}
+
+section{padding-block:34px;border-bottom:1px solid var(--line-soft);scroll-margin-top:60px}
+h2{font-size:20px;font-weight:700;letter-spacing:-.01em}
+.sec-note{color:var(--faint);font-size:13px;margin:6px 0 18px;max-width:74ch}
+
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:4px;background:var(--surface)}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:0}
+th{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--faint);text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap;font-weight:500}
+th.sortable{cursor:pointer;user-select:none}
+th.sortable:hover{color:var(--fg)}
+td{padding:9px 10px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+tr:last-child td{border-bottom:none}
+td.n,th.n{font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tm{font-family:var(--f-disp);font-weight:700}
+
+.rk{font-family:var(--f-mono);font-size:10.5px;padding:1px 5px;border-radius:3px;border:1px solid var(--line);color:var(--faint)}
+.rk.soft{border-color:rgba(217,115,107,.45);color:var(--rose);background:rgba(217,115,107,.1)}
+.rk.mid{border-color:var(--line);color:var(--dim)}
+.rk.hard{border-color:rgba(111,168,138,.35);color:var(--sage);background:rgba(111,168,138,.08)}
+
+.chip{display:inline-flex;align-items:center;gap:5px;font-family:var(--f-mono);font-size:11px;padding:3px 7px;border-radius:3px;border:1px solid var(--line);color:var(--dim);background:var(--surface-2);white-space:nowrap}
+.chip.gold{border-color:rgba(217,162,59,.4);color:var(--gold);background:rgba(217,162,59,.09)}
+.chip.out{border-color:rgba(217,115,107,.4);color:var(--rose);background:rgba(217,115,107,.09)}
+.sell{display:inline-block;font-family:var(--f-mono);font-size:10.5px;padding:2px 6px;border-radius:3px;background:rgba(217,162,59,.12);color:var(--gold);border:1px solid rgba(217,162,59,.3);white-space:nowrap}
+.num{font-family:var(--f-mono);font-weight:600;color:var(--fg)}
+.note-s{font-size:12px;color:var(--dim)}
+
+/* game cards */
+.game{border-top:1px solid var(--line);padding-block:24px}
+.game:first-child{border-top:none}
+.ghead{display:flex;align-items:center;gap:13px;flex-wrap:wrap;justify-content:space-between}
+h3{font-size:clamp(18px,4vw,22px);font-weight:800;letter-spacing:-.015em}
+.gmeta{font-family:var(--f-mono);font-size:12px;color:var(--faint);display:flex;gap:13px;flex-wrap:wrap}
+.gmeta .odds{color:var(--fg)}
+.sides{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.side{background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:13px 14px;min-width:0}
+.side h4{font-size:13.5px;font-weight:700;margin-bottom:3px}
+.side .tend{font-family:var(--f-mono);font-size:11.5px;color:var(--faint);margin-bottom:4px}
+.read{font-size:12.5px;color:var(--gold);font-family:var(--f-mono);margin-bottom:10px}
+.hole{border-top:1px dashed var(--line-soft);padding-top:9px;margin-top:9px}
+.hole:first-of-type{border-top:none;padding-top:0;margin-top:0}
+.hole .hl{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+.hole .hn{font-family:var(--f-disp);font-weight:600;font-size:13px}
+.hole .ha{font-family:var(--f-mono);font-size:11.5px;color:var(--faint)}
+.hole .ben{margin-top:5px;font-size:12.5px}
+.hole .ben b{font-family:var(--f-disp);font-weight:600}
+.wx-fc{font-family:var(--f-mono);font-size:12px;color:var(--dim)}
+.wx-row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline;border-top:1px solid var(--line-soft);padding:9px 0}
+.wx-row:first-child{border-top:none}
+.dn{color:var(--rose)} .up{color:var(--sage)}
+.empty{color:var(--faint);font-size:12.5px;font-style:normal}
+
+/* lab */
+.labctl{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin-bottom:16px}
+label{display:block;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--faint);margin-bottom:5px}
+select,input[type=search]{font-family:var(--f-body);font-size:14px;background:var(--surface-2);color:var(--fg);border:1px solid var(--line);border-radius:3px;padding:8px 10px;min-width:140px}
+select:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.swap{font-family:var(--f-mono);font-size:12px;background:var(--surface-2);color:var(--dim);border:1px solid var(--line);border-radius:3px;padding:9px 12px;cursor:pointer}
+.swap:hover{color:var(--fg);border-color:var(--gold)}
+
+.bandtbl td.hit{color:var(--sage)}
+.pl-head{display:flex;gap:14px;flex-wrap:wrap;align-items:baseline;margin-bottom:10px}
+.pl-head h3{font-size:19px}
+footer{padding-block:30px 44px;color:var(--faint);font-size:13px}
+footer h4{font-size:13px;color:var(--dim);margin-bottom:8px}
+footer ul{margin:0;padding-left:18px}
+footer li{margin-bottom:6px}
+@media (max-width:760px){.sides{grid-template-columns:1fr}}
+</style>
+
+<header>
+  <div class="wrap">
+    <div class="kicker">NFL 2026 &middot; through Week 12</div>
+    <h1>Coordinator Board</h1>
+    <p class="sub">Where every defense leaks, whether the offense across from it actually attacks that kind of hole, and which player cashes when it does.</p>
+    <div class="method">
+      <b>How the holes are found:</b> every player-game is classified by position and by season role, then aggregated against the defense that allowed it. So "backs in the pass game" is what that defense actually gave up to running backs, computed from the box scores rather than taken from a ranking table.<br>
+      <b>How deviation is measured:</b> for each offense, the correlation across its games between what it chose to do and what the opponent was weak at. A coordinator who throws to the back only when the run is walled off shows up as a negative correlation between RB target share and the opponent's yards per carry allowed. The script column is the honest confound &mdash; run rate against halftime margin &mdash; because teams also run when they're ahead.<br>
+      <b>What this can't see:</b> snap counts, route participation and pressure rate are paywalled, so personnel groupings aren't in here.
+    </div>
+    <div class="stats">
+      <div><b id="s-games">&mdash;</b>games</div>
+      <div><b id="s-pg">&mdash;</b>player&ndash;games</div>
+      <div><b id="s-pl">&mdash;</b>players with bands</div>
+      <div><b>32</b>defenses mapped</div>
+    </div>
+  </div>
+</header>
+
+<nav><div class="wrap">
+  <a href="#bets">Best bets</a>
+  <a href="#week">This week</a>
+  <a href="#weather">Weather</a>
+  <a href="#lab">Matchup lab</a>
+  <a href="#holes">Hole map</a>
+  <a href="#dev">Deviation</a>
+  <a href="#bands">Player bands</a>
+  <a href="#notes">Notes</a>
+</div></nav>
+
+<section id="bets">
+  <div class="wrap">
+    <h2>Best bets</h2>
+    <p class="sec-note">This ranks <b>opportunity, not value</b> &mdash; without posted prices it can't know whether a 75% shot is offered at &minus;150 or &minus;400. Use the <b>needs better than</b> column: if the book's price is better than that number, the bet has an edge. Rates are smoothed, because ten-for-ten is not a 100% shot; both the raw log and the adjusted figure are shown. <b>Weather is built in:</b> in a 15+ mph wind or 32&deg;F-or-colder game, the player's games are scaled down by what that weather has cost his position since 2021 (blended with his own windy games when he has some), and the Adj rate and price are re-figured. A red chip shows how much the weather took off. Rain and snow get a chip only &mdash; there's no rain history to measure.</p>
+    <h3 style="font-size:15px;margin:22px 0 8px">Value plays</h3>
+    <p class="sec-note" style="margin-top:0">Adjusted rate between 62% and 85% &mdash; high enough to win, low enough that the price is still payable. This is where books misprice.</p>
+    <div class="tw"><table id="bet-value"><thead></thead><tbody></tbody></table></div>
+    <h3 style="font-size:15px;margin:26px 0 8px">Parlay anchors</h3>
+    <p class="sec-note" style="margin-top:0">Near-locks. Juiced past the point of a standalone bet, but they're the legs you build around.</p>
+    <div class="tw"><table id="bet-anchor"><thead></thead><tbody></tbody></table></div>
+    <h3 style="font-size:15px;margin:26px 0 8px">Best standalone bet in each game</h3>
+    <div class="tw"><table id="bet-game"><thead></thead><tbody></tbody></table></div>
+  </div>
+</section>
+
+<section id="week">
+  <div class="wrap">
+    <h2>This week's reads</h2>
+    <p class="sec-note">Each side shows that offense's tendency, how it behaves when the opponent has a hole, and the top-10 softest units it can attack. "No top-10 hole" is a real answer &mdash; it means there is nothing obvious to go after, which is useful to know before you bet into it.</p>
+    <div id="games"></div>
+  </div>
+</section>
+
+<section id="weather">
+  <div class="wrap">
+    <h2>Weather</h2>
+    <p class="sec-note">Kickoff forecast for every outdoor game this week (National Weather Service), flagged at wind 15+ mph, 32&deg;F or below, or a 60%+ chance of rain or snow. Under each flagged game: that side's QB, top pass catchers and lead back, with their own outdoor numbers in calm vs windy and cold games since 2021. <b>Small samples</b> &mdash; three windy games is a hint, not a rule. Forecasts move; re-run <span class="mono">weather.py</span> the morning of the game.</p>
+    <div id="wx-week"></div>
+    <h3 style="font-size:15px;margin:26px 0 8px">What wind has done since 2021</h3>
+    <p class="sec-note" style="margin-top:0">League-wide, regular season, outdoor games by kickoff wind (domes for comparison). QB = 15+ attempts, WR/TE = 5+ targets, RB = 10+ carries. Over rate is the game total against the closing line.</p>
+    <div class="tw"><table id="wx-wind"><thead></thead><tbody></tbody></table></div>
+    <h3 style="font-size:15px;margin:26px 0 8px">What cold has done</h3>
+    <div class="tw"><table id="wx-temp"><thead></thead><tbody></tbody></table></div>
+    <p class="sec-note" id="wx-built" style="margin-top:12px"></p>
+  </div>
+</section>
+
+<section id="lab">
+  <div class="wrap">
+    <h2>Matchup lab</h2>
+    <p class="sec-note">Any offense against any defense, including pairings that aren't on the schedule. Useful for next week, or for checking whether a result was matchup or noise.</p>
+    <div class="labctl">
+      <div><label for="lab-off">Offense</label><select id="lab-off"></select></div>
+      <div><label for="lab-def">Defense</label><select id="lab-def"></select></div>
+      <button class="swap" id="lab-swap" type="button">Swap</button>
+    </div>
+    <div id="lab-out"></div>
+  </div>
+</section>
+
+<section id="holes">
+  <div class="wrap">
+    <h2>Hole map</h2>
+    <p class="sec-note">Per game allowed, with league rank beside it. <span class="rk soft">1&ndash;8</span> is a unit to attack, <span class="rk hard">25&ndash;32</span> is one to leave alone. Click a column to sort.</p>
+    <div class="tw"><table id="holetbl"><thead></thead><tbody></tbody></table></div>
+  </div>
+</section>
+
+<section id="dev">
+  <div class="wrap">
+    <h2>Does the coordinator deviate?</h2>
+    <p class="sec-note">Ten to twelve games per team, so these correlations are directional, not precise. A value past about &plusmn;0.45 is where I'd start trusting it. <b>r&nbsp;run</b>: does the run rate rise against soft run defenses. <b>r&nbsp;RB&nbsp;tgt</b>: negative means the back gets targets when the run is walled off. <b>r&nbsp;script</b>: the confound &mdash; high means the run rate is really just the scoreboard.</p>
+    <div class="tw"><table id="devtbl"><thead></thead><tbody></tbody></table></div>
+  </div>
+</section>
+
+<section id="bands">
+  <div class="wrap">
+    <h2>Player bands</h2>
+    <p class="sec-note">Every half-point line, how often he cleared it, and where the dead zones are. A band spanning several yards means every line inside it has the identical hit rate &mdash; buying down inside one costs money and buys nothing, so take the top of it.</p>
+    <div class="labctl">
+      <div><label for="pl-search">Find a player</label><input type="search" id="pl-search" placeholder="Freiermuth, Coleman, McBride&hellip;" autocomplete="off"></div>
+      <div><label for="pl-pick">Or pick</label><select id="pl-pick"></select></div>
+    </div>
+    <div id="pl-out"></div>
+  </div>
+</section>
+
+<footer id="notes">
+  <div class="wrap">
+    <h4>Before you bet off this</h4>
+    <ul>
+      <li><b>No prices are in here.</b> Hit rates are the player's real game log against that exact number. 70% needs about &minus;233 to break even, 80% about &minus;400, 90% about &minus;900. Compare to what's posted.</li>
+      <li><b>Small samples.</b> Ten to twelve games. A 70% rate is not a 70% probability, and a player with 5 or 6 games is a guess with a decimal point on it.</li>
+      <li><b>The beneficiary is a heuristic</b> &mdash; 60% recent usage, 40% season role, with anyone flagged non-Active dropped. It gets the obvious ones right and can pick oddly at thin positions. Sanity-check the name.</li>
+      <li><b>Availability moves faster than this page.</b> Inactives post about 90 minutes before kickoff.</li>
+      <li>Built from ESPN game summaries, per-game competitor rosters and ranked depth charts. Every figure is computed from the box scores, not copied from a ranking table.</li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+const F = (p) => fetch(p).then(r => r.json());
+const E = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let DEF = {}, OFF = {}, PL = {}, GM = [];
+
+const HOLES = [
+  ["rb_rush_ypg", "RB run game", "rush", "rush_rate"],
+  ["rb_ypc", "RB efficiency", "rush", "rush_rate"],
+  ["rb_rec_ypg", "Backs in the pass game", "rbrec", "rb_tgt_share"],
+  ["wr1_rec_ypg", "No. 1 receiver", "wr1", "top_tgt_share"],
+  ["te_rec_ypg", "Tight end volume", "te", "te_tgt_share"],
+  ["te_ypt", "Tight end efficiency", "te", "te_tgt_share"],
+];
+const WANT = {rush:["RB","FB"], rbrec:["RB","FB"], wr1:["WR"], te:["TE"]};
+
+function rkClass(r){ return r<=8 ? "soft" : (r>=25 ? "hard" : "mid"); }
+function pct(v){ return v==null ? "&mdash;" : (v*100).toFixed(0)+"%"; }
+
+function pickBand(bands, floor){
+  floor = floor ?? 0.70;
+  if(!bands || !bands.length || bands[0][3] < 5) return null;
+  const ok = bands.filter(b => (b[2]/b[3]) >= floor && b[1] > 0);
+  if(!ok.length) return null;
+  const b = ok.reduce((a,x) => x[1] > a[1] ? x : a);
+  const from = Math.max(b[0], 0.5);
+  return {take:b[1], from, rate:b[2]/b[3], hits:b[2], n:b[3], sellup:+(b[1]-from).toFixed(1)};
+}
+
+function bestPlayer(team, kind){
+  const want = WANT[kind], fi = kind==="rush" ? 6 : 2, sk = kind==="rush" ? "cpg" : "tpg";
+  let best = null;
+  for(const k in PL){
+    const v = PL[k];
+    if(v.t !== team || !want.includes(v.p) || v.gp < 3 || v.st === 0) continue;
+    const log = v.log.slice(-3);
+    const recent = log.reduce((a,g) => a + (g[fi] || 0), 0) / Math.max(log.length,1);
+    if(recent <= 0) continue;
+    const score = 0.6*recent + 0.4*(v[sk] || 0);
+    if(!best || score > best.score) best = {score, recent, v};
+  }
+  return best;
+}
+
+function readSide(off, dfn){
+  const o = OFF[off] || {}, d = DEF[dfn] || {}, holes = [];
+  for(const [key, label, kind, prop] of HOLES){
+    const rank = d[key + "_rk"];
+    if(rank == null || rank > 10) continue;
+    const vals = Object.keys(OFF).map(t => OFF[t][prop]).filter(v => v != null);
+    const mine = o[prop];
+    const p = mine == null ? null : vals.filter(v => v < mine).length / vals.length;
+    const b = bestPlayer(off, kind);
+    const dev = kind==="rbrec" ? o.r_rbtgt_vs_oppYPC
+              : kind==="rush"  ? o.r_rush_vs_oppYPC
+              : kind==="te"    ? o.r_tetgt_vs_oppTEypt : null;
+    holes.push({hole:label, allowed:d[key], rank, pct:p, dev,
+      player: b ? b.v.n : null, pos: b ? b.v.p : null, recent: b ? b.recent.toFixed(1) : null,
+      gp: b ? b.v.gp : null, tdg: b ? b.v.tdg : null,
+      yd: b ? pickBand(kind==="rush" ? b.v.rz : b.v.ry) : null,
+      rc: b && kind!=="rush" ? pickBand(b.v.rc) : null});
+  }
+  holes.sort((a,z) => a.rank - z.rank || (z.pct||0) - (a.pct||0));
+  return holes;
+}
+
+function devRead(o){
+  const rb = o.r_rbtgt_vs_oppYPC, ru = o.r_rush_vs_oppYPC, sc = o.r_rush_vs_htmargin;
+  if(rb != null && rb <= -0.40) return "Pivots to the back when the run is walled off";
+  if(ru != null && ru >= 0.40 && (sc == null || sc < 0.50)) return "Schemes the run to the matchup";
+  if(ru != null && ru >= 0.40) return "Runs more at soft fronts, but mostly runs when ahead";
+  if(ru != null && ru <= -0.40) return "Throws more at soft fronts — inverts the matchup";
+  if(sc != null && sc >= 0.60) return "Plan is the scoreboard, not the opponent";
+  return "Runs its own offense regardless of opponent";
+}
+
+function sideHTML(off, dfn, plan){
+  const o = OFF[off] || {};
+  const holes = plan ? plan.holes.map(h => ({
+      hole:h.hole, allowed:h.allowed, rank:h.rank, pct:h.offense_propensity_pct, dev:h.deviation_r,
+      player:h.player, pos:h.player_pos, gp:h.gp, tdg:h.td_games,
+      yd:h.rush_yds || h.rec_yds, rc:h.recs
+    })) : readSide(off, dfn);
+  let body = holes.length ? "" : `<div class="empty">No top-10 hole in this defense — nothing obvious to attack.</div>`;
+  for(const h of holes){
+    const b = h.yd, rc = h.rc;
+    let bl = "";
+    if(b){
+      bl = `<span class="num">o${b.take}</span> <span class="note-s">${b.hits}/${b.n} (${pct(b.rate)})</span>`;
+      if(b.sellup >= 8) bl += ` <span class="sell">sell-up ${b.from}&rarr;${b.take}</span>`;
+    } else { bl = `<span class="note-s">sample too thin for a band</span>`; }
+    const rcl = rc ? ` <span class="note-s">&middot; rec o${rc.take} ${pct(rc.rate)}</span>` : "";
+    body += `<div class="hole">
+      <div class="hl"><span class="hn">${E(h.hole)}</span>
+        <span class="ha">${h.allowed ?? "&mdash;"} allowed <span class="rk ${rkClass(h.rank)}">#${h.rank}</span></span></div>
+      <div class="ben">&rarr; <b>${E(h.player || "no clear beneficiary")}</b>
+        ${h.pos ? `<span class="note-s">${E(h.pos)}</span>` : ""}
+        ${h.pct != null ? `<span class="chip">offense leans here ${pct(h.pct)}ile</span>` : ""}
+        ${h.tdg != null && h.gp ? `<span class="chip">scored in ${h.tdg}/${h.gp}</span>` : ""}
+      </div>
+      <div class="ben">${bl}${rcl}</div>
+    </div>`;
+  }
+  return `<div class="side">
+    <h4>${E(off)} offense &rarr; ${E(dfn)} defense</h4>
+    <div class="tend">pass ${o.pass_att_med ?? "?"} / rush ${o.rush_att_med ?? "?"} &middot; run ${pct(o.rush_rate)} &middot; RB tgt ${pct(o.rb_tgt_share)} &middot; TE tgt ${pct(o.te_tgt_share)}</div>
+    <div class="read">${E(devRead(o))}</div>
+    ${body}</div>`;
+}
+
+function renderGames(){
+  document.getElementById("games").innerHTML = GM.map(g => `
+    <div class="game">
+      <div class="ghead">
+        <h3>${E(g.away)} @ ${E(g.home)}</h3>
+        <div class="gmeta"><span class="odds">${E(g.line || "no line")}</span>
+          <span class="odds">O/U ${E(g.total ?? "-")}</span><span>${E(g.when || "")}</span></div>
+      </div>
+      <div class="sides">
+        ${sideHTML(g.away, g.home, g.away_plan)}
+        ${sideHTML(g.home, g.away, g.home_plan)}
+      </div>
+    </div>`).join("");
+}
+
+let BETS = [];
+function betRows(rows, showGame){
+  return rows.map(r => {
+    const sell = r.sellup >= 8 ? ` <span class="sell">sell-up ${r.sellup}</span>` : "";
+    const w = r.wx;
+    const wxc = !w ? "" : (w.factor < 1
+      ? ` <span class="chip out" title="Weather-adjusted: ${w.hits}/${r.n} with his games scaled x${w.factor}; ${pct(w.p_dry)} before weather">${E(w.flags.join(", "))} &darr;${pct(w.p_dry - r.p_adj)}</span>`
+      : ` <span class="chip" title="No history on rain, so no adjustment">${E(w.flags.join(", "))}</span>`);
+    const why = `${E(r.hole)} <span class="rk ${rkClass(r.hole_rank)}">#${r.hole_rank}</span>
+                 <span class="note-s">${r.allowed ?? ""} allowed</span>`;
+    return `<tr>
+      ${showGame ? `<td class="tm">${E(r.game)}</td>` : ""}
+      <td><span class="tm">${E(r.player)}</span> <span class="note-s">${E(r.team)} ${E(r.pos||"")}</span></td>
+      <td>${E(r.market)}</td>
+      <td class="n"><span class="num">o${r.take}</span>${sell}</td>
+      <td class="n">${r.hits}/${r.n} <span class="note-s">${pct(r.rate)}</span></td>
+      <td class="n">${pct(r.p_adj)}${wxc}</td>
+      <td class="n"><span style="color:var(--gold)">${E(r.needs_better_than)}</span></td>
+      <td>${why}</td></tr>`;
+  }).join("");
+}
+function renderBets(){
+  const head = (g) => `<tr>${g?"<th>Game</th>":""}<th>Player</th><th>Market</th><th class="n">Take</th>
+    <th class="n">Cleared</th><th class="n">Adj</th><th class="n">Needs better than</th><th>Why</th></tr>`;
+  const val = BETS.filter(r => r.tier === "value").slice(0, 18);
+  const anc = BETS.filter(r => r.tier === "anchor").slice(0, 10);
+  const seen = {}, per = [];
+  for(const r of BETS) if(r.tier === "value" && !seen[r.game]){ seen[r.game] = 1; per.push(r); }
+  for(const [id, rows, g] of [["bet-value", val, true], ["bet-anchor", anc, true], ["bet-game", per, true]]){
+    const t = document.getElementById(id);
+    t.querySelector("thead").innerHTML = head(g);
+    t.querySelector("tbody").innerHTML = rows.length ? betRows(rows, g)
+      : `<tr><td colspan="8" class="empty">Nothing clears the bar here.</td></tr>`;
+  }
+}
+
+const HCOLS = [
+  ["rb_rush_ypg","RB rush/g"], ["rb_ypc","RB YPC"], ["rb_rec_ypg","RB rec/g"],
+  ["wr1_rec_ypg","WR1 rec/g"], ["wr1_tgt_pg","WR1 tgt/g"], ["wr_ypt","WR y/tgt"],
+  ["te_rec_ypg","TE rec/g"], ["te_tgt_pg","TE tgt/g"], ["te_ypt","TE y/tgt"],
+];
+let holeSort = "rb_rush_ypg";
+function renderHoles(){
+  const t = document.getElementById("holetbl");
+  t.querySelector("thead").innerHTML = `<tr><th>Team</th>${
+    HCOLS.map(([k,l]) => `<th class="n sortable" data-k="${k}">${l}${holeSort===k?" ▾":""}</th>`).join("")
+  }<th class="n">Sacks/g</th></tr>`;
+  const teams = Object.keys(DEF).sort((a,z) => (DEF[a][holeSort+"_rk"]||99) - (DEF[z][holeSort+"_rk"]||99));
+  t.querySelector("tbody").innerHTML = teams.map(tm => {
+    const d = DEF[tm];
+    return `<tr><td class="tm">${E(tm)}</td>${HCOLS.map(([k]) =>
+      `<td class="n">${d[k] ?? "&mdash;"} <span class="rk ${rkClass(d[k+"_rk"]||16)}">${d[k+"_rk"] ?? "-"}</span></td>`
+    ).join("")}<td class="n">${d.sacks_pg}</td></tr>`;
+  }).join("");
+  t.querySelectorAll("th.sortable").forEach(th =>
+    th.onclick = () => { holeSort = th.dataset.k; renderHoles(); });
+}
+
+function renderDev(){
+  const t = document.getElementById("devtbl");
+  t.querySelector("thead").innerHTML = `<tr><th>Team</th><th class="n">Pass</th><th class="n">Rush</th>
+    <th class="n">Run%</th><th class="n">RB tgt%</th><th class="n">TE tgt%</th>
+    <th class="n">r run</th><th class="n">r RB tgt</th><th class="n">r script</th><th>Read</th></tr>`;
+  const teams = Object.keys(OFF).sort((a,z) => (OFF[a].r_rbtgt_vs_oppYPC ?? 0) - (OFF[z].r_rbtgt_vs_oppYPC ?? 0));
+  t.querySelector("tbody").innerHTML = teams.map(tm => {
+    const o = OFF[tm];
+    const c = (v, neg) => v==null ? "&mdash;" :
+      `<span style="color:${(neg ? v<=-0.40 : v>=0.40) ? "var(--gold)" : "inherit"}">${v}</span>`;
+    return `<tr><td class="tm">${E(tm)}</td>
+      <td class="n">${o.pass_att_med ?? "-"}</td><td class="n">${o.rush_att_med ?? "-"}</td>
+      <td class="n">${pct(o.rush_rate)}</td><td class="n">${pct(o.rb_tgt_share)}</td><td class="n">${pct(o.te_tgt_share)}</td>
+      <td class="n">${c(o.r_rush_vs_oppYPC,false)}</td><td class="n">${c(o.r_rbtgt_vs_oppYPC,true)}</td>
+      <td class="n">${o.r_rush_vs_htmargin ?? "&mdash;"}</td>
+      <td class="note-s">${E(devRead(o))}</td></tr>`;
+  }).join("");
+}
+
+function bandTable(label, bands, unit){
+  if(!bands || !bands.length) return "";
+  const rows = bands.slice().reverse().map(b => {
+    const from = Math.max(b[0],0.5), rate = b[2]/b[3], wide = (b[1]-from) >= 8;
+    return `<tr><td class="n">o${b[1]}${wide?` <span class="sell">&larr; same from ${from}</span>`:""}</td>
+      <td class="n hit">${b[2]}/${b[3]}</td><td class="n">${pct(rate)}</td></tr>`;
+  }).join("");
+  return `<div style="min-width:0"><h4 style="font-size:13px;margin:14px 0 7px">${E(label)}</h4>
+    <div class="tw bandtbl"><table><thead><tr><th>Line</th><th class="n">Cleared</th><th class="n">Rate</th></tr></thead>
+    <tbody>${rows}</tbody></table></div></div>`;
+}
+
+function renderPlayer(key){
+  const v = PL[key];
+  const out = document.getElementById("pl-out");
+  if(!v){ out.innerHTML = `<div class="empty">No player selected.</div>`; return; }
+  const log = v.log.map(g => `<tr><td class="n">${g[0]}</td><td class="tm">${E(g[1])}</td>
+    <td class="n">${g[2] ?? "-"}</td><td class="n">${g[3] ?? "-"}</td><td class="n">${g[4] ?? "-"}</td>
+    <td class="n">${g[5] || ""}</td><td class="n">${g[6] ?? "-"}</td><td class="n">${g[7] ?? "-"}</td>
+    <td class="n">${g[8] || ""}</td></tr>`).join("");
+  out.innerHTML = `
+    <div class="pl-head"><h3>${E(v.n)}</h3>
+      <span class="chip">${E(v.t)} ${E(v.p)}</span>
+      <span class="chip">${E(v.r)}</span>
+      ${v.st===0 ? `<span class="chip out">flagged non-active</span>` : ""}
+      <span class="chip">${v.gp} games</span>
+      ${v.tpg!=null?`<span class="chip">${v.tpg} tgt/g</span>`:""}
+      ${v.cpg!=null?`<span class="chip">${v.cpg} car/g</span>`:""}
+      <span class="chip gold">scored in ${v.tdg}/${v.gp}</span></div>
+    <div class="tw"><table><thead><tr><th>Wk</th><th>Opp</th><th class="n">Tgt</th><th class="n">Rec</th>
+      <th class="n">Rec yds</th><th class="n">Rec TD</th><th class="n">Car</th><th class="n">Rush yds</th><th class="n">Rush TD</th></tr></thead>
+      <tbody>${log}</tbody></table></div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px">
+      ${bandTable("Receiving yards", v.ry)}${bandTable("Rushing yards", v.rz)}${bandTable("Receptions", v.rc)}
+    </div>`;
+}
+
+function usage(v){
+  return v.log.reduce((a,g) => a + (g[2]||0) + (g[6]||0), 0);
+}
+function fillPlayerPicker(filter){
+  const sel = document.getElementById("pl-pick");
+  const q = (filter || "").trim().toLowerCase();
+  const keys = Object.keys(PL)
+    .filter(k => !q || PL[k].n.toLowerCase().includes(q) || PL[k].t.toLowerCase() === q)
+    .sort((a,z) => PL[a].n.localeCompare(PL[z].n));
+  sel.innerHTML = keys.map(k =>
+    `<option value="${E(k)}">${E(PL[k].n)} &middot; ${E(PL[k].t)} ${E(PL[k].p)}</option>`).join("");
+  if(!keys.length){
+    document.getElementById("pl-out").innerHTML = `<div class="empty">No player matches that.</div>`;
+    return;
+  }
+  // open on the busiest match, not whoever sorts first alphabetically
+  const pick = keys.reduce((a,k) => usage(PL[k]) > usage(PL[a]) ? k : a, keys[0]);
+  sel.value = pick;
+  renderPlayer(pick);
+}
+
+const STAT = {py:"pass yds", recy:"rec yds", rushy:"rush yds"};
+function wxTable(id, rows, head){
+  const t = document.getElementById(id);
+  t.querySelector("thead").innerHTML = `<tr><th>${head}</th><th class="n">QB pass yds</th><th class="n">WR/TE rec yds</th><th class="n">RB carries</th><th class="n">RB rush yds</th><th class="n">Games</th><th class="n">Pts vs line</th><th class="n">Over rate</th></tr>`;
+  t.querySelector("tbody").innerHTML = rows.map(r => `<tr>
+    <td class="tm">${E(r.b)}</td>
+    <td class="n">${r.qb_py ?? "-"} <span class="note-s">(${r.qb_n})</span></td>
+    <td class="n">${r.wr_ry ?? "-"}</td><td class="n">${r.rb_car ?? "-"}</td><td class="n">${r.rb_ry ?? "-"}</td>
+    <td class="n">${r.games ?? "-"}</td>
+    <td class="n">${r.pts != null ? (r.pts - r.line >= 0 ? "+" : "") + (r.pts - r.line).toFixed(1) : "-"}</td>
+    <td class="n">${r.over != null ? Math.round(r.over*100) + "%" : "-"}</td></tr>`).join("");
+}
+function wxCell(h, cur){
+  if(!h || !h[0]) return `<span class="note-s">no games</span>`;
+  const d = cur != null && h[1] != null ? h[1] - cur : null;
+  const cls = d == null ? "" : d < -5 ? "dn" : d > 5 ? "up" : "";
+  return `<span class="num ${cls}">${h[1]}</span> <span class="note-s">(${h[0]})</span>`;
+}
+function renderWeather(W){
+  wxTable("wx-wind", W.league.wind, "Wind (mph)");
+  wxTable("wx-temp", W.league.temp, "Temp (&deg;F)");
+  document.getElementById("wx-built").textContent =
+    `Built ${W.built}. History ${W.seasons[0]}-${W.seasons[1]} from nflverse; forecasts from api.weather.gov.`;
+  const games = W.week || [];
+  const flagged = games.filter(g => g.flags.length);
+  const quiet = games.filter(g => !g.flags.length);
+  let html = flagged.length ? "" : `<div class="empty">No outdoor game this week is forecast for wind 15+ mph, freezing temps or likely rain/snow.</div>`;
+  html += flagged.map(g => `
+    <div class="game">
+      <div class="ghead"><h3>${E(g.away)} @ ${E(g.home)}</h3>
+        <div class="gmeta">${g.flags.map(f => `<span class="chip gold">${E(f)}</span>`).join(" ")}<span>${E(g.ko)}</span></div></div>
+      <div class="wx-fc">${E(g.stadium)} &middot; ${g.fc.temp}&deg;F &middot; wind ${g.fc.wind} mph ${E(g.fc.dir || "")} &middot; ${g.fc.pop}% precip &middot; ${E(g.fc.sky || "")}</div>
+      <div class="tw" style="margin-top:12px"><table><thead><tr><th>Player</th><th>Stat</th><th class="n">Calm outdoor</th><th class="n">Windy 15+</th><th class="n">Cold &le;32&deg;</th></tr></thead><tbody>
+      ${g.players.map(p => `<tr><td><span class="tm">${E(p.n)}</span> <span class="note-s">${E(p.t)} ${E(p.p)}</span></td>
+        <td class="note-s">${E(STAT[p.stat] || "")}</td>
+        <td class="n">${p.calm ? wxCell(p.calm) : `<span class="note-s">no history</span>`}</td>
+        <td class="n">${p.calm ? wxCell(p.windy, p.calm[1]) : ""}</td>
+        <td class="n">${p.calm ? wxCell(p.cold, p.calm[1]) : ""}</td></tr>`).join("")}
+      </tbody></table></div>
+    </div>`).join("");
+  if(quiet.length){
+    html += `<h3 style="font-size:15px;margin:26px 0 8px">Everything else this week</h3><div class="tw" style="padding:0 12px">` +
+      quiet.map(g => `<div class="wx-row"><span><span class="tm">${E(g.away)} @ ${E(g.home)}</span> <span class="note-s">${E(g.ko)}</span></span>
+        <span class="wx-fc">${g.fc ? `${g.fc.temp}&deg;F &middot; ${g.fc.wind} mph &middot; ${g.fc.pop}% precip` : E(g.note || "")}</span></div>`).join("") + `</div>`;
+  }
+  document.getElementById("wx-week").innerHTML = html;
+}
+F("weather.json").then(renderWeather).catch(err => {
+  document.getElementById("wx-week").innerHTML =
+    `<div class="empty">Weather data not loaded (${E(err.message)}). Run weather.py and publish out/web/weather.json.</div>`;
+});
+
+Promise.all([F("defense.json"), F("offense.json"), F("players.json"),
+             F("games.json"), F("bestbets.json")])
+  .then(([d, o, p, g, b]) => {
+    DEF = d; OFF = o; PL = p; GM = g; BETS = b;
+    document.getElementById("s-games").textContent = "193";
+    document.getElementById("s-pg").textContent = "10,933";
+    document.getElementById("s-pl").textContent = Object.keys(PL).length;
+    renderBets(); renderGames(); renderHoles(); renderDev();
+
+    const teams = Object.keys(DEF).sort();
+    const os = document.getElementById("lab-off"), ds = document.getElementById("lab-def");
+    os.innerHTML = ds.innerHTML = teams.map(t => `<option value="${t}">${t}</option>`).join("");
+    os.value = "DEN"; ds.value = "PIT";
+    const draw = () => {
+      document.getElementById("lab-out").innerHTML =
+        `<div class="sides">${sideHTML(os.value, ds.value)}${sideHTML(ds.value, os.value)}</div>`;
+    };
+    os.onchange = ds.onchange = draw;
+    document.getElementById("lab-swap").onclick = () => {
+      const a = os.value; os.value = ds.value; ds.value = a; draw();
+    };
+    draw();
+
+    const sr = document.getElementById("pl-search");
+    sr.oninput = () => fillPlayerPicker(sr.value);
+    document.getElementById("pl-pick").onchange = (e) => renderPlayer(e.target.value);
+    fillPlayerPicker("");
+  })
+  .catch(err => {
+    document.getElementById("games").innerHTML =
+      `<div class="empty">Couldn't load the data files (${E(err.message)}).</div>`;
+  });
+</script>
