@@ -1,0 +1,492 @@
+{
+ "updated": "2026-11-30",
+ "days": [
+  {
+   "id": "mon",
+   "label": "Mon Nov 30",
+   "sub": "Panthers @ Bucs"
+  },
+  {
+   "id": "sun",
+   "label": "Sun Nov 29",
+   "sub": "Week 12 Sunday",
+   "link": "/sunday-bets/"
+  },
+  {
+   "id": "fri",
+   "label": "Fri Nov 27",
+   "sub": "Broncos @ Steelers",
+   "link": "/black-friday-bets/"
+  },
+  {
+   "id": "thu",
+   "label": "Thu Nov 26",
+   "sub": "Thanksgiving",
+   "link": "/thanksgiving-bets/"
+  },
+  {
+   "id": "wed",
+   "label": "Wed Nov 25",
+   "sub": "Packers vs Rams"
+  }
+ ],
+ "bets": [
+  {
+   "day": "mon",
+   "name": "3-pick combo",
+   "cost": 100,
+   "pays": 333,
+   "r": "P",
+   "legs": [
+    {
+     "name": "Jadarian Price 15+ rush yds",
+     "mkt": "Rushing yards",
+     "r": "W",
+     "game": "SEA @ SF"
+    },
+    {
+     "name": "Tony Pollard 40+ rush yds",
+     "mkt": "Rushing yards",
+     "r": "W",
+     "game": "TEN @ JAX"
+    },
+    {
+     "name": "Chuba Hubbard 60+ rush yds",
+     "mkt": "Rushing yards",
+     "r": "P",
+     "game": "CAR @ TB",
+     "espn": {
+      "event": "401873094",
+      "player": "Chuba Hubbard",
+      "stat": "rushingYards",
+      "cat": "rushing",
+      "target": 60
+     }
+    }
+   ]
+  },
+  {
+   "day": "sun",
+   "name": "Bijan Robinson 70+ rush yds",
+   "mkt": "Rushing yards",
+   "cost": 100,
+   "pays": 164.76,
+   "r": "W",
+   "game": "ATL @ MIN"
+  },
+  {
+   "day": "sun",
+   "name": "Justice Hill 15+ rush yds",
+   "mkt": "Rushing yards",
+   "cost": 100,
+   "pays": 209.47,
+   "r": "W",
+   "game": "BAL @ HOU"
+  },
+  {
+   "day": "sun",
+   "name": "Tony Pollard 40+ rush yds",
+   "mkt": "Rushing yards",
+   "cost": 100,
+   "pays": 143.83,
+   "r": "W",
+   "game": "TEN @ JAX"
+  },
+  {
+   "day": "sun",
+   "name": "Seahawks\u201349ers under 43.5 points",
+   "mkt": "Game total",
+   "cost": 100,
+   "pays": 162.12,
+   "r": "W",
+   "game": "SEA @ SF"
+  },
+  {
+   "day": "sun",
+   "name": "Jadarian Price 15+ rush yds",
+   "mkt": "Rushing yards",
+   "cost": 100,
+   "pays": 132.88,
+   "r": "W",
+   "game": "SEA @ SF"
+  },
+  {
+   "day": "sun",
+   "name": "Kaelon Black 15+ rush yds",
+   "mkt": "Rushing yards",
+   "cost": 100,
+   "pays": 145.88,
+   "r": "L",
+   "game": "SEA @ SF"
+  },
+  {
+   "day": "sun",
+   "name": "Austin Ekeler 15+ rush yds",
+   "mkt": "Rushing yards",
+   "cost": 100,
+   "pays": 154.72,
+   "r": "W",
+   "game": "WSH @ ARI"
+  },
+  {
+   "day": "sun",
+   "name": "3-pick combo",
+   "cost": 99.99,
+   "pays": 555.86,
+   "r": "W",
+   "legs": [
+    {
+     "name": "Bijan Robinson 70+ rush yds",
+     "mkt": "Rushing yards",
+     "r": "W",
+     "game": "ATL @ MIN"
+    },
+    {
+     "name": "Justice Hill 15+ rush yds",
+     "mkt": "Rushing yards",
+     "r": "W",
+     "game": "BAL @ HOU"
+    },
+    {
+     "name": "Tony Pollard 40+ rush yds",
+     "mkt": "Rushing yards",
+     "r": "W",
+     "game": "TEN @ JAX"
+    }
+   ]
+  },
+  {
+   "day": "sun",
+   "name": "3-pick combo",
+   "cost": 100,
+   "pays": null,
+   "r": "L",
+   "legs": [
+    {
+     "name": "Jadarian Price 15+ rush yds",
+     "mkt": "Rushing yards",
+     "r": "W",
+     "game": "SEA @ SF"
+    },
+    {
+     "name": "Kaelon Black 15+ rush yds",
+     "mkt": "Rushing yards",
+     "r": "L",
+     "game": "SEA @ SF"
+    },
+    {
+     "name": "Austin Ekeler 15+ rush yds",
+     "mkt": "Rushing yards",
+     "r": "W",
+     "game": "WSH @ ARI"
+    }
+   ]
+  },
+  {
+   "day": "fri",
+   "name": "Pat Freiermuth 2+ catches",
+   "mkt": "Receptions",
+   "cost": 100,
+   "pays": 143.83,
+   "r": "L",
+   "game": "DEN @ PIT"
+  },
+  {
+   "day": "fri",
+   "name": "Jaylen Warren 20+ rec yds",
+   "mkt": "Receiving yards",
+   "cost": 100,
+   "pays": 201.01,
+   "r": "L",
+   "game": "DEN @ PIT"
+  },
+  {
+   "day": "fri",
+   "name": "Pat Freiermuth 20+ rec yds",
+   "mkt": "Receiving yards",
+   "cost": 100,
+   "pays": 179.4,
+   "r": "L",
+   "game": "DEN @ PIT"
+  },
+  {
+   "day": "fri",
+   "name": "3-pick combo",
+   "cost": 99.97,
+   "pays": 384.46,
+   "r": "L",
+   "legs": [
+    {
+     "name": "Pat Freiermuth 2+ catches",
+     "mkt": "Receptions",
+     "r": "L",
+     "game": "DEN @ PIT"
+    },
+    {
+     "name": "Jaylen Warren 20+ rec yds",
+     "mkt": "Receiving yards",
+     "r": "L",
+     "game": "DEN @ PIT"
+    },
+    {
+     "name": "Pat Freiermuth 20+ rec yds",
+     "mkt": "Receiving yards",
+     "r": "L",
+     "game": "DEN @ PIT"
+    }
+   ]
+  },
+  {
+   "day": "thu",
+   "name": "Jahmyr Gibbs 90+ rush yds",
+   "mkt": "Rushing yards",
+   "cost": 100,
+   "pays": 179.4,
+   "r": "W",
+   "game": "CHI @ DET"
+  },
+  {
+   "day": "thu",
+   "name": "Luther Burden III 50+ rec yds",
+   "mkt": "Receiving yards",
+   "cost": 200,
+   "pays": 309.44,
+   "r": "L",
+   "game": "CHI @ DET"
+  },
+  {
+   "day": "thu",
+   "name": "Jahmyr Gibbs to score a TD",
+   "mkt": "Touchdowns",
+   "cost": 100,
+   "pays": 138.04,
+   "r": "W",
+   "game": "CHI @ DET"
+  },
+  {
+   "day": "thu",
+   "name": "Javonte Williams to score a TD",
+   "mkt": "Touchdowns",
+   "cost": 100,
+   "pays": 159.57,
+   "r": "W",
+   "game": "PHI @ DAL"
+  },
+  {
+   "day": "thu",
+   "name": "CeeDee Lamb 70+ rec yds",
+   "mkt": "Receiving yards",
+   "cost": 100,
+   "pays": 143.83,
+   "r": "W",
+   "game": "PHI @ DAL"
+  },
+  {
+   "day": "thu",
+   "name": "George Pickens 60+ rec yds",
+   "mkt": "Receiving yards",
+   "cost": 100,
+   "pays": 162.12,
+   "r": "W",
+   "game": "PHI @ DAL"
+  },
+  {
+   "day": "thu",
+   "name": "Josh Allen to score a TD",
+   "mkt": "Touchdowns",
+   "cost": 100,
+   "pays": 179.4,
+   "r": "L",
+   "game": "KC @ BUF"
+  },
+  {
+   "day": "thu",
+   "name": "James Cook III to score a TD",
+   "mkt": "Touchdowns",
+   "cost": 100,
+   "pays": 193.23,
+   "r": "W",
+   "game": "KC @ BUF"
+  },
+  {
+   "day": "thu",
+   "name": "James Cook III 70+ rush yds",
+   "mkt": "Rushing yards",
+   "cost": 100,
+   "pays": 143.83,
+   "r": "W",
+   "game": "KC @ BUF"
+  },
+  {
+   "day": "thu",
+   "name": "4-pick combo",
+   "cost": 74.98,
+   "pays": 439.88,
+   "r": "L",
+   "legs": [
+    {
+     "name": "Colston Loveland 50+ rec yds",
+     "mkt": "Receiving yards",
+     "r": "L",
+     "game": "CHI @ DET"
+    },
+    {
+     "name": "Luther Burden III 50+ rec yds",
+     "mkt": "Receiving yards",
+     "r": "L",
+     "game": "CHI @ DET"
+    },
+    {
+     "name": "Jahmyr Gibbs 90+ rush yds",
+     "mkt": "Rushing yards",
+     "r": "W",
+     "game": "CHI @ DET"
+    },
+    {
+     "name": "Jahmyr Gibbs to score a TD",
+     "mkt": "Touchdowns",
+     "r": "W",
+     "game": "CHI @ DET"
+    }
+   ]
+  },
+  {
+   "day": "thu",
+   "name": "3-pick combo",
+   "cost": 74.98,
+   "pays": 218.97,
+   "r": "L",
+   "legs": [
+    {
+     "name": "Luther Burden III 50+ rec yds",
+     "mkt": "Receiving yards",
+     "r": "L",
+     "game": "CHI @ DET"
+    },
+    {
+     "name": "Jahmyr Gibbs 80+ rush yds",
+     "mkt": "Rushing yards",
+     "r": "W",
+     "game": "CHI @ DET"
+    },
+    {
+     "name": "Jahmyr Gibbs to score a TD",
+     "mkt": "Touchdowns",
+     "r": "W",
+     "game": "CHI @ DET"
+    }
+   ]
+  },
+  {
+   "day": "thu",
+   "name": "3-pick combo",
+   "cost": 99.99,
+   "pays": 390.77,
+   "r": "W",
+   "legs": [
+    {
+     "name": "CeeDee Lamb 70+ rec yds",
+     "mkt": "Receiving yards",
+     "r": "W",
+     "game": "PHI @ DAL"
+    },
+    {
+     "name": "George Pickens 60+ rec yds",
+     "mkt": "Receiving yards",
+     "r": "W",
+     "game": "PHI @ DAL"
+    },
+    {
+     "name": "Javonte Williams to score a TD",
+     "mkt": "Touchdowns",
+     "r": "W",
+     "game": "PHI @ DAL"
+    }
+   ]
+  },
+  {
+   "day": "thu",
+   "name": "5-pick combo",
+   "cost": 49.98,
+   "pays": 572.73,
+   "r": "L",
+   "legs": [
+    {
+     "name": "George Pickens 60+ rec yds",
+     "mkt": "Receiving yards",
+     "r": "W",
+     "game": "PHI @ DAL"
+    },
+    {
+     "name": "James Cook III 16+ carries",
+     "mkt": "Carries",
+     "r": "W",
+     "game": "KC @ BUF"
+    },
+    {
+     "name": "Josh Allen to score a TD",
+     "mkt": "Touchdowns",
+     "r": "L",
+     "game": "KC @ BUF"
+    },
+    {
+     "name": "James Cook III to score a TD",
+     "mkt": "Touchdowns",
+     "r": "W",
+     "game": "KC @ BUF"
+    },
+    {
+     "name": "Jahmyr Gibbs 80+ rush yds",
+     "mkt": "Rushing yards",
+     "r": "W",
+     "game": "CHI @ DET"
+    }
+   ]
+  },
+  {
+   "day": "wed",
+   "name": "Blake Corum to score a TD",
+   "mkt": "Touchdowns",
+   "cost": 50,
+   "pays": 117.11,
+   "r": "W",
+   "game": "GB @ LAR"
+  },
+  {
+   "day": "wed",
+   "name": "NO on Matthew Stafford 250+ pass yds",
+   "mkt": "Passing yards",
+   "cost": 100,
+   "pays": 162.12,
+   "r": "W",
+   "game": "GB @ LAR"
+  },
+  {
+   "day": "wed",
+   "name": "3-pick combo",
+   "cost": 99.99,
+   "pays": 659.63,
+   "r": "W",
+   "legs": [
+    {
+     "name": "NO on Stafford 250+ pass yds",
+     "mkt": "Passing yards",
+     "r": "W",
+     "game": "GB @ LAR"
+    },
+    {
+     "name": "NO on Christian Watson 80+ rec yds",
+     "mkt": "Receiving yards",
+     "r": "W",
+     "game": "GB @ LAR"
+    },
+    {
+     "name": "Blake Corum to score a TD",
+     "mkt": "Touchdowns",
+     "r": "W",
+     "game": "GB @ LAR"
+    }
+   ]
+  }
+ ]
+}
