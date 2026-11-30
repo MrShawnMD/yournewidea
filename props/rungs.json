@@ -104,10 +104,10 @@
    },
    {
     "take": 80,
-    "ask": 0.36,
+    "ask": 0.35,
     "bid": 0.34,
     "over_prob": 0.556,
-    "over_edge": 0.196,
+    "over_edge": 0.206,
     "under_prob": 0.444,
     "under_cost": 0.66,
     "under_edge": -0.216,
@@ -342,12 +342,12 @@
    {
     "take": 150,
     "ask": 0.07,
-    "bid": 0.05,
+    "bid": 0.06,
     "over_prob": 0.127,
     "over_edge": 0.057,
     "under_prob": 0.873,
-    "under_cost": 0.95,
-    "under_edge": -0.077,
+    "under_cost": 0.94,
+    "under_edge": -0.067,
     "ticker": "KXNFLRSHYDS-26NOV30CARTB-TBBIRVING7-150"
    },
    {
