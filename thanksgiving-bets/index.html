@@ -157,15 +157,15 @@ function legHTML(id,small){
 }
 
 function render(){
-  let staked=0,maxPay=0,ev=0,locked=0;
-  const sHTML=SINGLES.map(b=>{const S=legStatus(b.leg);staked+=b.cost;maxPay+=b.pays;ev+=b.pays*S.p;if(S.state==='hit')locked+=b.pays;
+  let staked=0,maxPay=0,ev=0,locked=0,settled=0;
+  const sHTML=SINGLES.map(b=>{const S=legStatus(b.leg);staked+=b.cost;maxPay+=b.pays;ev+=b.pays*S.p;if(S.state==='hit')locked+=b.pays;if(S.state==='hit'||S.state==='lost')settled+=b.cost;
     return `<div class="bet"><div class="top"><div><div class="title">${LEGS[b.leg].label}</div><div class="money">Cost <b>${money(b.cost)}</b> · Pays <b>${money(b.pays)}</b></div></div><div class="chance" style="color:${S.state==='hit'?'var(--hit)':S.state==='lost'?'var(--lost)':'var(--ink)'}">${pct(S.p)}</div></div>${legHTML(b.leg,false)}</div>`}).join('');
   const cHTML=COMBOS.map(c=>{let p=1,dead=false,all=true;c.legs.forEach(l=>{const S=legStatus(l);p*=S.p;if(S.state==='lost')dead=true;if(S.state!=='hit')all=false});if(dead)p=0;
-    staked+=c.cost;maxPay+=c.pays;ev+=c.pays*p;if(all)locked+=c.pays;
+    staked+=c.cost;if(dead||all)settled+=c.cost;maxPay+=c.pays;ev+=c.pays*p;if(all)locked+=c.pays;
     return `<div class="bet"><div class="top"><div><div class="title">${c.name} ${dead?'<span class="pill lost">✕ Dead</span>':all?'<span class="pill hit">✓ Cashed</span>':''}</div><div class="money">Cost <b>${money(c.cost)}</b> · Pays <b>${money(c.pays)}</b></div></div><div class="chance" style="color:${dead?'var(--lost)':all?'var(--hit)':'var(--ink)'}">${pct(p)}</div></div>${c.legs.map(l=>legHTML(l,true)).join('')}</div>`}).join('');
   document.getElementById('singles').innerHTML=sHTML;
   document.getElementById('combos').innerHTML=cHTML;
-  document.getElementById('summary').innerHTML=[['Total bet',money(staked)],['If everything hits',money(maxPay)],['Already won',money(locked)],['Live expected value',money(ev)]].map(([k,v])=>`<div class="tile"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('');
+  document.getElementById('summary').innerHTML=(()=>{const net=locked-settled;return [['Total bet',money(staked)],['Already won',money(locked)],['Profit so far',(net<0?'−':'+')+money(Math.abs(net)),net<0?'var(--lost)':'var(--hit)','settled bets only, losses included'],['If everything left hits',money(maxPay)]].map(([k,v,c,sub])=>`<div class="tile"><div class="k">${k}</div><div class="v" ${c?`style="color:${c}"`:''}>${v}</div>${sub?`<div class="k" style="font-weight:500;font-size:11px">${sub}</div>`:''}</div>`).join('')})();
   document.getElementById('games').innerHTML=Object.entries(GAMES).map(([id,G])=>{const g=STATE.games[id];
     if(!g)return `<div class="game"><div>${G.label}</div><div class="st">Loading…</div></div>`;
     return `<a class="game ${g.state==='in'?'live':''}" href="https://www.espn.com/nfl/game/_/gameId/${id}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><div class="sc"><span>${g.away} ${g.awayScore}</span><span>${g.home} ${g.homeScore}</span></div><div class="st">${g.detail}</div></a>`}).join('');
