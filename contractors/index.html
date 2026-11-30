@@ -117,17 +117,37 @@ footer{padding:30px 0;color:var(--mute);font-size:14px;text-align:center}
 }
 @media(max-width:400px){.logo{font-size:18px}.nav a.cta{font-size:13px;padding:8px 10px}}
 @media(max-width:860px){.hero .wrap,.example,.price{grid-template-columns:1fr}.steps,.get{grid-template-columns:1fr}.hero{padding-top:30px}.two{grid-template-columns:1fr}}
+.hero1{padding:46px 0 34px}
+.hero1 .wrap{display:block}
+.hcenter{max-width:820px;margin:0 auto;text-align:center}
+.hcenter .trades{justify-content:center}
+.seebtn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:800;padding:14px 22px;border-radius:12px;font-size:16px}
+.fgrid{display:grid;grid-template-columns:1fr .95fr;gap:44px;align-items:start}
+@media(max-width:860px){.fgrid{grid-template-columns:1fr;gap:26px}.hero1{padding:30px 0 24px}.hero1 .checks{display:grid}}
 </style>
 </head>
 <body>
 <div class="nav"><div class="wrap"><a class="logo" href="/">Your<em>New</em>Idea</a><div class="navr"><a class="phone" href="tel:+19418229730">📞 (941) 822-9730</a><a class="cta" href="#start">Get My Free Preview</a></div></div></div>
 
-<section class="hero"><div class="wrap">
- <div>
+<section class="hero hero1"><div class="wrap">
+ <div class="hcenter">
   <span class="eyebrow">Websites for contractors &amp; trades</span>
   <h1>We build your website first. <span>You only pay if you like it.</span></h1>
   <p class="lead">A clean, professional site that gets your phone ringing. No big upfront bill, no fluff. If you don't like what we build, tell us to leave and you owe nothing.</p>
   <div class="trades"><span>Roofing</span><span>Plumbing</span><span>Lawn care</span><span>Excavating</span><span>HVAC</span><span>Electrical</span><span>Pressure washing</span><span>Concrete</span><span>Tree service</span><span>Painting</span></div>
+  <a class="seebtn" href="#work">See sites we've built ↓</a>
+ </div>
+</div></section>
+<section class="block white" id="work" style="padding-top:40px"><div class="wrap">
+ <div class="chead"><div><h2 class="sec">Sites we've built lately</h2><p class="secsub" style="margin-bottom:0">Real sites we built. Tap any one to click through it. Yours would be built around your trade, your work and your area.</p></div>
+ <div class="arrows"><button type="button" aria-label="Previous sites" onclick="slideBy(-1)">‹</button><button type="button" aria-label="More sites" onclick="slideBy(1)">›</button></div></div>
+ <div class="car" id="car"><a class="slide" href="/landscaping/" target="_blank" rel="noopener"><img src="/img/landscaping.jpg" alt="Evergreen Coast Landscaping website built by Your New Idea" loading="lazy" width="900" height="562"><div class="sb"><b>Evergreen Coast Landscaping</b><span>Lawn care · Sample site</span><em>Click through ↗</em></div></a><a class="slide" href="https://globalwheelsource.com" target="_blank" rel="noopener"><img src="/img/global-wheel-source.jpg" alt="Global Wheel Source website built by Your New Idea" loading="lazy" width="900" height="562"><div class="sb"><b>Global Wheel Source</b><span>Wheels &amp; tires · Live</span><em>Visit site ↗</em></div></a><a class="slide" href="/4play/" target="_blank" rel="noopener"><img src="/img/4play-revamp.jpg" alt="4PLAY Wheels website built by Your New Idea" loading="lazy" width="900" height="562"><div class="sb"><b>4PLAY Wheels</b><span>Wheel brand · Redesign</span><em>Click through ↗</em></div></a><a class="slide" href="https://www.spotsforless.com" target="_blank" rel="noopener"><img src="/img/spotdrop.jpg" alt="Spots for Less website built by Your New Idea" loading="lazy" width="900" height="562"><div class="sb"><b>Spots for Less</b><span>Local deals · Live</span><em>Visit site ↗</em></div></a><a class="slide" href="https://patrihits.com" target="_blank" rel="noopener"><img src="/img/patrihits.jpg" alt="PatriHits website built by Your New Idea" loading="lazy" width="900" height="562"><div class="sb"><b>PatriHits</b><span>Online store · Live</span><em>Visit site ↗</em></div></a><a class="slide" href="https://bottlebreaks.com" target="_blank" rel="noopener"><img src="/img/bottle-breaks.jpg" alt="Bottle Breaks website built by Your New Idea" loading="lazy" width="900" height="562"><div class="sb"><b>Bottle Breaks</b><span>Live events · Live</span><em>Visit site ↗</em></div></a><a class="slide" href="https://todaystrinkets.com" target="_blank" rel="noopener"><img src="/img/todays-trinkets.jpg" alt="Today's Trinkets website built by Your New Idea" loading="lazy" width="900" height="562"><div class="sb"><b>Today's Trinkets</b><span>Online store · Live</span><em>Visit site ↗</em></div></a><a class="slide" href="https://sellersunite.org" target="_blank" rel="noopener"><img src="/img/sellers-unite.jpg" alt="Sellers Unite website built by Your New Idea" loading="lazy" width="900" height="562"><div class="sb"><b>Sellers Unite</b><span>Membership sign-up · Live</span><em>Visit site ↗</em></div></a><a class="slide" href="https://nebuloids.com" target="_blank" rel="noopener"><img src="/img/nebuloids.jpg" alt="Nebuloids website built by Your New Idea" loading="lazy" width="900" height="562"><div class="sb"><b>Nebuloids</b><span>Brand site · Live</span><em>Visit site ↗</em></div></a></div>
+</div></section>
+<section class="block formsec"><div class="wrap fgrid">
+ <div>
+  <span class="eyebrow">Free. No credit card.</span>
+  <h2 class="sec">Like what you see? Get your free preview.</h2>
+  <p class="secsub">Tell us about your business and we'll design your home page for free. Like it? $79 a month. Don't? No hard feelings, you owe nothing.</p>
   <ul class="checks">
    <li>$0 up front. $79 a month once you approve your site.</li>
    <li>Click-to-call and a quote form that sends jobs straight to you.</li>
@@ -189,11 +209,6 @@ footer{padding:30px 0;color:var(--mute);font-size:14px;text-align:center}
  </div>
 </div></section>
 
-<section class="block white"><div class="wrap">
- <div class="chead"><div><h2 class="sec">Sites we've built lately</h2><p class="secsub" style="margin-bottom:0">Tap any one to click through it. Yours would be built around your trade, your work and your area.</p></div>
- <div class="arrows"><button type="button" aria-label="Previous sites" onclick="slideBy(-1)">‹</button><button type="button" aria-label="More sites" onclick="slideBy(1)">›</button></div></div>
- <div class="car" id="car"><a class="slide" href="/landscaping/" target="_blank" rel="noopener"><img src="/img/landscaping.jpg" alt="Evergreen Coast Landscaping website built by Your New Idea" loading="lazy" width="900" height="562"><div class="sb"><b>Evergreen Coast Landscaping</b><span>Lawn care · Sample site</span><em>Click through ↗</em></div></a><a class="slide" href="https://globalwheelsource.com" target="_blank" rel="noopener"><img src="/img/global-wheel-source.jpg" alt="Global Wheel Source website built by Your New Idea" loading="lazy" width="900" height="562"><div class="sb"><b>Global Wheel Source</b><span>Wheels &amp; tires · Live</span><em>Visit site ↗</em></div></a><a class="slide" href="/4play/" target="_blank" rel="noopener"><img src="/img/4play-revamp.jpg" alt="4PLAY Wheels website built by Your New Idea" loading="lazy" width="900" height="562"><div class="sb"><b>4PLAY Wheels</b><span>Wheel brand · Redesign</span><em>Click through ↗</em></div></a><a class="slide" href="https://www.spotsforless.com" target="_blank" rel="noopener"><img src="/img/spotdrop.jpg" alt="Spots for Less website built by Your New Idea" loading="lazy" width="900" height="562"><div class="sb"><b>Spots for Less</b><span>Local deals · Live</span><em>Visit site ↗</em></div></a><a class="slide" href="https://patrihits.com" target="_blank" rel="noopener"><img src="/img/patrihits.jpg" alt="PatriHits website built by Your New Idea" loading="lazy" width="900" height="562"><div class="sb"><b>PatriHits</b><span>Online store · Live</span><em>Visit site ↗</em></div></a><a class="slide" href="https://bottlebreaks.com" target="_blank" rel="noopener"><img src="/img/bottle-breaks.jpg" alt="Bottle Breaks website built by Your New Idea" loading="lazy" width="900" height="562"><div class="sb"><b>Bottle Breaks</b><span>Live events · Live</span><em>Visit site ↗</em></div></a><a class="slide" href="https://todaystrinkets.com" target="_blank" rel="noopener"><img src="/img/todays-trinkets.jpg" alt="Today's Trinkets website built by Your New Idea" loading="lazy" width="900" height="562"><div class="sb"><b>Today's Trinkets</b><span>Online store · Live</span><em>Visit site ↗</em></div></a><a class="slide" href="https://sellersunite.org" target="_blank" rel="noopener"><img src="/img/sellers-unite.jpg" alt="Sellers Unite website built by Your New Idea" loading="lazy" width="900" height="562"><div class="sb"><b>Sellers Unite</b><span>Membership sign-up · Live</span><em>Visit site ↗</em></div></a><a class="slide" href="https://nebuloids.com" target="_blank" rel="noopener"><img src="/img/nebuloids.jpg" alt="Nebuloids website built by Your New Idea" loading="lazy" width="900" height="562"><div class="sb"><b>Nebuloids</b><span>Brand site · Live</span><em>Visit site ↗</em></div></a></div>
-</div></section>
 
 <section class="block"><div class="wrap price">
  <div>
@@ -235,6 +250,9 @@ footer{padding:30px 0;color:var(--mute);font-size:14px;text-align:center}
 
 <script>
 document.getElementById('yr').textContent=new Date().getFullYear();
+(function(){var c=document.getElementById('car');if(!c)return;var paused=false,t;
+['mouseenter','touchstart','pointerdown','focusin'].forEach(function(e){c.addEventListener(e,function(){paused=true;clearTimeout(t);t=setTimeout(function(){paused=false},8000)},{passive:true})});
+setInterval(function(){if(paused||document.hidden)return;var w=c.querySelector('.slide').getBoundingClientRect().width+18;if(c.scrollLeft+c.clientWidth>=c.scrollWidth-10){c.scrollTo({left:0,behavior:'smooth'})}else{c.scrollBy({left:w,behavior:'smooth'})}},3500)})();
 function slideBy(d){var c=document.getElementById('car'),w=c.querySelector('.slide').getBoundingClientRect().width+18;c.scrollBy({left:d*w*(window.innerWidth>860?3:1),behavior:'smooth'})}
 (function(){
  var f=document.getElementById('leadForm'),m=document.getElementById('msg'),b=f.querySelector('button');
