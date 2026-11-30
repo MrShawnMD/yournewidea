@@ -34,10 +34,10 @@ h2{font-family:'Bricolage Grotesque',sans-serif;font-size:20px;margin:22px 0 10p
 .bet .money b{color:var(--ink)}
 .chance{font-family:'Bricolage Grotesque',sans-serif;font-size:26px;line-height:1}
 .leg{margin-top:12px}
-.leg .row{display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px;gap:8px}
+.leg .row{display:flex;justify-content:space-between;align-items:flex-start;font-size:13px;margin-bottom:2px;gap:8px}
 .leg .row .nm{font-weight:600}
 .leg .row .val{color:var(--ink2);white-space:nowrap}
-.bar{position:relative;height:16px;background:var(--track);border-radius:4px;overflow:visible;cursor:default}
+.bar{position:relative;height:16px;margin-top:18px;background:var(--track);border-radius:4px;overflow:visible;cursor:default}
 .bar .f{position:absolute;left:0;top:0;bottom:0;border-radius:0 4px 4px 0;background:var(--fill);transition:width .6s}
 .bar .t{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
 .bar .tl{position:absolute;top:-18px;font-size:10px;color:var(--mute);transform:translateX(-50%);white-space:nowrap}
@@ -99,7 +99,7 @@ const SINGLES=[
 const COMBOS=[
   {name:'3-pick combo',cost:99.99,pays:555.86,legs:['bijan70','hill15','pollard40']},
   {name:'3-pick combo (Price / Pollard / Hubbard)',cost:100,pays:333,legs:['price15','pollard40','hubbard60']},
-  {name:'3-pick combo (Price / Black / Ekeler)',cost:null,pays:null,legs:['price15','black15','ekeler15']}
+  {name:'3-pick combo (Price / Black / Ekeler)',cost:100,pays:null,legs:['price15','black15','ekeler15']}
 ];
 const UNIT={under:'pts',rec:'catches',rushYds:'rush yds',recYds:'rec yds',rushAtt:'carries',td:'TD'};
 
@@ -161,8 +161,8 @@ function render(){
   const sHTML=SINGLES.map(b=>{const S=legStatus(b.leg);staked+=b.cost;maxPay+=b.pays;ev+=b.pays*S.p;if(S.state==='hit')locked+=b.pays;
     return `<div class="bet"><div class="top"><div><div class="title">${LEGS[b.leg].label}</div><div class="money">Cost <b>${money(b.cost)}</b> · Pays <b>${money(b.pays)}</b></div></div><div class="chance" style="color:${S.state==='hit'?'var(--hit)':S.state==='lost'?'var(--lost)':'var(--ink)'}">${pct(S.p)}</div></div>${legHTML(b.leg,false)}</div>`}).join('');
   const cHTML=COMBOS.map(c=>{let p=1,dead=false,all=true;c.legs.forEach(l=>{const S=legStatus(l);p*=S.p;if(S.state==='lost')dead=true;if(S.state!=='hit')all=false});if(dead)p=0;
-    if(c.cost!=null){staked+=c.cost;maxPay+=c.pays;ev+=c.pays*p;if(all)locked+=c.pays;}
-    return `<div class="bet"><div class="top"><div><div class="title">${c.name} ${dead?'<span class="pill lost">✕ Dead</span>':all?'<span class="pill hit">✓ Cashed</span>':''}</div><div class="money">${c.cost==null?'Cost & payout not in screenshot — send the top of this combo':'Cost <b>'+money(c.cost)+'</b> · Pays <b>'+money(c.pays)+'</b>'}</div></div><div class="chance" style="color:${dead?'var(--lost)':all?'var(--hit)':'var(--ink)'}">${pct(p)}</div></div>${c.legs.map(l=>legHTML(l,true)).join('')}</div>`}).join('');
+    if(c.cost!=null){staked+=c.cost;if(c.pays!=null){maxPay+=c.pays;ev+=c.pays*p;if(all)locked+=c.pays;}}
+    return `<div class="bet"><div class="top"><div><div class="title">${c.name} ${dead?'<span class="pill lost">✕ Dead</span>':all?'<span class="pill hit">✓ Cashed</span>':''}</div><div class="money">${c.cost==null?'Cost & payout not in screenshot':'Cost <b>'+money(c.cost)+'</b>'+(c.pays==null?(dead?' · Lost':''):' · Pays <b>'+money(c.pays)+'</b>')}</div></div><div class="chance" style="color:${dead?'var(--lost)':all?'var(--hit)':'var(--ink)'}">${pct(p)}</div></div>${c.legs.map(l=>legHTML(l,true)).join('')}</div>`}).join('');
   document.getElementById('singles').innerHTML=sHTML;
   document.getElementById('combos').innerHTML=cHTML;
   document.getElementById('summary').innerHTML=[['Total bet',money(staked)],['If everything hits',money(maxPay)],['Already won',money(locked)],['Live expected value',money(ev)]].map(([k,v])=>`<div class="tile"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('');
