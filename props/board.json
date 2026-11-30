@@ -1,5 +1,5 @@
 {
- "built": "Mon Nov 30, 12:19 PM ET",
+ "built": "Mon Nov 30, 12:49 PM ET",
  "target": 0.75,
  "games": [
   {
@@ -29,7 +29,7 @@
      "offense": {
       "rush_rate": 0.405,
       "rush_rate_label": "balanced",
-      "r_rush": -0.53,
+      "r_rush": -0.496,
       "r_rush_label": "ignores the matchup",
       "r_script": 0.347,
       "r_script_label": "script-neutral",
@@ -251,7 +251,7 @@
      ],
      "allows": {
       "rb_ypc": 4.7,
-      "rb_ypc_rk": 5,
+      "rb_ypc_rk": 4,
       "rb_rush_ypg": 107.1,
       "rb_rush_ypg_rk": 7
      }
@@ -263,7 +263,7 @@
      "offense": {
       "rush_rate": 0.541,
       "rush_rate_label": "run-heavy",
-      "r_rush": 0.43,
+      "r_rush": 0.482,
       "r_rush_label": "attacks soft run fronts",
       "r_script": 0.603,
       "r_script_label": "runs to protect a lead",
@@ -591,10 +591,10 @@
       },
       {
        "take": 80,
-       "ask": 0.35,
+       "ask": 0.36,
        "bid": 0.34,
        "over_prob": 0.556,
-       "over_edge": 0.206,
+       "over_edge": 0.196,
        "under_prob": 0.444,
        "under_cost": 0.66,
        "under_edge": -0.216,
@@ -690,7 +690,7 @@
        "car": 19,
        "yds": 82,
        "hit": true,
-       "opp_ypc_allowed": 4.8
+       "opp_ypc_allowed": 4.57
       },
       {
        "week": 4,
@@ -784,306 +784,6 @@
       "rb_ypc_rk": 25,
       "rb_rush_ypg": 69.2,
       "rb_rush_ypg_rk": 28
-     }
-    },
-    {
-     "game": "CAR @ TB",
-     "when": "11/30 - 8:15 PM EST",
-     "player": "Bucky Irving",
-     "team": "TB",
-     "vs": "CAR",
-     "line_spread": "TB -3.5",
-     "total": 43.5,
-     "proj_mean": 98.1,
-     "his_mean": 89.3,
-     "opp_ypc": 4.7,
-     "matchup_mult": 1.045,
-     "env": 1.05,
-     "gp": 10,
-     "last1": 18,
-     "last2": 38,
-     "target": 0.75,
-     "pick": {
-      "dir": "over",
-      "label": "80+",
-      "prob": 0.6,
-      "cost": 0.53,
-      "edge": 0.07,
-      "ticker": "KXNFLRSHYDS-26NOV30CARTB-TBBIRVING7-80",
-      "take": 80,
-      "qualify": true
-     },
-     "at_target": {
-      "dir": "over",
-      "label": "60+",
-      "prob": 0.743,
-      "cost": 0.73,
-      "edge": 0.013,
-      "ticker": "KXNFLRSHYDS-26NOV30CARTB-TBBIRVING7-60",
-      "take": 60,
-      "qualify": false
-     },
-     "best": {
-      "dir": "over",
-      "label": "110+",
-      "prob": 0.386,
-      "cost": 0.25,
-      "edge": 0.136,
-      "ticker": "KXNFLRSHYDS-26NOV30CARTB-TBBIRVING7-110",
-      "take": 110
-     },
-     "buydown_cost": 0.066,
-     "ladder": [
-      {
-       "take": 50,
-       "ask": 0.83,
-       "bid": 0.82,
-       "over_prob": 0.816,
-       "over_edge": -0.014,
-       "under_prob": 0.184,
-       "under_cost": 0.18,
-       "under_edge": 0.004,
-       "ticker": "KXNFLRSHYDS-26NOV30CARTB-TBBIRVING7-50"
-      },
-      {
-       "take": 60,
-       "ask": 0.73,
-       "bid": 0.72,
-       "over_prob": 0.743,
-       "over_edge": 0.013,
-       "under_prob": 0.257,
-       "under_cost": 0.28,
-       "under_edge": -0.023,
-       "ticker": "KXNFLRSHYDS-26NOV30CARTB-TBBIRVING7-60"
-      },
-      {
-       "take": 70,
-       "ask": 0.63,
-       "bid": 0.62,
-       "over_prob": 0.637,
-       "over_edge": 0.007,
-       "under_prob": 0.363,
-       "under_cost": 0.38,
-       "under_edge": -0.017,
-       "ticker": "KXNFLRSHYDS-26NOV30CARTB-TBBIRVING7-70"
-      },
-      {
-       "take": 80,
-       "ask": 0.53,
-       "bid": 0.52,
-       "over_prob": 0.6,
-       "over_edge": 0.07,
-       "under_prob": 0.4,
-       "under_cost": 0.48,
-       "under_edge": -0.08,
-       "ticker": "KXNFLRSHYDS-26NOV30CARTB-TBBIRVING7-80"
-      },
-      {
-       "take": 90,
-       "ask": 0.43,
-       "bid": 0.42,
-       "over_prob": 0.55,
-       "over_edge": 0.12,
-       "under_prob": 0.45,
-       "under_cost": 0.58,
-       "under_edge": -0.13,
-       "ticker": "KXNFLRSHYDS-26NOV30CARTB-TBBIRVING7-90"
-      },
-      {
-       "take": 100,
-       "ask": 0.35,
-       "bid": 0.34,
-       "over_prob": 0.462,
-       "over_edge": 0.112,
-       "under_prob": 0.538,
-       "under_cost": 0.66,
-       "under_edge": -0.122,
-       "ticker": "KXNFLRSHYDS-26NOV30CARTB-TBBIRVING7-100"
-      },
-      {
-       "take": 110,
-       "ask": 0.25,
-       "bid": 0.23,
-       "over_prob": 0.386,
-       "over_edge": 0.136,
-       "under_prob": 0.614,
-       "under_cost": 0.77,
-       "under_edge": -0.156,
-       "ticker": "KXNFLRSHYDS-26NOV30CARTB-TBBIRVING7-110"
-      },
-      {
-       "take": 120,
-       "ask": 0.19,
-       "bid": 0.18,
-       "over_prob": 0.253,
-       "over_edge": 0.063,
-       "under_prob": 0.747,
-       "under_cost": 0.82,
-       "under_edge": -0.073,
-       "ticker": "KXNFLRSHYDS-26NOV30CARTB-TBBIRVING7-120"
-      },
-      {
-       "take": 130,
-       "ask": 0.15,
-       "bid": 0.14,
-       "over_prob": 0.202,
-       "over_edge": 0.052,
-       "under_prob": 0.798,
-       "under_cost": 0.86,
-       "under_edge": -0.062,
-       "ticker": "KXNFLRSHYDS-26NOV30CARTB-TBBIRVING7-130"
-      },
-      {
-       "take": 140,
-       "ask": 0.11,
-       "bid": 0.1,
-       "over_prob": 0.16,
-       "over_edge": 0.05,
-       "under_prob": 0.84,
-       "under_cost": 0.9,
-       "under_edge": -0.06,
-       "ticker": "KXNFLRSHYDS-26NOV30CARTB-TBBIRVING7-140"
-      },
-      {
-       "take": 150,
-       "ask": 0.07,
-       "bid": 0.06,
-       "over_prob": 0.127,
-       "over_edge": 0.057,
-       "under_prob": 0.873,
-       "under_cost": 0.94,
-       "under_edge": -0.067,
-       "ticker": "KXNFLRSHYDS-26NOV30CARTB-TBBIRVING7-150"
-      },
-      {
-       "take": 160,
-       "ask": 0.07,
-       "bid": 0.05,
-       "over_prob": 0.101,
-       "over_edge": 0.031,
-       "under_prob": 0.899,
-       "under_cost": 0.95,
-       "under_edge": -0.051,
-       "ticker": "KXNFLRSHYDS-26NOV30CARTB-TBBIRVING7-160"
-      }
-     ],
-     "log": [
-      {
-       "week": 1,
-       "opp": "CIN",
-       "car": 8,
-       "yds": 45,
-       "hit": false,
-       "opp_ypc_allowed": 4.38
-      },
-      {
-       "week": 2,
-       "opp": "CLE",
-       "car": 17,
-       "yds": 89,
-       "hit": true,
-       "opp_ypc_allowed": 4.8
-      },
-      {
-       "week": 3,
-       "opp": "MIN",
-       "car": 15,
-       "yds": 46,
-       "hit": false,
-       "opp_ypc_allowed": 4.32
-      },
-      {
-       "week": 4,
-       "opp": "GB",
-       "car": 16,
-       "yds": 61,
-       "hit": false,
-       "opp_ypc_allowed": 4.27
-      },
-      {
-       "week": 5,
-       "opp": "DAL",
-       "car": 21,
-       "yds": 165,
-       "hit": true,
-       "opp_ypc_allowed": 4.7
-      },
-      {
-       "week": 6,
-       "opp": "PIT",
-       "car": 19,
-       "yds": 46,
-       "hit": false,
-       "opp_ypc_allowed": 3.41
-      },
-      {
-       "week": 7,
-       "opp": "CAR",
-       "car": 24,
-       "yds": 106,
-       "hit": true,
-       "opp_ypc_allowed": 4.7
-      },
-      {
-       "week": 8,
-       "opp": "ATL",
-       "car": 27,
-       "yds": 170,
-       "hit": true,
-       "opp_ypc_allowed": 4.64
-      },
-      {
-       "week": 9,
-       "opp": "CHI",
-       "car": 20,
-       "yds": 97,
-       "hit": true,
-       "opp_ypc_allowed": 4.88
-      },
-      {
-       "week": 11,
-       "opp": "DET",
-       "car": 18,
-       "yds": 68,
-       "hit": false,
-       "opp_ypc_allowed": 4.0
-      }
-     ],
-     "log_hits": 5,
-     "log_n": 10,
-     "log_rate": 0.5,
-     "hinge": {
-      "clean": false,
-      "carries": 17,
-      "above": {
-       "hits": 5,
-       "n": 7
-      },
-      "below": {
-       "hits": 0,
-       "n": 3
-      },
-      "hit_carries": [
-       17,
-       20,
-       21,
-       24,
-       27
-      ],
-      "miss_carries": [
-       8,
-       15,
-       16,
-       18,
-       19
-      ],
-      "note": "Volume alone does not decide it - he has missed on 19 carries and cashed on 17. Needs efficiency too."
-     },
-     "opp_allows": {
-      "rb_ypc": 4.7,
-      "rb_ypc_rk": 5,
-      "rb_rush_ypg": 107.1,
-      "rb_rush_ypg_rk": 7
      }
     },
     {
@@ -1249,7 +949,7 @@
        "car": 2,
        "yds": 10,
        "hit": false,
-       "opp_ypc_allowed": 4.8
+       "opp_ypc_allowed": 4.57
       },
       {
        "week": 3,
@@ -1348,7 +1048,307 @@
      },
      "opp_allows": {
       "rb_ypc": 4.7,
-      "rb_ypc_rk": 5,
+      "rb_ypc_rk": 4,
+      "rb_rush_ypg": 107.1,
+      "rb_rush_ypg_rk": 7
+     }
+    },
+    {
+     "game": "CAR @ TB",
+     "when": "11/30 - 8:15 PM EST",
+     "player": "Bucky Irving",
+     "team": "TB",
+     "vs": "CAR",
+     "line_spread": "TB -3.5",
+     "total": 43.5,
+     "proj_mean": 98.1,
+     "his_mean": 89.3,
+     "opp_ypc": 4.7,
+     "matchup_mult": 1.045,
+     "env": 1.05,
+     "gp": 10,
+     "last1": 18,
+     "last2": 38,
+     "target": 0.75,
+     "pick": {
+      "dir": "over",
+      "label": "60+",
+      "prob": 0.743,
+      "cost": 0.71,
+      "edge": 0.033,
+      "ticker": "KXNFLRSHYDS-26NOV30CARTB-TBBIRVING7-60",
+      "take": 60,
+      "qualify": true
+     },
+     "at_target": {
+      "dir": "over",
+      "label": "60+",
+      "prob": 0.743,
+      "cost": 0.71,
+      "edge": 0.033,
+      "ticker": "KXNFLRSHYDS-26NOV30CARTB-TBBIRVING7-60",
+      "take": 60,
+      "qualify": true
+     },
+     "best": {
+      "dir": "over",
+      "label": "110+",
+      "prob": 0.386,
+      "cost": 0.24,
+      "edge": 0.146,
+      "ticker": "KXNFLRSHYDS-26NOV30CARTB-TBBIRVING7-110",
+      "take": 110
+     },
+     "buydown_cost": 0.113,
+     "ladder": [
+      {
+       "take": 50,
+       "ask": 0.83,
+       "bid": 0.82,
+       "over_prob": 0.816,
+       "over_edge": -0.014,
+       "under_prob": 0.184,
+       "under_cost": 0.18,
+       "under_edge": 0.004,
+       "ticker": "KXNFLRSHYDS-26NOV30CARTB-TBBIRVING7-50"
+      },
+      {
+       "take": 60,
+       "ask": 0.71,
+       "bid": 0.7,
+       "over_prob": 0.743,
+       "over_edge": 0.033,
+       "under_prob": 0.257,
+       "under_cost": 0.3,
+       "under_edge": -0.043,
+       "ticker": "KXNFLRSHYDS-26NOV30CARTB-TBBIRVING7-60"
+      },
+      {
+       "take": 70,
+       "ask": 0.61,
+       "bid": 0.6,
+       "over_prob": 0.637,
+       "over_edge": 0.027,
+       "under_prob": 0.363,
+       "under_cost": 0.4,
+       "under_edge": -0.037,
+       "ticker": "KXNFLRSHYDS-26NOV30CARTB-TBBIRVING7-70"
+      },
+      {
+       "take": 80,
+       "ask": 0.53,
+       "bid": 0.52,
+       "over_prob": 0.6,
+       "over_edge": 0.07,
+       "under_prob": 0.4,
+       "under_cost": 0.48,
+       "under_edge": -0.08,
+       "ticker": "KXNFLRSHYDS-26NOV30CARTB-TBBIRVING7-80"
+      },
+      {
+       "take": 90,
+       "ask": 0.43,
+       "bid": 0.42,
+       "over_prob": 0.55,
+       "over_edge": 0.12,
+       "under_prob": 0.45,
+       "under_cost": 0.58,
+       "under_edge": -0.13,
+       "ticker": "KXNFLRSHYDS-26NOV30CARTB-TBBIRVING7-90"
+      },
+      {
+       "take": 100,
+       "ask": 0.33,
+       "bid": 0.32,
+       "over_prob": 0.462,
+       "over_edge": 0.132,
+       "under_prob": 0.538,
+       "under_cost": 0.68,
+       "under_edge": -0.142,
+       "ticker": "KXNFLRSHYDS-26NOV30CARTB-TBBIRVING7-100"
+      },
+      {
+       "take": 110,
+       "ask": 0.24,
+       "bid": 0.23,
+       "over_prob": 0.386,
+       "over_edge": 0.146,
+       "under_prob": 0.614,
+       "under_cost": 0.77,
+       "under_edge": -0.156,
+       "ticker": "KXNFLRSHYDS-26NOV30CARTB-TBBIRVING7-110"
+      },
+      {
+       "take": 120,
+       "ask": 0.19,
+       "bid": 0.18,
+       "over_prob": 0.253,
+       "over_edge": 0.063,
+       "under_prob": 0.747,
+       "under_cost": 0.82,
+       "under_edge": -0.073,
+       "ticker": "KXNFLRSHYDS-26NOV30CARTB-TBBIRVING7-120"
+      },
+      {
+       "take": 130,
+       "ask": 0.14,
+       "bid": 0.12,
+       "over_prob": 0.202,
+       "over_edge": 0.062,
+       "under_prob": 0.798,
+       "under_cost": 0.88,
+       "under_edge": -0.082,
+       "ticker": "KXNFLRSHYDS-26NOV30CARTB-TBBIRVING7-130"
+      },
+      {
+       "take": 140,
+       "ask": 0.1,
+       "bid": 0.08,
+       "over_prob": 0.16,
+       "over_edge": 0.06,
+       "under_prob": 0.84,
+       "under_cost": 0.92,
+       "under_edge": -0.08,
+       "ticker": "KXNFLRSHYDS-26NOV30CARTB-TBBIRVING7-140"
+      },
+      {
+       "take": 150,
+       "ask": 0.07,
+       "bid": 0.06,
+       "over_prob": 0.127,
+       "over_edge": 0.057,
+       "under_prob": 0.873,
+       "under_cost": 0.94,
+       "under_edge": -0.067,
+       "ticker": "KXNFLRSHYDS-26NOV30CARTB-TBBIRVING7-150"
+      },
+      {
+       "take": 160,
+       "ask": 0.06,
+       "bid": 0.04,
+       "over_prob": 0.101,
+       "over_edge": 0.041,
+       "under_prob": 0.899,
+       "under_cost": 0.96,
+       "under_edge": -0.061,
+       "ticker": "KXNFLRSHYDS-26NOV30CARTB-TBBIRVING7-160"
+      }
+     ],
+     "log": [
+      {
+       "week": 1,
+       "opp": "CIN",
+       "car": 8,
+       "yds": 45,
+       "hit": false,
+       "opp_ypc_allowed": 4.38
+      },
+      {
+       "week": 2,
+       "opp": "CLE",
+       "car": 17,
+       "yds": 89,
+       "hit": true,
+       "opp_ypc_allowed": 4.57
+      },
+      {
+       "week": 3,
+       "opp": "MIN",
+       "car": 15,
+       "yds": 46,
+       "hit": false,
+       "opp_ypc_allowed": 4.32
+      },
+      {
+       "week": 4,
+       "opp": "GB",
+       "car": 16,
+       "yds": 61,
+       "hit": true,
+       "opp_ypc_allowed": 4.27
+      },
+      {
+       "week": 5,
+       "opp": "DAL",
+       "car": 21,
+       "yds": 165,
+       "hit": true,
+       "opp_ypc_allowed": 4.7
+      },
+      {
+       "week": 6,
+       "opp": "PIT",
+       "car": 19,
+       "yds": 46,
+       "hit": false,
+       "opp_ypc_allowed": 3.41
+      },
+      {
+       "week": 7,
+       "opp": "CAR",
+       "car": 24,
+       "yds": 106,
+       "hit": true,
+       "opp_ypc_allowed": 4.7
+      },
+      {
+       "week": 8,
+       "opp": "ATL",
+       "car": 27,
+       "yds": 170,
+       "hit": true,
+       "opp_ypc_allowed": 4.64
+      },
+      {
+       "week": 9,
+       "opp": "CHI",
+       "car": 20,
+       "yds": 97,
+       "hit": true,
+       "opp_ypc_allowed": 4.88
+      },
+      {
+       "week": 11,
+       "opp": "DET",
+       "car": 18,
+       "yds": 68,
+       "hit": true,
+       "opp_ypc_allowed": 4.0
+      }
+     ],
+     "log_hits": 7,
+     "log_n": 10,
+     "log_rate": 0.7,
+     "hinge": {
+      "clean": false,
+      "carries": 16,
+      "above": {
+       "hits": 7,
+       "n": 8
+      },
+      "below": {
+       "hits": 0,
+       "n": 2
+      },
+      "hit_carries": [
+       16,
+       17,
+       18,
+       20,
+       21,
+       24,
+       27
+      ],
+      "miss_carries": [
+       8,
+       15,
+       19
+      ],
+      "note": "Volume alone does not decide it - he has missed on 19 carries and cashed on 16. Needs efficiency too."
+     },
+     "opp_allows": {
+      "rb_ypc": 4.7,
+      "rb_ypc_rk": 4,
       "rb_rush_ypg": 107.1,
       "rb_rush_ypg_rk": 7
      }
@@ -1462,10 +1462,10 @@
     },
     {
      "take": 80,
-     "ask": 0.35,
+     "ask": 0.36,
      "bid": 0.34,
      "over_prob": 0.556,
-     "over_edge": 0.206,
+     "over_edge": 0.196,
      "under_prob": 0.444,
      "under_cost": 0.66,
      "under_edge": -0.216,
@@ -1561,7 +1561,7 @@
      "car": 19,
      "yds": 82,
      "hit": true,
-     "opp_ypc_allowed": 4.8
+     "opp_ypc_allowed": 4.57
     },
     {
      "week": 4,
@@ -1655,307 +1655,6 @@
     "rb_ypc_rk": 25,
     "rb_rush_ypg": 69.2,
     "rb_rush_ypg_rk": 28
-   },
-   "weather_verdict": "67F, 3 mph wind, 14% precip. Nothing here moves a rushing number."
-  },
-  {
-   "game": "CAR @ TB",
-   "when": "11/30 - 8:15 PM EST",
-   "player": "Bucky Irving",
-   "team": "TB",
-   "vs": "CAR",
-   "line_spread": "TB -3.5",
-   "total": 43.5,
-   "proj_mean": 98.1,
-   "his_mean": 89.3,
-   "opp_ypc": 4.7,
-   "matchup_mult": 1.045,
-   "env": 1.05,
-   "gp": 10,
-   "last1": 18,
-   "last2": 38,
-   "target": 0.75,
-   "pick": {
-    "dir": "over",
-    "label": "80+",
-    "prob": 0.6,
-    "cost": 0.53,
-    "edge": 0.07,
-    "ticker": "KXNFLRSHYDS-26NOV30CARTB-TBBIRVING7-80",
-    "take": 80,
-    "qualify": true
-   },
-   "at_target": {
-    "dir": "over",
-    "label": "60+",
-    "prob": 0.743,
-    "cost": 0.73,
-    "edge": 0.013,
-    "ticker": "KXNFLRSHYDS-26NOV30CARTB-TBBIRVING7-60",
-    "take": 60,
-    "qualify": false
-   },
-   "best": {
-    "dir": "over",
-    "label": "110+",
-    "prob": 0.386,
-    "cost": 0.25,
-    "edge": 0.136,
-    "ticker": "KXNFLRSHYDS-26NOV30CARTB-TBBIRVING7-110",
-    "take": 110
-   },
-   "buydown_cost": 0.066,
-   "ladder": [
-    {
-     "take": 50,
-     "ask": 0.83,
-     "bid": 0.82,
-     "over_prob": 0.816,
-     "over_edge": -0.014,
-     "under_prob": 0.184,
-     "under_cost": 0.18,
-     "under_edge": 0.004,
-     "ticker": "KXNFLRSHYDS-26NOV30CARTB-TBBIRVING7-50"
-    },
-    {
-     "take": 60,
-     "ask": 0.73,
-     "bid": 0.72,
-     "over_prob": 0.743,
-     "over_edge": 0.013,
-     "under_prob": 0.257,
-     "under_cost": 0.28,
-     "under_edge": -0.023,
-     "ticker": "KXNFLRSHYDS-26NOV30CARTB-TBBIRVING7-60"
-    },
-    {
-     "take": 70,
-     "ask": 0.63,
-     "bid": 0.62,
-     "over_prob": 0.637,
-     "over_edge": 0.007,
-     "under_prob": 0.363,
-     "under_cost": 0.38,
-     "under_edge": -0.017,
-     "ticker": "KXNFLRSHYDS-26NOV30CARTB-TBBIRVING7-70"
-    },
-    {
-     "take": 80,
-     "ask": 0.53,
-     "bid": 0.52,
-     "over_prob": 0.6,
-     "over_edge": 0.07,
-     "under_prob": 0.4,
-     "under_cost": 0.48,
-     "under_edge": -0.08,
-     "ticker": "KXNFLRSHYDS-26NOV30CARTB-TBBIRVING7-80"
-    },
-    {
-     "take": 90,
-     "ask": 0.43,
-     "bid": 0.42,
-     "over_prob": 0.55,
-     "over_edge": 0.12,
-     "under_prob": 0.45,
-     "under_cost": 0.58,
-     "under_edge": -0.13,
-     "ticker": "KXNFLRSHYDS-26NOV30CARTB-TBBIRVING7-90"
-    },
-    {
-     "take": 100,
-     "ask": 0.35,
-     "bid": 0.34,
-     "over_prob": 0.462,
-     "over_edge": 0.112,
-     "under_prob": 0.538,
-     "under_cost": 0.66,
-     "under_edge": -0.122,
-     "ticker": "KXNFLRSHYDS-26NOV30CARTB-TBBIRVING7-100"
-    },
-    {
-     "take": 110,
-     "ask": 0.25,
-     "bid": 0.23,
-     "over_prob": 0.386,
-     "over_edge": 0.136,
-     "under_prob": 0.614,
-     "under_cost": 0.77,
-     "under_edge": -0.156,
-     "ticker": "KXNFLRSHYDS-26NOV30CARTB-TBBIRVING7-110"
-    },
-    {
-     "take": 120,
-     "ask": 0.19,
-     "bid": 0.18,
-     "over_prob": 0.253,
-     "over_edge": 0.063,
-     "under_prob": 0.747,
-     "under_cost": 0.82,
-     "under_edge": -0.073,
-     "ticker": "KXNFLRSHYDS-26NOV30CARTB-TBBIRVING7-120"
-    },
-    {
-     "take": 130,
-     "ask": 0.15,
-     "bid": 0.14,
-     "over_prob": 0.202,
-     "over_edge": 0.052,
-     "under_prob": 0.798,
-     "under_cost": 0.86,
-     "under_edge": -0.062,
-     "ticker": "KXNFLRSHYDS-26NOV30CARTB-TBBIRVING7-130"
-    },
-    {
-     "take": 140,
-     "ask": 0.11,
-     "bid": 0.1,
-     "over_prob": 0.16,
-     "over_edge": 0.05,
-     "under_prob": 0.84,
-     "under_cost": 0.9,
-     "under_edge": -0.06,
-     "ticker": "KXNFLRSHYDS-26NOV30CARTB-TBBIRVING7-140"
-    },
-    {
-     "take": 150,
-     "ask": 0.07,
-     "bid": 0.06,
-     "over_prob": 0.127,
-     "over_edge": 0.057,
-     "under_prob": 0.873,
-     "under_cost": 0.94,
-     "under_edge": -0.067,
-     "ticker": "KXNFLRSHYDS-26NOV30CARTB-TBBIRVING7-150"
-    },
-    {
-     "take": 160,
-     "ask": 0.07,
-     "bid": 0.05,
-     "over_prob": 0.101,
-     "over_edge": 0.031,
-     "under_prob": 0.899,
-     "under_cost": 0.95,
-     "under_edge": -0.051,
-     "ticker": "KXNFLRSHYDS-26NOV30CARTB-TBBIRVING7-160"
-    }
-   ],
-   "log": [
-    {
-     "week": 1,
-     "opp": "CIN",
-     "car": 8,
-     "yds": 45,
-     "hit": false,
-     "opp_ypc_allowed": 4.38
-    },
-    {
-     "week": 2,
-     "opp": "CLE",
-     "car": 17,
-     "yds": 89,
-     "hit": true,
-     "opp_ypc_allowed": 4.8
-    },
-    {
-     "week": 3,
-     "opp": "MIN",
-     "car": 15,
-     "yds": 46,
-     "hit": false,
-     "opp_ypc_allowed": 4.32
-    },
-    {
-     "week": 4,
-     "opp": "GB",
-     "car": 16,
-     "yds": 61,
-     "hit": false,
-     "opp_ypc_allowed": 4.27
-    },
-    {
-     "week": 5,
-     "opp": "DAL",
-     "car": 21,
-     "yds": 165,
-     "hit": true,
-     "opp_ypc_allowed": 4.7
-    },
-    {
-     "week": 6,
-     "opp": "PIT",
-     "car": 19,
-     "yds": 46,
-     "hit": false,
-     "opp_ypc_allowed": 3.41
-    },
-    {
-     "week": 7,
-     "opp": "CAR",
-     "car": 24,
-     "yds": 106,
-     "hit": true,
-     "opp_ypc_allowed": 4.7
-    },
-    {
-     "week": 8,
-     "opp": "ATL",
-     "car": 27,
-     "yds": 170,
-     "hit": true,
-     "opp_ypc_allowed": 4.64
-    },
-    {
-     "week": 9,
-     "opp": "CHI",
-     "car": 20,
-     "yds": 97,
-     "hit": true,
-     "opp_ypc_allowed": 4.88
-    },
-    {
-     "week": 11,
-     "opp": "DET",
-     "car": 18,
-     "yds": 68,
-     "hit": false,
-     "opp_ypc_allowed": 4.0
-    }
-   ],
-   "log_hits": 5,
-   "log_n": 10,
-   "log_rate": 0.5,
-   "hinge": {
-    "clean": false,
-    "carries": 17,
-    "above": {
-     "hits": 5,
-     "n": 7
-    },
-    "below": {
-     "hits": 0,
-     "n": 3
-    },
-    "hit_carries": [
-     17,
-     20,
-     21,
-     24,
-     27
-    ],
-    "miss_carries": [
-     8,
-     15,
-     16,
-     18,
-     19
-    ],
-    "note": "Volume alone does not decide it - he has missed on 19 carries and cashed on 17. Needs efficiency too."
-   },
-   "opp_allows": {
-    "rb_ypc": 4.7,
-    "rb_ypc_rk": 5,
-    "rb_rush_ypg": 107.1,
-    "rb_rush_ypg_rk": 7
    },
    "weather_verdict": "67F, 3 mph wind, 14% precip. Nothing here moves a rushing number."
   },
@@ -2122,7 +1821,7 @@
      "car": 2,
      "yds": 10,
      "hit": false,
-     "opp_ypc_allowed": 4.8
+     "opp_ypc_allowed": 4.57
     },
     {
      "week": 3,
@@ -2221,7 +1920,308 @@
    },
    "opp_allows": {
     "rb_ypc": 4.7,
-    "rb_ypc_rk": 5,
+    "rb_ypc_rk": 4,
+    "rb_rush_ypg": 107.1,
+    "rb_rush_ypg_rk": 7
+   },
+   "weather_verdict": "67F, 3 mph wind, 14% precip. Nothing here moves a rushing number."
+  },
+  {
+   "game": "CAR @ TB",
+   "when": "11/30 - 8:15 PM EST",
+   "player": "Bucky Irving",
+   "team": "TB",
+   "vs": "CAR",
+   "line_spread": "TB -3.5",
+   "total": 43.5,
+   "proj_mean": 98.1,
+   "his_mean": 89.3,
+   "opp_ypc": 4.7,
+   "matchup_mult": 1.045,
+   "env": 1.05,
+   "gp": 10,
+   "last1": 18,
+   "last2": 38,
+   "target": 0.75,
+   "pick": {
+    "dir": "over",
+    "label": "60+",
+    "prob": 0.743,
+    "cost": 0.71,
+    "edge": 0.033,
+    "ticker": "KXNFLRSHYDS-26NOV30CARTB-TBBIRVING7-60",
+    "take": 60,
+    "qualify": true
+   },
+   "at_target": {
+    "dir": "over",
+    "label": "60+",
+    "prob": 0.743,
+    "cost": 0.71,
+    "edge": 0.033,
+    "ticker": "KXNFLRSHYDS-26NOV30CARTB-TBBIRVING7-60",
+    "take": 60,
+    "qualify": true
+   },
+   "best": {
+    "dir": "over",
+    "label": "110+",
+    "prob": 0.386,
+    "cost": 0.24,
+    "edge": 0.146,
+    "ticker": "KXNFLRSHYDS-26NOV30CARTB-TBBIRVING7-110",
+    "take": 110
+   },
+   "buydown_cost": 0.113,
+   "ladder": [
+    {
+     "take": 50,
+     "ask": 0.83,
+     "bid": 0.82,
+     "over_prob": 0.816,
+     "over_edge": -0.014,
+     "under_prob": 0.184,
+     "under_cost": 0.18,
+     "under_edge": 0.004,
+     "ticker": "KXNFLRSHYDS-26NOV30CARTB-TBBIRVING7-50"
+    },
+    {
+     "take": 60,
+     "ask": 0.71,
+     "bid": 0.7,
+     "over_prob": 0.743,
+     "over_edge": 0.033,
+     "under_prob": 0.257,
+     "under_cost": 0.3,
+     "under_edge": -0.043,
+     "ticker": "KXNFLRSHYDS-26NOV30CARTB-TBBIRVING7-60"
+    },
+    {
+     "take": 70,
+     "ask": 0.61,
+     "bid": 0.6,
+     "over_prob": 0.637,
+     "over_edge": 0.027,
+     "under_prob": 0.363,
+     "under_cost": 0.4,
+     "under_edge": -0.037,
+     "ticker": "KXNFLRSHYDS-26NOV30CARTB-TBBIRVING7-70"
+    },
+    {
+     "take": 80,
+     "ask": 0.53,
+     "bid": 0.52,
+     "over_prob": 0.6,
+     "over_edge": 0.07,
+     "under_prob": 0.4,
+     "under_cost": 0.48,
+     "under_edge": -0.08,
+     "ticker": "KXNFLRSHYDS-26NOV30CARTB-TBBIRVING7-80"
+    },
+    {
+     "take": 90,
+     "ask": 0.43,
+     "bid": 0.42,
+     "over_prob": 0.55,
+     "over_edge": 0.12,
+     "under_prob": 0.45,
+     "under_cost": 0.58,
+     "under_edge": -0.13,
+     "ticker": "KXNFLRSHYDS-26NOV30CARTB-TBBIRVING7-90"
+    },
+    {
+     "take": 100,
+     "ask": 0.33,
+     "bid": 0.32,
+     "over_prob": 0.462,
+     "over_edge": 0.132,
+     "under_prob": 0.538,
+     "under_cost": 0.68,
+     "under_edge": -0.142,
+     "ticker": "KXNFLRSHYDS-26NOV30CARTB-TBBIRVING7-100"
+    },
+    {
+     "take": 110,
+     "ask": 0.24,
+     "bid": 0.23,
+     "over_prob": 0.386,
+     "over_edge": 0.146,
+     "under_prob": 0.614,
+     "under_cost": 0.77,
+     "under_edge": -0.156,
+     "ticker": "KXNFLRSHYDS-26NOV30CARTB-TBBIRVING7-110"
+    },
+    {
+     "take": 120,
+     "ask": 0.19,
+     "bid": 0.18,
+     "over_prob": 0.253,
+     "over_edge": 0.063,
+     "under_prob": 0.747,
+     "under_cost": 0.82,
+     "under_edge": -0.073,
+     "ticker": "KXNFLRSHYDS-26NOV30CARTB-TBBIRVING7-120"
+    },
+    {
+     "take": 130,
+     "ask": 0.14,
+     "bid": 0.12,
+     "over_prob": 0.202,
+     "over_edge": 0.062,
+     "under_prob": 0.798,
+     "under_cost": 0.88,
+     "under_edge": -0.082,
+     "ticker": "KXNFLRSHYDS-26NOV30CARTB-TBBIRVING7-130"
+    },
+    {
+     "take": 140,
+     "ask": 0.1,
+     "bid": 0.08,
+     "over_prob": 0.16,
+     "over_edge": 0.06,
+     "under_prob": 0.84,
+     "under_cost": 0.92,
+     "under_edge": -0.08,
+     "ticker": "KXNFLRSHYDS-26NOV30CARTB-TBBIRVING7-140"
+    },
+    {
+     "take": 150,
+     "ask": 0.07,
+     "bid": 0.06,
+     "over_prob": 0.127,
+     "over_edge": 0.057,
+     "under_prob": 0.873,
+     "under_cost": 0.94,
+     "under_edge": -0.067,
+     "ticker": "KXNFLRSHYDS-26NOV30CARTB-TBBIRVING7-150"
+    },
+    {
+     "take": 160,
+     "ask": 0.06,
+     "bid": 0.04,
+     "over_prob": 0.101,
+     "over_edge": 0.041,
+     "under_prob": 0.899,
+     "under_cost": 0.96,
+     "under_edge": -0.061,
+     "ticker": "KXNFLRSHYDS-26NOV30CARTB-TBBIRVING7-160"
+    }
+   ],
+   "log": [
+    {
+     "week": 1,
+     "opp": "CIN",
+     "car": 8,
+     "yds": 45,
+     "hit": false,
+     "opp_ypc_allowed": 4.38
+    },
+    {
+     "week": 2,
+     "opp": "CLE",
+     "car": 17,
+     "yds": 89,
+     "hit": true,
+     "opp_ypc_allowed": 4.57
+    },
+    {
+     "week": 3,
+     "opp": "MIN",
+     "car": 15,
+     "yds": 46,
+     "hit": false,
+     "opp_ypc_allowed": 4.32
+    },
+    {
+     "week": 4,
+     "opp": "GB",
+     "car": 16,
+     "yds": 61,
+     "hit": true,
+     "opp_ypc_allowed": 4.27
+    },
+    {
+     "week": 5,
+     "opp": "DAL",
+     "car": 21,
+     "yds": 165,
+     "hit": true,
+     "opp_ypc_allowed": 4.7
+    },
+    {
+     "week": 6,
+     "opp": "PIT",
+     "car": 19,
+     "yds": 46,
+     "hit": false,
+     "opp_ypc_allowed": 3.41
+    },
+    {
+     "week": 7,
+     "opp": "CAR",
+     "car": 24,
+     "yds": 106,
+     "hit": true,
+     "opp_ypc_allowed": 4.7
+    },
+    {
+     "week": 8,
+     "opp": "ATL",
+     "car": 27,
+     "yds": 170,
+     "hit": true,
+     "opp_ypc_allowed": 4.64
+    },
+    {
+     "week": 9,
+     "opp": "CHI",
+     "car": 20,
+     "yds": 97,
+     "hit": true,
+     "opp_ypc_allowed": 4.88
+    },
+    {
+     "week": 11,
+     "opp": "DET",
+     "car": 18,
+     "yds": 68,
+     "hit": true,
+     "opp_ypc_allowed": 4.0
+    }
+   ],
+   "log_hits": 7,
+   "log_n": 10,
+   "log_rate": 0.7,
+   "hinge": {
+    "clean": false,
+    "carries": 16,
+    "above": {
+     "hits": 7,
+     "n": 8
+    },
+    "below": {
+     "hits": 0,
+     "n": 2
+    },
+    "hit_carries": [
+     16,
+     17,
+     18,
+     20,
+     21,
+     24,
+     27
+    ],
+    "miss_carries": [
+     8,
+     15,
+     19
+    ],
+    "note": "Volume alone does not decide it - he has missed on 19 carries and cashed on 16. Needs efficiency too."
+   },
+   "opp_allows": {
+    "rb_ypc": 4.7,
+    "rb_ypc_rk": 4,
     "rb_rush_ypg": 107.1,
     "rb_rush_ypg_rk": 7
    },

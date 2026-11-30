@@ -1,5 +1,5 @@
 {
- "built": "Mon Nov 30, 12:19 PM ET",
+ "built": "Mon Nov 30, 12:49 PM ET",
  "floor": 0.78,
  "min_cushion": 0.03,
  "rows": [
@@ -87,15 +87,15 @@
    "dir": "under",
    "take": 160,
    "label": "under 160",
-   "cost": 0.95,
+   "cost": 0.96,
    "prob": 0.899,
-   "breakeven": 0.95,
-   "cushion": -0.051,
-   "win_on_100": 5,
-   "risk_reward": 19.0,
+   "breakeven": 0.96,
+   "cushion": -0.061,
+   "win_on_100": 4,
+   "risk_reward": 24.0,
    "qualify": false,
    "ticker": "KXNFLRSHYDS-26NOV30CARTB-TBBIRVING7-160",
-   "log_hits": 5,
+   "log_hits": 7,
    "log_n": 10
   },
   {
@@ -152,7 +152,7 @@
    "risk_reward": 15.7,
    "qualify": false,
    "ticker": "KXNFLRSHYDS-26NOV30CARTB-TBBIRVING7-150",
-   "log_hits": 5,
+   "log_hits": 7,
    "log_n": 10
   },
   {
@@ -182,15 +182,15 @@
    "dir": "under",
    "take": 140,
    "label": "under 140",
-   "cost": 0.9,
+   "cost": 0.92,
    "prob": 0.84,
-   "breakeven": 0.9,
-   "cushion": -0.06,
-   "win_on_100": 11,
-   "risk_reward": 9.0,
+   "breakeven": 0.92,
+   "cushion": -0.08,
+   "win_on_100": 9,
+   "risk_reward": 11.5,
    "qualify": false,
    "ticker": "KXNFLRSHYDS-26NOV30CARTB-TBBIRVING7-140",
-   "log_hits": 5,
+   "log_hits": 7,
    "log_n": 10
   },
   {
@@ -247,7 +247,7 @@
    "risk_reward": 4.9,
    "qualify": false,
    "ticker": "KXNFLRSHYDS-26NOV30CARTB-TBBIRVING7-50",
-   "log_hits": 5,
+   "log_hits": 7,
    "log_n": 10
   },
   {
@@ -258,15 +258,15 @@
    "dir": "under",
    "take": 130,
    "label": "under 130",
-   "cost": 0.86,
+   "cost": 0.88,
    "prob": 0.798,
-   "breakeven": 0.86,
-   "cushion": -0.062,
-   "win_on_100": 16,
-   "risk_reward": 6.1,
+   "breakeven": 0.88,
+   "cushion": -0.082,
+   "win_on_100": 14,
+   "risk_reward": 7.3,
    "qualify": false,
    "ticker": "KXNFLRSHYDS-26NOV30CARTB-TBBIRVING7-130",
-   "log_hits": 5,
+   "log_hits": 7,
    "log_n": 10
   },
   {
