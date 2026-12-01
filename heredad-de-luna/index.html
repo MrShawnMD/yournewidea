@@ -69,11 +69,28 @@ p.body{max-width:56ch;margin-top:16px;color:#4A3B2D}
 
 /* ---------- the two bottles: one dial between them */
 .pour{background:var(--night);color:#F2EADB}
-.pour .grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
-@media(max-width:900px){.pour .grid{grid-template-columns:1fr;gap:40px}}
-.frame{position:relative;aspect-ratio:4/5;border-radius:3px;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.45)}
-.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.frame .a{opacity:0}
+.pour .head{text-align:center;max-width:760px;margin:0 auto 56px}
+.pour .head .lead{margin-left:auto;margin-right:auto}
+.pour .grid{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:44px;align-items:center}
+.frame{position:relative;aspect-ratio:4/5;border-radius:3px;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.45);background:#0E1418;transition:opacity .08s linear,transform .08s linear}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .08s linear}
+.frame figcaption{position:absolute;left:0;right:0;bottom:0;padding:16px 18px;font-family:var(--cap);letter-spacing:.16em;font-size:15px;background:linear-gradient(transparent,rgba(0,0,0,.55));transition:opacity .08s linear}
+.frame.bl figcaption{color:#DCE5F5}.frame.an figcaption{color:#F0C48C}
+.middle{display:flex;flex-direction:column}
+.season{position:relative;aspect-ratio:16/10;border-radius:3px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.4)}
+.season img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.season .fall{opacity:0}
+.season .tag{position:absolute;top:14px;left:14px;font-family:var(--cap);font-size:13px;letter-spacing:.16em;color:#FBF4E6;background:rgba(10,14,18,.55);padding:6px 11px;border-radius:2px}
+.season .leaves{position:absolute;inset:0;pointer-events:none;opacity:0}
+.season .leaves i{position:absolute;top:-6%;width:10px;height:7px;border-radius:7px 0;background:#C8642A;animation:fallleaf linear infinite}
+@keyframes fallleaf{to{transform:translate(-40px,115%) rotate(540deg)}}
+@media(prefers-reduced-motion:reduce){.season .leaves{display:none}}
+.pour .dial{margin:28px auto 0;max-width:none;width:100%}
+.pour .dial label{text-align:center}
+@media(max-width:1000px){
+  .pour .grid{grid-template-columns:1fr 1fr;gap:20px}
+  .pour .middle{grid-column:1/-1;order:3}
+}
 .pour h2{color:#FBF4E6}
 .pour .lead{color:#E6D8BE}
 .dial{margin-top:40px;max-width:440px}
@@ -163,20 +180,34 @@ footer .wordmark{color:#F2EADB}
 </section>
 
 <section class="pour" id="bottles">
-  <div class="wrap grid">
-    <div class="frame" aria-hidden="true">
-      <img class="b" src="img/blanco.jpg" alt="">
-      <img class="a" id="anejoImg" src="img/anejo.jpg" alt="">
-    </div>
-    <div>
+  <div class="wrap">
+    <div class="head">
       <h2>Two bottles, one recipe</h2>
-      <p class="lead">The Blanco is the agave as it leaves the still. The Añejo is the same spirit, left to rest in oak.</p>
-      <div class="dial">
-        <label for="age">Slide to see what time in the barrel does</label>
-        <input type="range" id="age" min="0" max="100" value="0" aria-valuetext="Blanco">
-        <div class="ends"><span>BLANCO</span><span>AÑEJO</span></div>
+      <p class="lead">The Blanco is the agave as it leaves the still. The Añejo is the same spirit, left to rest in oak while the seasons turn.</p>
+    </div>
+    <div class="grid">
+      <figure class="frame bl" id="blancoFrame">
+        <img src="img/blanco.jpg" alt="Heredad de Luna Blanco">
+        <figcaption>BLANCO</figcaption>
+      </figure>
+      <div class="middle">
+        <div class="season" aria-hidden="true">
+          <img src="img/season-summer.jpg" alt="">
+          <img class="fall" id="fallImg" src="img/season-fall.jpg" alt="">
+          <div class="leaves" id="leaves"></div>
+          <span class="tag" id="seasonTag">SUMMER</span>
+        </div>
+        <div class="dial">
+          <label for="age">Slide to see what time in the barrel does</label>
+          <input type="range" id="age" min="0" max="100" value="0" aria-valuetext="Blanco">
+          <div class="ends"><span>BLANCO</span><span>AÑEJO</span></div>
+        </div>
+        <div class="notes" id="notes" aria-live="polite"></div>
       </div>
-      <div class="notes" id="notes" aria-live="polite"></div>
+      <figure class="frame an" id="anejoFrame">
+        <img src="img/anejo.jpg" alt="Heredad de Luna Añejo">
+        <figcaption>AÑEJO</figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -271,11 +302,18 @@ footer .wordmark{color:#F2EADB}
 <script src="shop.js" defer></script>
 <script>
 (function(){
-  const r=document.getElementById('age'),img=document.getElementById('anejoImg'),n=document.getElementById('notes');
+  const r=document.getElementById('age'),n=document.getElementById('notes');
+  const bf=document.getElementById('blancoFrame'),af=document.getElementById('anejoFrame');
+  const fall=document.getElementById('fallImg'),tag=document.getElementById('seasonTag'),lv=document.getElementById('leaves');
+  for(let i=0;i<18;i++){const e=document.createElement('i');e.style.left=(Math.random()*100)+'%';e.style.animationDuration=(4+Math.random()*5)+'s';e.style.animationDelay=(-Math.random()*8)+'s';e.style.background=['#C8642A','#A8401E','#D98B2E','#8E3A1C'][i%4];lv.appendChild(e)}
   const B={t:'Blanco',a:'Unaged. Bottled fresh from the still.',d:[['Nose','Cooked agave, citrus peel, wet stone'],['Taste','Bright and peppery, a touch of sweetness'],['Best','Neat, or in a simple margarita']]};
   const A={t:'Añejo',a:'Rested in oak barrels.',d:[['Nose','Vanilla, toasted oak, dried fruit'],['Taste','Round and warm, the agave still showing'],['Best','Neat, slowly, after dinner']]};
   let last='';
-  function draw(){const v=+r.value/100;img.style.opacity=v;const e=v<.5?B:A;
+  function draw(){const v=+r.value/100;
+    bf.style.opacity=1-v;af.style.opacity=v;bf.style.transform='scale('+(1-.04*v)+')';af.style.transform='scale('+(.96+.04*v)+')';
+    fall.style.opacity=v;lv.style.opacity=Math.max(0,(v-.45)*1.8);
+    tag.textContent=v<.25?'SUMMER':v<.6?'LATE SUMMER':v<.85?'EARLY FALL':'FALL';
+    const e=v<.5?B:A;
     if(e.t!==last){last=e.t;n.innerHTML=`<h3>${e.t}</h3><p class="age">${e.a}</p><dl>${e.d.map(([k,x])=>`<dt>${k}</dt><dd>${x}</dd>`).join('')}</dl>`}
     r.setAttribute('aria-valuetext',e.t)}
   r.addEventListener('input',draw);draw();
