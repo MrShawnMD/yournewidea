@@ -272,6 +272,11 @@ footer{background:var(--brushed),linear-gradient(180deg,#2A303A,#14181F);color:#
 .nothing .ticks{margin-top:0}
 .ticks b{font-weight:700}
 @media(max-width:900px){.qg{grid-template-columns:1fr}.qcard{padding:18px}.hero .wrap>div:last-child{margin-top:0}}
+
+/* showcase first */
+.hero .wrap{grid-template-columns:1.1fr 1fr;gap:56px}
+.hero .wrap>div:last-child{order:-1;margin-top:58px}
+@media(max-width:900px){.hero{padding-top:92px}.hero .wrap>div:last-child{order:-1;margin-top:0}.hero .wrap{grid-template-columns:1fr;gap:30px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
