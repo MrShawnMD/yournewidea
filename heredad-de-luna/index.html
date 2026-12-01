@@ -48,6 +48,12 @@ a{color:inherit}
 .hero h1{font-family:var(--cap);font-weight:400;font-size:clamp(48px,8.4vw,120px);line-height:.98;letter-spacing:.04em}
 .hero h1 span{display:block}
 .hero .sub{font-style:italic;font-size:clamp(22px,2.4vw,30px);margin-top:18px;max-width:30ch;color:#F1E3C6}
+
+.hero-text{display:grid;grid-template-columns:1fr auto;gap:48px;align-items:end}
+.pourframe{width:clamp(280px,30vw,420px);aspect-ratio:3/4;border-radius:999px 999px 4px 4px;overflow:hidden;border:2px solid rgba(232,196,126,.75);box-shadow:0 30px 70px rgba(10,8,16,.55);margin-bottom:-2vh}
+.pourframe img{width:100%;height:100%;object-fit:cover;object-position:38% 50%}
+@media(max-width:900px){.hero-text{grid-template-columns:1fr}.pourframe{width:min(78vw,340px);margin:0 0 6px;order:-1}}
+@media(prefers-reduced-motion:no-preference){.pourframe{animation:arch 1.4s cubic-bezier(.2,.7,.2,1) .5s both}@keyframes arch{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}}
 @media(prefers-reduced-motion:no-preference){
   .hero>img{animation:dawn 2.4s ease-out both}
   @keyframes dawn{from{transform:scale(1.06);filter:brightness(.7)}to{transform:none;filter:none}}
@@ -209,8 +215,11 @@ footer .wordmark{color:#F2EADB}
     <nav aria-label="Main"><a href="#shop">Shop</a><a href="#bottles">The tequila</a><a href="#family">The family</a><a href="#made">How it's made</a><a href="#find">Find a bottle</a></nav>
   </div></header>
   <div class="hero-text wrap">
-    <h1><span>Heredad</span><span>de Luna</span></h1>
-    <p class="sub">A family recipe, made by hand in the blue agave fields of Jalisco.</p>
+    <div>
+      <h1><span>Heredad</span><span>de Luna</span></h1>
+      <p class="sub">A family recipe, made by hand in the blue agave fields of Jalisco.</p>
+    </div>
+    <figure class="pourframe"><img src="img/pour.jpg" alt="Heredad de Luna Añejo being poured into a crystal glass on the hacienda patio" fetchpriority="high"></figure>
   </div>
 </section>
 
