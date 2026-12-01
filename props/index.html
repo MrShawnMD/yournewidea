@@ -247,6 +247,34 @@ table.log tr.vs td{background:rgba(240,180,41,.08)}
   .step .n{width:24px;height:24px;font-size:13px}
 }
 
+/* ---------- live tracker ----------
+   One card per ticket, one row per leg, a bar that fills as the yards come in.
+   Built to be read at a glance from across the room during a game. */
+.ticket{background:var(--ink-2);border-radius:var(--r);padding:18px 20px;margin:0 0 16px}
+.tk-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;
+  padding-bottom:14px;margin-bottom:4px;border-bottom:1px solid var(--ink-3)}
+.tk-head h2{margin:0 0 3px;font-size:21px;font-weight:700;letter-spacing:-.015em}
+.tk-head .meta{margin:0;color:var(--chalk-dim);font-size:13px}
+.tk-state{flex:none}
+.leg{padding:14px 0;border-bottom:1px solid rgba(42,55,85,.5)}
+.leg:last-child{border-bottom:0;padding-bottom:2px}
+.leg-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.leg-name{font-weight:700;font-size:16px}
+.leg-line{color:var(--chalk-dim);font-size:13.5px;white-space:nowrap}
+.track{height:10px;background:var(--ink-3);border-radius:2px;overflow:hidden;margin:9px 0 7px}
+.track i{display:block;height:100%;background:var(--chalk-dim);border-radius:2px;
+  transition:width .6s ease}
+.leg.done .track i{background:var(--signal)}
+.leg-foot{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.leg-foot .now{color:var(--chalk-dim);font-size:13.5px}
+.leg.done .leg-foot .now{color:var(--chalk)}
+@media(prefers-reduced-motion:reduce){.track i{transition:none}}
+@media(max-width:560px){
+  .tk-head{flex-direction:column;gap:8px}
+  .leg-head{flex-direction:column;gap:2px}
+  .leg-line{font-size:13px}
+}
+
 /* ---------- misc ---------- */
 .foot{margin-top:56px;padding-top:18px;border-top:1px solid var(--ink-3);
   color:var(--chalk-dim);font-size:13px;line-height:1.55;max-width:82ch}
@@ -257,7 +285,7 @@ a:focus-visible,.gcard:focus-visible{outline:2px solid var(--signal);outline-off
 </head>
 <body>
 <div class="wrap">
-<div class="nav"><div class="bar"><a class="brand" href="index.html">The Prop Board</a><nav class="links"><a class="link" href="index.html" aria-current="page">Tonight&rsquo;s bets</a><a class="link" href="safe.html">Safer money</a><a class="link" href="results.html">Our bets</a><a class="link" href="method.html">How it works</a></nav></div></div>
+<div class="nav"><div class="bar"><a class="brand" href="index.html">The Prop Board</a><nav class="links"><a class="link" href="live.html">Live</a><a class="link" href="index.html" aria-current="page">Tonight&rsquo;s bets</a><a class="link" href="safe.html">Safer money</a><a class="link" href="results.html">Our bets</a><a class="link" href="method.html">How it works</a></nav></div></div>
 <header class="mast"><h1>Tonight&rsquo;s board</h1><p class="when"></p><p class="stamp">Rebuilt Mon Nov 30, 8:31 PM ET. Prices move; check your book before you bet.</p></header><div class="call none"><h2>Nothing left to bet tonight.</h2><p>Every game on the card has kicked off. A price on a live game is not the price this model priced, so the board clears itself once the ball is in the air.</p><p class="sub">Tomorrow&rsquo;s card appears here once the lines are posted.</p></div><div class="paper" style="margin:0 0 26px"><span class="tag ctx">Already kicked off</span><h3>1 game under way</h3><div style="font-family:Archivo,sans-serif;font-size:14px"><div class="row"><span><b>CAR @ TB</b></span><span>0&ndash;0, 6:24 - 1st Quarter</span></div></div><p style="margin-top:10px">Prices on a game in progress move with every snap, and the numbers this model produces are pre-kickoff numbers. Nothing from a live game is shown as a bet.</p></div><section class="sect"><h2>The whole board</h2><p class="note">Strongest to weakest, top 0 of 0. Only rows marked <span class="verdict v-bet">Bet</span> and highlighted are ones to actually take &mdash; never more than three, and most nights fewer.</p><div class="scroll"><table><thead><tr><th></th><th>Player</th><th>Bet</th><th class="r">Cost</th><th class="r">Our chance</th><th class="r">$100 wins</th><th class="r">Edge</th><th class="r">His log</th><th>What it turns on</th><th class="callcol">Call</th></tr></thead><tbody></tbody></table></div></section><section class="sect"><h2>How the prices work</h2><p class="note">Everything is quoted in cents because each contract pays exactly one dollar.</p><div class="paper"><h3>How the prices work</h3><p><b>Every contract pays $1.00.</b> You pay the price now. If the bet comes in you get a dollar back; if it does not you get nothing. So a 45&cent; contract risks 45&cent; to win 55&cent;, and an 80&cent; one risks 80&cent; to win 20&cent;.</p><p><b>The price is also the win rate you need to break even.</b> An 80&cent; bet has to come in 80% of the time just to get your money back. A 97&cent; bet has to come in 97% of the time. The only thing that earns anything is the gap between our chance and the price &mdash; the <b>cushion</b>.</p></div><p class="note" style="margin-top:14px">Want bets that win more often for a smaller return? <a href="safe.html" style="color:var(--signal)">Safer money, smaller payout</a> lists every line we make 78% or better, with the break-even arithmetic on each. And <a href="results.html" style="color:var(--signal)">every bet we have taken</a> is graded against the box score.</p></section><section class="sect"><h2>Games</h2><p class="note">Each game has its own page: both coordinators, how they call it by score and quarter, the weather, and every line with its price.</p><div class="games"></div></section><footer class="foot"><p><b>How to read this.</b> Numbers on the dark background priced the bet: recent carry volume, his own yards per carry regressed toward league average, what the opponent allows to backs, the implied team total, and a calibration correction measured against how our past predictions actually landed. Anything on a cream panel is context for your judgement and did not move a price &mdash; we tested building coordinators and game script into the projection and it scored worse, so they inform the override, not the number.</p><p>Coordinator names: Wikipedia, List of current NFL offensive/defensive coordinators, fetched 2026-11-30. Live prices come from a prediction market, quoted in cents per contract. Box scores, play-by-play and injuries: ESPN. Weather: National Weather Service. Rushing props only &mdash; receiving is not validated and is not shown.</p></footer>
 </div>
 </body>
