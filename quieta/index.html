@@ -31,6 +31,7 @@ img,svg{display:block}
 
 /* nav */
 .top{position:absolute;inset:0 0 auto 0;z-index:5}
+.top .wrap{margin-top:34px}
 .top .wrap{display:flex;justify-content:space-between;align-items:center;height:84px}
 .mark{font-family:var(--serif);font-size:26px;letter-spacing:.06em;text-decoration:none}
 .top nav{display:flex;gap:30px;font-size:15px}
@@ -58,7 +59,9 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 @media(max-width:860px){
   .hero{grid-template-columns:1fr;padding-top:100px;min-height:auto}
   .hero-copy{padding:0 24px}
-  .stage{height:520px;order:-1}
+  .stage{height:400px;order:-1}
+  .top{position:static}.top .wrap{margin-top:0;height:64px}
+  .hero{padding-top:8px}
 }
 
 /* sections */
@@ -141,7 +144,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 <div class="note">Concept site by Your New Idea. The brand name and details are placeholders until the client's own are in.</div>
 
-<header class="top"><div class="wrap" style="margin-top:34px">
+<header class="top"><div class="wrap">
   <a class="mark" href="#">QUIETA</a>
   <nav aria-label="Main"><a href="#place">The highlands</a><a href="#made">How it's made</a><a href="#bottles">The two bottles</a><a href="#find">Find a bottle</a></nav>
 </div></header>
@@ -175,7 +178,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <text x="110" y="300" text-anchor="middle" font-family="Bodoni Moda, Didot, serif" font-size="17" letter-spacing="2" fill="#1C2430">QUIETA</text>
       <line x1="88" y1="314" x2="132" y2="314" stroke="#8E3B26"/>
       <text id="lbl" x="110" y="340" text-anchor="middle" font-family="Work Sans, sans-serif" font-size="11" fill="#3A4452">Blanco</text>
-      <text x="110" y="384" text-anchor="middle" font-family="Work Sans, sans-serif" font-size="8" fill="#3A4452">Los Altos de Jalisco</text>
+      <text x="110" y="384" text-anchor="middle" font-family="Work Sans, sans-serif" font-size="6.5" fill="#3A4452">Los Altos de Jalisco</text>
     </svg>
   </div>
 </section>
