@@ -280,16 +280,42 @@ footer{background:var(--brushed),linear-gradient(180deg,#2A303A,#14181F);color:#
 
 .tl{color:var(--slate);text-decoration:none;font-size:15px}
 .tl b{font-weight:700}
+
+/* stacked hero: headline, showcase, pitch+form */
+.hstack{padding:110px 0 80px}
+.hstack .wrap{display:block!important;text-align:center}
+.hstack h1{font-size:clamp(40px,6.4vw,84px);max-width:14em;margin:0 auto 40px}
+.showw{max-width:940px;margin:0 auto;text-align:left}
+.showw .win{transform:perspective(1800px) rotateX(4deg)}
+.showw .win:hover{transform:none}
+.pitch{max-width:660px;margin:56px auto 0}
+.pitch .lead{margin:0 auto 26px!important;font-size:21px}
+.pitch .qcard{text-align:left}
+.hstack .free{margin-bottom:18px}
+@media(max-width:900px){.hstack{padding:88px 0 56px}.hstack h1{margin-bottom:26px}.showw .win{transform:none}.pitch{margin-top:36px}.pitch .lead{font-size:18px}}
+.hstack .wrap>div.pitch{margin-top:56px;order:0}
+@media(max-width:900px){.hstack .wrap>div.pitch{margin-top:40px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <header class="nav"><div class="wrap"><a class="tl" href="tel:+19418229730">Call or text <b>(941) 822-9730</b></a><a class="btn a sm" href="#start">Start my free site</a></div></header>
 
-<section class="hero"><div class="wrap">
- <div>
+<section class="hero hstack"><div class="wrap">
+ <h1 class="h">Your new website starts now.</h1>
+ <div class="showw">
+  <div class="win" aria-label="Websites we've built">
+   <div class="bar"><i></i><i></i><i></i><span id="url">evergreencoastlandscaping.com</span></div>
+   <div class="screen" id="screen">
+    <img class="on" src="/img/landscaping-full.jpg" alt="Landscaping company website built by Your New Idea" data-url="evergreencoastlandscaping.com" data-name="Evergreen Coast Landscaping" data-kind="Lawn care">
+    <img src="/img/global-wheel-source-full.jpg" alt="Global Wheel Source website built by Your New Idea" data-url="globalwheelsource.com" data-name="Global Wheel Source" data-kind="Wheels and tires" loading="lazy">
+    <img src="/img/4play-revamp-full.jpg" alt="4PLAY Wheels website built by Your New Idea" data-url="4playwheels.com" data-name="4PLAY Wheels" data-kind="Wheel brand" loading="lazy">
+   </div>
+  </div>
+  <div class="cap"><span><b id="cname">Evergreen Coast Landscaping</b>, <span id="ckind">Lawn care</span></span><div class="dots" id="dots"><button class="on" aria-label="Show site 1"></button><button aria-label="Show site 2"></button><button aria-label="Show site 3"></button></div></div>
+ </div>
+ <div class="pitch">
   <span class="free">No risk. No credit card. No cancellation.</span>
-  <h1 class="h">Your new website starts now.</h1>
   <p class="lead">We design your home page for free. Like it? Let's keep going. Don't like it? No hard feelings. Just say no thanks. That simple.</p>
   <div class="qcard" id="start">
    <form id="leadForm" novalidate>
@@ -305,17 +331,6 @@ footer{background:var(--brushed),linear-gradient(180deg,#2A303A,#14181F);color:#
     <div class="msg" id="msg" role="status"></div>
    </form>
   </div>
- </div>
- <div>
-  <div class="win" aria-label="Websites we've built">
-   <div class="bar"><i></i><i></i><i></i><span id="url">evergreencoastlandscaping.com</span></div>
-   <div class="screen" id="screen">
-    <img class="on" src="/img/landscaping-full.jpg" alt="Landscaping company website built by Your New Idea" data-url="evergreencoastlandscaping.com" data-name="Evergreen Coast Landscaping" data-kind="Lawn care">
-    <img src="/img/global-wheel-source-full.jpg" alt="Global Wheel Source website built by Your New Idea" data-url="globalwheelsource.com" data-name="Global Wheel Source" data-kind="Wheels and tires" loading="lazy">
-    <img src="/img/4play-revamp-full.jpg" alt="4PLAY Wheels website built by Your New Idea" data-url="4playwheels.com" data-name="4PLAY Wheels" data-kind="Wheel brand" loading="lazy">
-   </div>
-  </div>
-  <div class="cap"><span><b id="cname">Evergreen Coast Landscaping</b>, <span id="ckind">Lawn care</span></span><div class="dots" id="dots"><button class="on" aria-label="Show site 1"></button><button aria-label="Show site 2"></button><button aria-label="Show site 3"></button></div></div>
  </div>
 </div></section>
 
