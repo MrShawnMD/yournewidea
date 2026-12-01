@@ -210,3 +210,43 @@ img{width:100%;height:100%;object-fit:cover}
 .drawer{counter-reset:nav;padding:10px var(--pad) 26px;background:var(--lime)}
 .drawer a:not(.tt){counter-increment:nav;display:flex;align-items:baseline;gap:14px;font:400 2rem/1.1 var(--serif);padding:16px 0}
 .drawer a:not(.tt)::before{content:"0" counter(nav);font:600 .66rem var(--sans);letter-spacing:.18em;color:var(--brass)}
+/* ===== Phone optimization ===== */
+.tbd{white-space:normal}
+.two,.grid,.sp-in,.side-in,.nx-in,.mletter,.mpane{grid-template-columns:minmax(0,1fr)}
+.two>*,.grid>*,.sp-in>*,.side-in>*{min-width:0}
+@media(min-width:960px){.two{grid-template-columns:1fr 1fr}}
+@media(min-width:900px){.sp-in{grid-template-columns:1fr 1fr}.side-in{grid-template-columns:5fr 6fr}.nx-in{grid-template-columns:1fr auto}.mletter{grid-template-columns:1fr 1fr}.mpane{grid-template-columns:56% 44%}}
+html,body{overflow-x:hidden}
+.bindex{top:76px}
+@media(max-width:899px){
+  .concept{font-size:10.5px;line-height:1.45;padding:7px 14px;letter-spacing:.02em}
+  .hbar{height:66px}
+  .bindex{top:66px}
+  .wordmark{font-size:1.55rem}
+  .wordmark .badge,.badge-wrap{width:36px;height:36px;flex-basis:36px}
+  .mhero-in,.bhero-in{padding-bottom:44px}
+  .mhero .lede,.bhero .lede{font-size:16px}
+  .pill{padding:13px 22px}
+  .mintro{padding-top:64px;padding-bottom:48px}
+  .mpane-txt{padding:30px var(--pad) 0}
+  .mstats dd{font-size:21px}
+  .mmosaic{padding-top:60px;gap:10px}
+  .mmosaic .m span{font-size:23px}
+  .mfull{min-height:70vh;margin-top:64px}
+  .mwatch{padding-top:64px}
+  .mwatch-head{flex-direction:column;align-items:flex-start;gap:8px}
+  .mwatch-row{margin:0 calc(-1 * var(--pad));padding:0 var(--pad) 10px;scroll-padding-left:var(--pad)}
+  .msec{padding-top:64px}
+  .mba{aspect-ratio:4/3}
+  .mstrip{margin-top:64px;gap:4px}
+  .mletter{padding-top:64px;padding-bottom:64px}
+  .chapter{padding-top:80px}
+  .chapter .sub{font-size:19px}
+  .spread{padding-top:50px;padding-bottom:50px}
+  .spread+.spread .sp-in{padding-top:50px}
+  .bignum{font-size:96px;margin-bottom:10px}
+  .band{height:44vh;margin-top:40px}
+  .bstats dd{font-size:24px}
+  .bside{padding-top:80px}
+  .side-img{aspect-ratio:4/3}
+}
