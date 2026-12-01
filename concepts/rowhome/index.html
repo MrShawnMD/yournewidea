@@ -8,112 +8,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{
-  --ink:#1f1c19; --ink2:#4a443d; --paper:#f4efe6; --stone:#e6ddcf; --brick:#9a4a32; --brick2:#b86a4f;
-  --brass:#a8834a; --sage:#6f7a64; --line:#cfc4b2;
-  --serif:'Fraunces',Georgia,serif; --sans:'Inter',system-ui,-apple-system,sans-serif;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%}
-body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55}
-a{color:inherit;text-decoration:none}
-img,svg{display:block;max-width:100%}
-.wrap{width:100%;max-width:1240px;margin:0 auto;padding:0 20px}
-.concept{background:var(--ink);color:#e9e2d6;font-size:12.5px;text-align:center;padding:9px 14px;letter-spacing:.01em}
-.concept b{color:#fff;font-weight:600}
-/* header */
-header{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(244,239,230,.96);backdrop-filter:blur(6px);z-index:20}
-.hbar{display:flex;align-items:center;justify-content:space-between;height:64px}
-.logo{font-family:var(--serif);font-size:26px;font-weight:400;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}.logo em{margin-left:-6px}
-.logo svg{width:26px;height:26px}
-.logo em{font-style:italic;font-weight:300}
-nav.main{display:none;gap:30px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
-nav.main a:hover{color:var(--brick)}
-.menu-btn{background:none;border:1px solid var(--ink);border-radius:999px;font:500 12px var(--sans);letter-spacing:.1em;text-transform:uppercase;padding:8px 14px;cursor:pointer;color:var(--ink)}
-.drawer{display:none;border-top:1px solid var(--line);padding:14px 20px 20px}
-.drawer.open{display:block}
-.drawer a{display:block;font-family:var(--serif);font-size:26px;padding:8px 0;border-bottom:1px solid var(--line)}
-@media(min-width:900px){nav.main{display:flex}.menu-btn{display:none}}
-/* hero */
-.hero{padding-top:34px;padding-bottom:10px}
-.issue{display:flex;gap:14px;align-items:center;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2);margin-bottom:18px}
-.issue span{height:1px;flex:1;background:var(--line)}
-.hero h1{font-family:var(--serif);font-weight:300;font-size:clamp(46px,12vw,124px);line-height:.95;letter-spacing:-.025em}
-.hero h1 em{font-style:italic;color:var(--brick)}
-.hero-grid{display:grid;gap:26px;margin-top:26px}
-.hero p.dek{font-family:var(--serif);font-size:20px;line-height:1.45;color:var(--ink2);max-width:34ch}
-.cta{display:inline-flex;gap:10px;align-items:center;margin-top:20px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:4px}
-.elev{background:var(--stone);border:1px solid var(--line);aspect-ratio:4/3;position:relative;overflow:hidden}
-.elev svg{width:100%;height:100%}
-.cap{font-size:12px;color:var(--ink2);margin-top:8px;font-style:italic;font-family:var(--serif)}
-@media(min-width:900px){.hero-grid{grid-template-columns:5fr 7fr;align-items:center}.hero{padding-top:56px}}
-/* section heads */
-.sec{padding-top:64px;padding-bottom:10px}
-.shead{display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid var(--ink);padding-top:12px;margin-bottom:26px}
-.shead h2{font-family:var(--serif);font-weight:400;font-size:30px;letter-spacing:-.01em}
-.shead a{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
-.kicker{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--brick);font-weight:600}
-/* stories */
-.stories{display:grid;gap:30px}
-.story .ph{aspect-ratio:4/5;border:1px solid var(--line);overflow:hidden}
-.story h3{font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.15;margin:12px 0 6px}
-.story p{color:var(--ink2);font-size:15px}
-.story .meta{font-size:12px;color:var(--ink2);margin-top:8px}
-@media(min-width:700px){.stories{grid-template-columns:repeat(3,1fr)}}
-/* feature */
-.feature{display:grid;gap:0;background:var(--ink);color:#efe8dc;margin-top:10px}
-.feature .ph{min-height:300px}
-.feature .txt{padding:34px 24px}
-.feature h3{font-family:var(--serif);font-weight:300;font-size:clamp(32px,6vw,52px);line-height:1.02;letter-spacing:-.015em;margin:12px 0 16px}
-.feature h3 em{color:#e3b08f}
-.feature p{color:#cfc6b8;max-width:46ch}
-.specs{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px;margin-top:24px;border-top:1px solid #4a443d;padding-top:18px}
-.specs dt{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#9b9284}
-.specs dd{font-family:var(--serif);font-size:18px}
-.feature .kicker{color:#e3b08f}
-.feature .cta{border-color:#efe8dc}
-@media(min-width:900px){.feature{grid-template-columns:1fr 1fr}.feature .txt{padding:56px 50px}}
-/* products */
-.products{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-.prod .sw{aspect-ratio:1;border:1px solid var(--line);display:grid;place-items:center}
-.prod h4{font-family:var(--serif);font-weight:400;font-size:18px;margin-top:10px;line-height:1.2}
-.prod .why{font-size:13.5px;color:var(--ink2);margin-top:4px}
-.prod .src{font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-top:8px;color:var(--brick)}
-@media(min-width:900px){.products{grid-template-columns:repeat(4,1fr)}}
-/* trades */
-.trades{display:grid;gap:0;border-top:1px solid var(--line)}
-.trade{display:grid;grid-template-columns:64px 1fr;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);align-items:center}
-.mono{width:64px;height:64px;border-radius:50%;background:var(--stone);display:grid;place-items:center;font-family:var(--serif);font-size:22px;color:var(--brick);border:1px solid var(--line)}
-.trade h4{font-family:var(--serif);font-weight:400;font-size:21px}
-.trade p{font-size:14px;color:var(--ink2)}
-.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
-.tags span{font-size:11px;border:1px solid var(--line);border-radius:999px;padding:3px 9px;color:var(--ink2)}
-@media(min-width:900px){.trades{grid-template-columns:1fr 1fr;column-gap:50px}}
-/* manifesto + newsletter */
-.manifesto{padding-top:80px;padding-bottom:30px;text-align:center}
-.manifesto p{font-family:var(--serif);font-weight:300;font-size:clamp(28px,5.5vw,48px);line-height:1.15;letter-spacing:-.01em;max-width:22ch;margin:0 auto}
-.manifesto p em{color:var(--brick)}
-.news{background:var(--stone);border:1px solid var(--line);padding:34px 22px;margin:40px 0 0;display:grid;gap:18px}
-.news h3{font-family:var(--serif);font-weight:400;font-size:28px}
-.news form{display:flex;border-bottom:1px solid var(--ink)}
-.news input{flex:1;background:none;border:0;font:16px var(--sans);padding:12px 0;outline:none;color:var(--ink)}
-.news button{background:none;border:0;font:600 12px var(--sans);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;color:var(--ink)}
-@media(min-width:900px){.news{grid-template-columns:1fr 1fr;align-items:center;padding:44px 50px}}
-footer{padding:50px 0 40px;margin-top:60px;border-top:2px solid var(--ink);font-size:13px;color:var(--ink2)}
-.fgrid{display:grid;gap:24px;grid-template-columns:1fr 1fr}
-.fgrid h5{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin-bottom:8px}
-.fgrid a{display:block;padding:3px 0}
-.fine{margin-top:34px;font-size:12px}
-@media(min-width:900px){.fgrid{grid-template-columns:2fr 1fr 1fr 1fr}}
-.notes{background:#fff9ee;border:1px dashed var(--brass);padding:18px 20px;margin-top:40px;font-size:14px;color:var(--ink2)}
-.notes b{color:var(--ink)}
-.notes li{margin-left:18px;margin-top:4px}
-</style>
+<link rel="stylesheet" href="rh.css">
 </head>
 <body>
 
-<div class="concept"><b>Homepage concept</b> for review, made by Shawn D. (yournewidea.com). Stories, products and names are placeholders, and I'll keep updating this link as the design develops.</div>
+<div class="concept"><b>Homepage concept, version 2</b> for review, made by Shawn D. (yournewidea.com). Stories, products and names are placeholders. Try the before/after slider, a <a href="story.html" style="text-decoration:underline">sample story</a> and a <a href="pro.html" style="text-decoration:underline">sample pro profile</a>.</div>
 
 <header>
   <div class="wrap hbar">
@@ -180,10 +79,14 @@ footer{padding:50px 0 40px;margin-top:60px;border-top:2px solid var(--ink);font-
   </div>
 </section>
 
+<section class="wrap" style="padding-top:34px">
+  <div class="hoods"><a href="#">Logan Square</a><a href="#">Pilsen</a><a href="#">Ukrainian Village</a><a href="#">Bridgeport</a><a href="#">Lincoln Square</a><a href="#">Hyde Park</a><a href="#">Avondale</a><a href="#">Bucktown</a><a href="#">Oak Park</a></div>
+</section>
+
 <section class="wrap sec" id="stories">
   <div class="shead"><h2>Latest stories</h2><a href="#">All stories →</a></div>
-  <div class="stories">
-    <article class="story">
+  <div class="reveal stories">
+    <article class="story"><a class="go" href="story.html">
       <div class="ph"><svg viewBox="0 0 400 500"><rect width="400" height="500" fill="#9a4a32"/><g stroke="#7d3a26" stroke-width="2">
         <path d="M0 40h400M0 80h400M0 120h400M0 160h400M0 200h400M0 240h400M0 280h400M0 320h400M0 360h400M0 400h400M0 440h400M0 480h400"/>
         <path d="M60 0v40M180 0v40M300 0v40M0 40v40M120 40v40M240 40v40M360 40v40M60 80v40M180 80v40M300 80v40M0 120v40M120 120v40M240 120v40M360 120v40M60 160v40M180 160v40M300 160v40M120 200v40M240 200v40M360 200v40M60 240v40M180 240v40M300 240v40M120 280v40M240 280v40M360 280v40M60 320v40M180 320v40M300 320v40M120 360v40M240 360v40M360 360v40M60 400v40M180 400v40M300 400v40M120 440v40M240 440v40M360 440v40"/></g>
@@ -191,8 +94,8 @@ footer{padding:50px 0 40px;margin-top:60px;border-top:2px solid var(--ink);font-
       <div class="kicker">Craft</div>
       <h3>The lost art of matching 100-year-old mortar</h3>
       <p>Why the wrong mix can quietly destroy a brick facade, and how to find a mason who knows the difference.</p>
-      <div class="meta">Placeholder story · 7 min read</div>
-    </article>
+      <div class="meta">Read the sample story →</div>
+    </a></article>
     <article class="story">
       <div class="ph"><svg viewBox="0 0 400 500"><rect width="400" height="500" fill="#e6ddcf"/><rect x="60" y="60" width="280" height="380" fill="#ddd3c3" stroke="#1f1c19" stroke-width="2"/><path d="M60 250h280M200 60v380" stroke="#1f1c19" stroke-width="2"/><path d="M80 80h100v150H80zM220 80h100v150H220z" fill="#f4efe6" stroke="#1f1c19"/><circle cx="200" cy="250" r="34" fill="#a8834a" stroke="#1f1c19" stroke-width="2"/></svg></div>
       <div class="kicker">Materials</div>
@@ -212,7 +115,7 @@ footer{padding:50px 0 40px;margin-top:60px;border-top:2px solid var(--ink);font-
 
 <section class="wrap sec" id="projects">
   <div class="shead"><h2>Project feature</h2><a href="#">All projects →</a></div>
-  <div class="feature">
+  <div class="reveal feature">
     <div class="ph"><svg viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%"><rect width="600" height="600" fill="#2b2722"/><g fill="none" stroke="#e3b08f" stroke-width="1.4"><path d="M80 520V200l220-120 220 120v320z"/><path d="M80 200h440"/><path d="M140 520V300h120v220M340 300h120v120H340z"/><path d="M140 360h120M200 300v220M340 360h120M400 300v120"/><path d="M190 140v-40h30v24"/><path d="M40 520h520"/></g><g fill="#e3b08f" opacity=".18"><path d="M80 200h440v320H80z"/></g><text x="300" y="570" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" letter-spacing="3" fill="#9b9284">FRONT ELEVATION · NOT TO SCALE</text></svg></div>
     <div class="txt">
       <div class="kicker">Project feature template</div>
@@ -227,11 +130,23 @@ footer{padding:50px 0 40px;margin-top:60px;border-top:2px solid var(--ink);font-
       <a class="cta" href="#">Read the project &nbsp;→</a>
     </div>
   </div>
+
+  <div class="reveal" style="margin-top:34px">
+    <div class="kicker" style="margin-bottom:10px">Before / After · drag the handle</div>
+    <div class="ba" id="ba">
+      <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><rect width="1600" height="900" fill="#b9b2a6"/><rect x="420" y="120" width="760" height="700" fill="#8d877d"/><path d="M400 120h800" stroke="#4a443d" stroke-width="12"/><g fill="#5e5850"><rect x="500" y="200" width="160" height="230"/><rect x="940" y="200" width="160" height="230"/><rect x="500" y="520" width="160" height="200"/></g><g stroke="#3a3530" stroke-width="6"><path d="M500 230l160 170M660 230L500 400M940 230l160 170M1100 230L940 400"/></g><rect x="720" y="560" width="160" height="260" fill="#4a443d"/><rect x="940" y="520" width="160" height="200" fill="#6b655c"/><path d="M0 820h1600" stroke="#4a443d" stroke-width="8"/><text x="800" y="880" text-anchor="middle" font-family="Inter,sans-serif" font-size="26" fill="#3a3530" letter-spacing="4">PAINTED BRICK · BOARDED WINDOWS</text></svg>
+      <svg class="after" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><rect width="1600" height="900" fill="#e6ddcf"/><circle cx="1350" cy="190" r="80" fill="#d9b48a" opacity=".6"/><rect x="420" y="120" width="760" height="700" fill="#b86a4f"/><g stroke="#9a4a32" stroke-width="3" opacity=".6"><path d="M420 170h760M420 220h760M420 270h760M420 470h760M420 520h760M420 760h760"/></g><path d="M400 120h800" stroke="#1f1c19" stroke-width="12"/><path d="M410 140h780" stroke="#e6ddcf" stroke-width="16"/><g fill="#f4efe6" stroke="#1f1c19" stroke-width="5"><rect x="500" y="200" width="160" height="230"/><rect x="940" y="200" width="160" height="230"/><rect x="500" y="520" width="160" height="200"/><rect x="940" y="520" width="160" height="200"/></g><path d="M500 315h160M580 200v230M940 315h160M1020 200v230M500 620h160M580 520v200M940 620h160M1020 520v200" stroke="#1f1c19" stroke-width="4"/><path d="M488 196h184M928 196h184M488 516h184M928 516h184" stroke="#e6ddcf" stroke-width="14"/><rect x="720" y="560" width="160" height="260" fill="#1f1c19"/><circle cx="855" cy="700" r="8" fill="#a8834a"/><path d="M0 820h1600" stroke="#1f1c19" stroke-width="8"/><g fill="#6f7a64"><circle cx="300" cy="700" r="70"/><circle cx="1320" cy="690" r="80"/></g><text x="800" y="880" text-anchor="middle" font-family="Inter,sans-serif" font-size="26" fill="#4a443d" letter-spacing="4">RESTORED BRICK · NEW WOOD WINDOWS</text></svg>
+      <span class="lab l">Before</span><span class="lab r">After</span>
+      <div class="handle" id="bah"><div class="knob">⇆</div></div>
+      <input type="range" min="0" max="100" value="50" aria-label="Before and after slider" id="bar">
+    </div>
+    <div class="cap">Illustration placeholder. On the real site this is a reusable block: drop in a before photo and an after photo.</div>
+  </div>
 </section>
 
 <section class="wrap sec" id="materials">
   <div class="shead"><h2>Considered products</h2><a href="#">The full list →</a></div>
-  <div class="products">
+  <div class="reveal products">
     <div class="prod"><div class="sw" style="background:#a8834a"><svg width="70" height="70" viewBox="0 0 70 70" fill="none" stroke="#1f1c19" stroke-width="2"><circle cx="35" cy="35" r="22"/><path d="M35 13v44M13 35h44"/></svg></div><h4>Unlacquered brass hardware</h4><p class="why">Ages with the house instead of against it.</p><div class="src">Placeholder · affiliate-ready</div></div>
     <div class="prod"><div class="sw" style="background:#e6ddcf"><svg width="70" height="70" viewBox="0 0 70 70" fill="none" stroke="#1f1c19" stroke-width="2"><rect x="14" y="10" width="42" height="50"/><path d="M14 35h42"/></svg></div><h4>Lime-based mortar mix</h4><p class="why">Breathes like the original, so the brick lasts.</p><div class="src">Placeholder · affiliate-ready</div></div>
     <div class="prod"><div class="sw" style="background:#6f7a64"><svg width="70" height="70" viewBox="0 0 70 70" fill="none" stroke="#f4efe6" stroke-width="2"><path d="M10 50l25-30 25 30z"/><path d="M10 58h50"/></svg></div><h4>Mineral paint, matte</h4><p class="why">The flat, deep color old plaster was made for.</p><div class="src">Placeholder · affiliate-ready</div></div>
@@ -241,8 +156,8 @@ footer{padding:50px 0 40px;margin-top:60px;border-top:2px solid var(--ink);font-
 
 <section class="wrap sec" id="trades">
   <div class="shead"><h2>The Trades</h2><a href="#">Browse the directory →</a></div>
-  <div class="trades">
-    <div class="trade"><div class="mono">M</div><div><h4>Masonry &amp; tuckpointing</h4><p>Professional profile template · Placeholder name</p><div class="tags"><span>Historic brick</span><span>Limestone</span><span>North Side</span></div></div></div>
+  <div class="reveal trades">
+    <a class="trade" href="pro.html"><div class="mono">M</div><div><h4>Masonry &amp; tuckpointing</h4><p>See a sample profile →</p><div class="tags"><span>Historic brick</span><span>Limestone</span><span>North Side</span></div></div></a>
     <div class="trade"><div class="mono">C</div><div><h4>Finish carpentry</h4><p>Professional profile template · Placeholder name</p><div class="tags"><span>Trim</span><span>Built-ins</span><span>Window restoration</span></div></div></div>
     <div class="trade"><div class="mono">P</div><div><h4>Plaster &amp; lime</h4><p>Professional profile template · Placeholder name</p><div class="tags"><span>Ornamental</span><span>Repair</span><span>Citywide</span></div></div></div>
     <div class="trade"><div class="mono">A</div><div><h4>Architects &amp; designers</h4><p>Professional profile template · Placeholder name</p><div class="tags"><span>Two-flats</span><span>Permits</span><span>Interiors</span></div></div></div>
@@ -257,7 +172,7 @@ footer{padding:50px 0 40px;margin-top:60px;border-top:2px solid var(--ink);font-
     <form onsubmit="event.preventDefault();this.querySelector('button').textContent='Thanks!'"><input type="email" placeholder="Your email" aria-label="Email"><button>Subscribe</button></form>
   </div>
   <div class="notes" style="text-align:left">
-    <b>Notes for review:</b> this is a first pass at the direction, built without your brand files, so the logo, colors, fonts and copy are my placeholders. The finished build would be on your existing WordPress/SiteGround setup, with:
+    <b>Notes for review:</b> this is version 2 of a first pass at the direction, built without your brand files, so the logo, colors, fonts and copy are my placeholders. The finished build would be on your existing WordPress/SiteGround setup, with:
     <ul>
       <li>Reusable templates for stories, project features, product picks and professional profiles, so you can publish on your own.</li>
       <li>Mobile-first layouts, since most of your traffic will come from social.</li>
@@ -278,5 +193,11 @@ footer{padding:50px 0 40px;margin-top:60px;border-top:2px solid var(--ink);font-
     <p class="fine">Homepage concept by Shawn D. for review only. Not affiliated with or endorsed by RowHome. Placeholder content throughout.</p>
   </div>
 </footer>
+<script>
+(function(){var r=document.getElementById('bar'),a=document.querySelector('#ba .after'),h=document.getElementById('bah');
+if(r){var f=function(){a.style.clipPath='inset(0 0 0 '+r.value+'%)';h.style.left=r.value+'%';};r.addEventListener('input',f);f();}
+var els=document.querySelectorAll('.reveal');if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}});},{threshold:.12});els.forEach(function(e){io.observe(e);});}else{els.forEach(function(e){e.classList.add('on');});}
+})();
+</script>
 </body>
 </html>
