@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Trades — RowHome</title>
+<meta name="description" content="THE TRADES by RowHome: skilled Chicago tradespeople and businesses I've worked with and recommend.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F3EEE4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="rowhome.css">
+</head>
+<body>
+<div class="concept">Concept site for RowHome · built by <a href="/">yournewidea.com</a> · photo blocks and <span style="color:#c9a86a">brass-underlined</span> items are placeholders</div>
+<header class="site-head">
+  <div class="wrap hbar">
+    <a class="wordmark" href="index.html">Row<i>Home</i></a>
+    <nav class="nav"><a href="build.html">The Build</a><a href="trades.html" aria-current="page">The Trades</a><a href="notes.html">Design Notes</a><a href="work.html">Work With Us</a><a href="about.html">About</a></nav>
+    <button class="menu-btn" aria-expanded="false" aria-controls="drawer" onclick="var d=document.getElementById('drawer');d.classList.toggle('open');this.setAttribute('aria-expanded',d.classList.contains('open'))">Menu</button>
+  </div>
+  <nav class="drawer" id="drawer"><a href="build.html">The Build</a><a href="trades.html" aria-current="page">The Trades</a><a href="notes.html">Design Notes</a><a href="work.html">Work With Us</a><a href="about.html">About</a><a class="tt" href="https://www.tiktok.com/@rowhome.co" target="_blank" rel="noopener">TikTok · @rowhome.co</a></nav>
+</header>
+<main>
+
+<section class="page-hero"><div class="wrap grid">
+  <div><p class="label brass">The Trades by RowHome</p><h1>The people who <em>build it.</em></h1></div>
+  <p class="lede">Nothing on this house happens without skilled hands. These are the Chicago tradespeople and businesses I've worked with, what they did, and why I'd call them again.</p>
+</div></section>
+
+<section style="padding-top:40px"><div class="wrap">
+  <article class="listing fade">
+    <div><div class="ph r-wide" ><span class="cap">Photo: Montoya Concrete at the garage slab</span></div></div>
+    <div>
+      <p class="label brass">Feature 01 · Concrete</p>
+      <h3>Montoya Concrete</h3>
+      <p class="lede" style="margin:12px 0 22px">They poured the foundation and the garage slab, on a zero-lot-line site with limited alley access. Not the easy version of the job.</p>
+      <dl class="kv">
+        <dt>Trade</dt><dd>Concrete</dd>
+        <dt>Area</dt><dd>Chicagoland</dd>
+        <dt>On this build</dt><dd>Foundation and garage slab. Zero-lot-line conditions, limited alley access.</dd>
+        <dt>Episodes</dt><dd><a href="build.html#ep04" style="border-bottom:1px solid var(--brass)">Ep 04–07</a></dd>
+        <dt>Contact</dt><dd><a class="tbd" href="#">Website or Instagram link</a></dd>
+      </dl>
+    </div>
+  </article>
+
+  <div class="slots fade">
+    <div class="slot"><p class="label">Feature 02</p><h3>Masonry</h3><p>Coming soon</p></div>
+    <div class="slot"><p class="label">Feature 03</p><h3>Steel</h3><p>Coming soon</p></div>
+    <div class="slot"><p class="label">Feature 04</p><h3>Carpentry</h3><p>Coming soon</p></div>
+  </div>
+
+  <p class="disclose" style="margin-top:40px">A note on how this works: some features in The Trades are paid partnerships. When one is, I'll say so on the listing. I only feature people whose work I've seen on this house.</p>
+</div></section>
+
+<section class="rule-top"><div class="wrap narrow fade">
+  <p class="label brass">Are you a Chicago tradesperson?</p>
+  <h2 style="margin:12px 0 16px">Get in touch.</h2>
+  <p class="lede">If you do careful work on old Chicago buildings, I'd like to hear from you. Tell me what you do and where you work.</p>
+  <p style="margin-top:24px"><a class="btn solid" href="mailto:hello@rowhome.co?subject=The%20Trades">Email hello@RowHome.co</a></p>
+</div></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <a class="wordmark" href="index.html">Row<i>Home</i></a>
+    <p style="margin-top:10px;max-width:28em">Design-led living in a Chicago row house. Renovation · Design · Storytelling.</p>
+    <div class="fgrid">
+      <div></div>
+      <div><p class="label">Read</p><a href="build.html">The Build</a><a href="trades.html">The Trades</a><a href="notes.html">Design Notes</a></div>
+      <div><p class="label">Say hello</p><a href="mailto:hello@rowhome.co">hello@RowHome.co</a><a href="https://www.tiktok.com/@rowhome.co" target="_blank" rel="noopener">TikTok @rowhome.co</a><a href="work.html">Work With Us</a></div>
+      <div><p class="label">Where</p><p>Chicago, IL</p><a href="about.html">About</a></div>
+    </div>
+    <div class="fine"><span>© RowHome Collective · rowhome.co</span><span>Concept by yournewidea.com</span></div>
+  </div>
+</footer>
+<script>
+(function(){
+  var els=document.querySelectorAll('.fade');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+  els.forEach(function(e){io.observe(e)});
+  document.querySelectorAll('form[data-concept]').forEach(function(f){
+    f.addEventListener('submit',function(ev){ev.preventDefault();var n=f.querySelector('.formnote');if(n)n.textContent=f.getAttribute('data-concept');});
+  });
+})();
+</script>
+</body>
+</html>
