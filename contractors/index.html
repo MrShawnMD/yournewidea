@@ -256,18 +256,47 @@ footer{background:var(--slate)}
 footer{background:var(--brushed),linear-gradient(180deg,#2A303A,#14181F);color:#A7B0BD;box-shadow:inset 0 1px 0 #5A6472}
 .hr-chrome{height:3px;background:var(--chromeH)}
 @media(max-width:900px){.win{padding:6px;border-radius:14px}}
+
+/* hero quick form */
+.free{display:inline-block;background:linear-gradient(180deg,#22C55E,#16A34A);color:#fff;font-weight:800;font-size:15px;padding:8px 14px;border-radius:8px;margin-bottom:18px;box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 8px 18px -8px rgba(22,163,74,.7)}
+.hero h1{font-size:clamp(40px,5vw,64px);margin-bottom:18px}
+.hero p.lead{margin-bottom:26px}
+.qcard{background:#fff;border-radius:16px;padding:22px;border:1.5px solid transparent;background:linear-gradient(#fff,#fff) padding-box,var(--chrome) border-box;box-shadow:0 2px 4px rgba(15,23,42,.06),0 24px 50px -18px rgba(30,64,175,.35);scroll-margin-top:90px}
+.qg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.qcard label{margin:0 0 5px;font-size:13px}
+.qcard input,.qcard select{padding:12px}
+.qcard button.go{margin-top:16px;font-size:18px;padding:17px}
+.hero .wrap{align-items:start}
+.hero .wrap>div:last-child{margin-top:40px}
+.nothing{background:var(--paper)}
+.nothing .ticks{margin-top:0}
+.ticks b{font-weight:700}
+@media(max-width:900px){.qg{grid-template-columns:1fr}.qcard{padding:18px}.hero .wrap>div:last-child{margin-top:0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<header class="nav"><div class="wrap"><a class="logo" href="/contractors/">Your<i>New</i>Idea</a><div class="nright"><a class="ph" href="tel:+19418229730">(941) 822-9730</a><a class="btn a sm" href="#start">Get a free preview</a></div></div></header>
+<header class="nav"><div class="wrap"><a class="logo" href="/contractors/">Your<i>New</i>Idea</a><div class="nright"><a class="ph" href="tel:+19418229730">(941) 822-9730</a><a class="btn a sm" href="#start">Free home page</a></div></div></header>
 
 <section class="hero"><div class="wrap">
  <div>
-  <h1 class="h">We build your website first. You only pay if you like it.</h1>
-  <p class="lead">Professional websites for roofers, plumbers, landscapers, excavators and every trade. We design your home page for free. Love it, and it's $79 a month. Don't, and you owe nothing.</p>
-  <div class="ctas"><a class="btn a" href="#start">Get my free preview</a><a class="btn g" href="#work">See our work</a></div>
-  <p class="assure"><b>No credit card.</b> No contract until you approve your site.</p>
+  <span class="free">100% free home page</span>
+  <h1 class="h">Your new home page is on us. Free.</h1>
+  <p class="lead">Tell us who you are and what you do. We'll design your business a professional home page at no cost. Like it? We'll talk. Don't? You don't even have to reply. You have nothing to lose.</p>
+  <div class="qcard" id="start">
+   <form id="leadForm" novalidate>
+    <div class="qg">
+     <div><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required placeholder="Mike Johnson"></div>
+     <div><label for="business">Business name</label><input id="business" name="business" autocomplete="organization" required placeholder="Johnson Roofing"></div>
+     <div><label for="trade">What you do</label><select id="trade" name="trade" required><option value="">Pick one</option><option>Roofing</option><option>Plumbing</option><option>Lawn care / landscaping</option><option>Excavating / site work</option><option>HVAC</option><option>Electrical</option><option>Pressure washing</option><option>Concrete / paving</option><option>Tree service</option><option>Painting</option><option>General contractor / remodeling</option><option>Other trade</option></select></div>
+     <div><label for="contact">Phone or email</label><input id="contact" name="contact" autocomplete="tel" required placeholder="So we can send your page"></div>
+    </div>
+    <input class="hp" name="website_hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="go" type="submit">Build my free home page</button>
+    <p class="fine">Free. No credit card. No obligation. We never sell your info.</p>
+    <div class="msg" id="msg" role="status"></div>
+   </form>
+  </div>
  </div>
  <div>
   <div class="win" aria-label="Websites we've built">
@@ -288,47 +317,21 @@ footer{background:var(--brushed),linear-gradient(180deg,#2A303A,#14181F);color:#
  <div class="car" id="car"><a class="slide" href="/landscaping/" target="_blank" rel="noopener"><img src="/img/landscaping.jpg" alt="Evergreen Coast Landscaping website built by Your New Idea" loading="lazy" width="900" height="562"><div class="sb"><b>Evergreen Coast Landscaping</b><span>Lawn care · Sample site</span><em>Click through ↗</em></div></a><a class="slide" href="https://globalwheelsource.com" target="_blank" rel="noopener"><img src="/img/global-wheel-source.jpg" alt="Global Wheel Source website built by Your New Idea" loading="lazy" width="900" height="562"><div class="sb"><b>Global Wheel Source</b><span>Wheels &amp; tires · Live</span><em>Visit site ↗</em></div></a><a class="slide" href="/4play/" target="_blank" rel="noopener"><img src="/img/4play-revamp.jpg" alt="4PLAY Wheels website built by Your New Idea" loading="lazy" width="900" height="562"><div class="sb"><b>4PLAY Wheels</b><span>Wheel brand · Redesign</span><em>Click through ↗</em></div></a><a class="slide" href="https://www.spotsforless.com" target="_blank" rel="noopener"><img src="/img/spotdrop.jpg" alt="Spots for Less website built by Your New Idea" loading="lazy" width="900" height="562"><div class="sb"><b>Spots for Less</b><span>Local deals · Live</span><em>Visit site ↗</em></div></a><a class="slide" href="https://patrihits.com" target="_blank" rel="noopener"><img src="/img/patrihits.jpg" alt="PatriHits website built by Your New Idea" loading="lazy" width="900" height="562"><div class="sb"><b>PatriHits</b><span>Online store · Live</span><em>Visit site ↗</em></div></a><a class="slide" href="https://bottlebreaks.com" target="_blank" rel="noopener"><img src="/img/bottle-breaks.jpg" alt="Bottle Breaks website built by Your New Idea" loading="lazy" width="900" height="562"><div class="sb"><b>Bottle Breaks</b><span>Live events · Live</span><em>Visit site ↗</em></div></a><a class="slide" href="https://todaystrinkets.com" target="_blank" rel="noopener"><img src="/img/todays-trinkets.jpg" alt="Today's Trinkets website built by Your New Idea" loading="lazy" width="900" height="562"><div class="sb"><b>Today's Trinkets</b><span>Online store · Live</span><em>Visit site ↗</em></div></a><a class="slide" href="https://sellersunite.org" target="_blank" rel="noopener"><img src="/img/sellers-unite.jpg" alt="Sellers Unite website built by Your New Idea" loading="lazy" width="900" height="562"><div class="sb"><b>Sellers Unite</b><span>Membership sign-up · Live</span><em>Visit site ↗</em></div></a><a class="slide" href="https://nebuloids.com" target="_blank" rel="noopener"><img src="/img/nebuloids.jpg" alt="Nebuloids website built by Your New Idea" loading="lazy" width="900" height="562"><div class="sb"><b>Nebuloids</b><span>Brand site · Live</span><em>Visit site ↗</em></div></a></div>
 </div></section>
 
-<section><div class="wrap fgrid">
+<section class="nothing"><div class="wrap fgrid">
  <div>
-  <h2 class="h sh">Like what you see? Get your free preview.</h2>
-  <p class="sub">Tell us about your business and we'll design your home page at no cost. If you like the look and feel, we finish the site together. If not, no hard feelings.</p>
-  <ul class="ticks">
-   <li>$0 up front. $79 a month only after you approve your site.</li>
-   <li>Click-to-call and a quote form that sends jobs straight to your phone.</li>
-   <li>Built for phones, where most homeowners find you.</li>
-   <li>Hosting, updates and small changes included.</li>
-   <li>Your domain name stays in your name.</li>
-  </ul>
+  <h2 class="h sh">You have nothing to lose.</h2>
+  <p class="sub">We design your home page first, for free. If you like the look and feel, we finish the site together and it's $79 a month. If not, no hard feelings. You don't even have to call us back.</p>
+  <a class="btn a" href="#start" style="margin-top:28px">Get my free home page</a>
   <p class="call">Rather talk it through? Call or text Shawn at <a href="tel:+19418229730">(941) 822-9730</a>.</p>
  </div>
- <div class="card" id="start">
-  <h3>Get your free preview</h3>
-  <p class="cs">Takes about a minute. We'll reach out for your logo, photos and services.</p>
-  <form id="leadForm" novalidate>
-   <div class="two">
-    <div><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required></div>
-    <div><label for="business">Business name</label><input id="business" name="business" autocomplete="organization" required></div>
-   </div>
-   <label for="trade">What kind of work do you do?</label>
-   <select id="trade" name="trade" required>
-    <option value="">Pick one</option>
-    <option>Roofing</option><option>Plumbing</option><option>Lawn care / landscaping</option><option>Excavating / site work</option><option>HVAC</option><option>Electrical</option><option>Pressure washing</option><option>Concrete / paving</option><option>Tree service</option><option>Painting</option><option>General contractor / remodeling</option><option>Other trade</option>
-   </select>
-   <div class="two">
-    <div><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div>
-    <div><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
-   </div>
-   <div class="two">
-    <div><label for="city">City &amp; state</label><input id="city" name="city" placeholder="Sarasota, FL" required></div>
-    <div><label for="current_site">Current website <span class="opt">(if any)</span></label><input id="current_site" name="current_site" placeholder="None yet"></div>
-   </div>
-   <input class="hp" name="website_hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-   <label class="own"><input type="checkbox" id="owner" required> I own or manage this business.</label>
-   <button class="go" type="submit">Build my free preview</button>
-   <p class="fine">No credit card. No obligation. We never sell your info.</p>
-   <div class="msg" id="msg" role="status"></div>
-  </form>
- </div>
+ <ul class="ticks">
+  <li><b>Free home page.</b> No credit card, no catch.</li>
+  <li><b>$0 up front.</b> $79 a month only if you love it.</li>
+  <li>Click-to-call and a quote form that sends jobs to your phone.</li>
+  <li>Built for phones, where most homeowners find you.</li>
+  <li>Hosting, updates and small changes included.</li>
+  <li>Your domain name stays in your name.</li>
+ </ul>
 </div></section>
 
 <section><div class="wrap">
@@ -358,7 +361,7 @@ footer{background:var(--brushed),linear-gradient(180deg,#2A303A,#14181F);color:#
  <div>
   <h2 class="h sh">Simple, honest pricing</h2>
   <p class="sub" style="margin-bottom:34px">Most web companies want thousands up front before you've seen anything. We do it the other way around. You see your site first, then decide.</p>
-  <a class="btn a" href="#start">Get my free preview</a>
+  <a class="btn a" href="#start">Get my free home page</a>
  </div>
  <div class="pbox">
   <div class="amt">$79<small> a month</small></div>
@@ -380,11 +383,11 @@ footer{background:var(--brushed),linear-gradient(180deg,#2A303A,#14181F);color:#
 <section class="paper end"><div class="wrap">
  <h2 class="h sh">See your new website before you spend a dime.</h2>
  <p class="sub">It takes about a minute to get started.</p>
- <a class="btn a" href="#start" style="font-size:18px;padding:17px 30px">Get my free preview</a>
+ <a class="btn a" href="#start" style="font-size:18px;padding:17px 30px">Get my free home page</a>
 </div></section>
 
 <div class="hr-chrome"></div><footer><div class="wrap"><span>© <span id="yr">2026</span> Your New Idea, Sarasota, Florida</span><span>Call or text <a href="tel:+19418229730">(941) 822-9730</a> &nbsp; <a href="/privacy/">Privacy</a></span></div></footer>
-<div class="mbar"><a href="tel:+19418229730">Call</a><a href="sms:+19418229730">Text</a><a class="p" href="#start">Free preview</a></div>
+<div class="mbar"><a href="tel:+19418229730">Call</a><a href="sms:+19418229730">Text</a><a class="p" href="#start">Free home page</a></div>
 
 <script>
 document.getElementById('yr').textContent=new Date().getFullYear();
@@ -409,15 +412,15 @@ function slideBy(d){var c=document.getElementById('car'),w=c.querySelector('.sli
  f.addEventListener('submit',function(e){
   e.preventDefault();
   var bad=[].slice.call(f.querySelectorAll('[required]')).filter(function(el){return el.type==='checkbox'?!el.checked:!el.value.trim()});
-  if(bad.length){bad[0].focus();show(bad[0].id==='owner'?'Please confirm you own or manage the business.':'Please fill out every field (current website is optional).',false);return}
-  var d=new URLSearchParams(new FormData(f));
+  if(bad.length){bad[0].focus();show('Please fill out all 4 boxes so we can build your page.',false);return}
+  var d=new URLSearchParams(new FormData(f));var c=(d.get('contact')||'').trim();d.delete('contact');if(c.indexOf('@')>-1)d.set('email',c);else d.set('phone',c);
   d.append('source',(location.search||'').slice(0,200));
   b.disabled=true;b.textContent='Sending…';
   fetch('https://globalwheelsource.com/wp-json/yni/v1/lead',{method:'POST',body:d})
    .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
-   .then(function(){var q=new URLSearchParams();['name','business','phone','email','city'].forEach(function(k){if(f.elements[k]&&f.elements[k].value)q.set(k,f.elements[k].value)});f.reset();m.className='msg ok';m.innerHTML='Got it! We\'ll call or text you within one business day. <br><a href="/contractors/style/?'+q.toString().replace(/"/g,'')+'" style="color:#0f5f2c;font-weight:800">Want it to look a certain way? Pick your style (2 min) →</a>';b.textContent='Sent ✓';
+   .then(function(){var q=new URLSearchParams();['name','business'].forEach(function(k){if(f.elements[k]&&f.elements[k].value)q.set(k,f.elements[k].value)});var cv=f.elements.contact.value;q.set(cv.indexOf('@')>-1?'email':'phone',cv);f.reset();m.className='msg ok';m.innerHTML='Got it! We\'ll call or text you within one business day. <br><a href="/contractors/style/?'+q.toString().replace(/"/g,'')+'" style="color:#0f5f2c;font-weight:800">Want it to look a certain way? Pick your style (2 min) →</a>';b.textContent='Sent ✓';
      if(window.fbq)fbq('track','Lead')})
-   .catch(function(){b.disabled=false;b.textContent='Build my free preview';show('Something went wrong sending that. Please try again in a moment.',false)});
+   .catch(function(){b.disabled=false;b.textContent='Build my free home page';show('Something went wrong sending that. Please try again in a moment.',false)});
  });
 })();
 </script>
