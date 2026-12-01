@@ -232,6 +232,30 @@ button.go:hover{background:var(--blue2)}
 footer{background:var(--slate)}
 :focus-visible{outline-color:var(--blue)}
 .mbar a.p{background:var(--blue);border-color:var(--blue);color:#fff}
+
+/* chrome + silver finish */
+:root{--chrome:linear-gradient(180deg,#FFFFFF 0%,#EEF1F5 22%,#CDD3DC 48%,#F4F6F9 62%,#DDE2E9 82%,#C3CAD4 100%);--chromeH:linear-gradient(100deg,#C7CDD6 0%,#F7F8FA 30%,#D3D8E0 50%,#FFFFFF 70%,#BFC6D0 100%);--brushed:repeating-linear-gradient(90deg,rgba(255,255,255,.4) 0 1px,rgba(0,0,0,.015) 1px 2px,transparent 2px 4px)}
+.win{padding:9px;background:var(--chromeH);border-radius:18px}
+.win .bar{border-radius:10px 10px 0 0;background:linear-gradient(180deg,#F7F8FA,#E1E5EB);border-bottom:1px solid #CDD3DC}
+.win .screen{border-radius:0 0 10px 10px}
+#work{background:var(--brushed),linear-gradient(180deg,#F1F3F7 0%,#E4E8EE 100%);box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 #D3D9E1}
+.slide{border:1.5px solid transparent;background:linear-gradient(#fff,#fff) padding-box,var(--chromeH) border-box}
+.card{border:1.5px solid transparent;border-top:5px solid var(--blue);background:linear-gradient(#fff,#fff) padding-box,var(--chrome) border-box}
+.btn.g{background:var(--chrome);color:var(--slate);box-shadow:0 1px 0 #fff inset,0 -1px 0 rgba(0,0,0,.08) inset,0 0 0 1px #B9C1CC,0 8px 18px -10px rgba(15,23,42,.45);text-shadow:0 1px 0 rgba(255,255,255,.8)}
+.btn.g:hover{box-shadow:0 1px 0 #fff inset,0 0 0 1px #8D97A6,0 12px 22px -10px rgba(15,23,42,.5)}
+.ic{background:var(--chrome);color:var(--blue);box-shadow:0 1px 0 #fff inset,0 0 0 1px #BCC4CF,0 8px 16px -8px rgba(15,23,42,.45)}
+.step:before{background:var(--chrome);color:var(--blue2);text-shadow:0 1px 0 #fff;box-shadow:0 1px 0 #fff inset,0 0 0 1px #BCC4CF,0 8px 16px -8px rgba(15,23,42,.45)}
+.step,.inc div,details{border:1px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(180deg,#E9EDF2,#C9D0DA) border-box}
+.pbox{border:1.5px solid transparent;background:linear-gradient(rgba(30,64,175,.55),rgba(30,64,175,.55)) padding-box,var(--chromeH) border-box}
+.amt{background:linear-gradient(180deg,#FFFFFF 0%,#E9EDF3 45%,#B9C3D1 55%,#FFFFFF 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 6px 14px rgba(0,0,0,.3))}
+.amt small{-webkit-text-fill-color:#DBE6FD}
+.price .btn.a{background:var(--chrome);color:var(--blue2);text-shadow:0 1px 0 #fff;box-shadow:0 1px 0 #fff inset,0 12px 26px -10px rgba(0,0,0,.45)}
+.nav .btn.a,.hero .btn.a{position:relative}
+.dots button.on{background:linear-gradient(90deg,#9AA4B2,#fff,#9AA4B2)}
+.dots button{background:#CBD5E1}
+footer{background:var(--brushed),linear-gradient(180deg,#2A303A,#14181F);color:#A7B0BD;box-shadow:inset 0 1px 0 #5A6472}
+.hr-chrome{height:3px;background:var(--chromeH)}
+@media(max-width:900px){.win{padding:6px;border-radius:14px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -359,7 +383,7 @@ footer{background:var(--slate)}
  <a class="btn a" href="#start" style="font-size:18px;padding:17px 30px">Get my free preview</a>
 </div></section>
 
-<footer><div class="wrap"><span>© <span id="yr">2026</span> Your New Idea, Sarasota, Florida</span><span>Call or text <a href="tel:+19418229730">(941) 822-9730</a> &nbsp; <a href="/privacy/">Privacy</a></span></div></footer>
+<div class="hr-chrome"></div><footer><div class="wrap"><span>© <span id="yr">2026</span> Your New Idea, Sarasota, Florida</span><span>Call or text <a href="tel:+19418229730">(941) 822-9730</a> &nbsp; <a href="/privacy/">Privacy</a></span></div></footer>
 <div class="mbar"><a href="tel:+19418229730">Call</a><a href="sms:+19418229730">Text</a><a class="p" href="#start">Free preview</a></div>
 
 <script>
