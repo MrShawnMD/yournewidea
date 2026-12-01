@@ -44,7 +44,13 @@ a{color:inherit}
 .wordmark{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:var(--cap);font-size:17px;letter-spacing:.2em}
 .hero nav{display:flex;gap:30px;font-family:var(--cap);font-size:13px;letter-spacing:.14em}
 .hero nav a{text-decoration:none;opacity:.88}.hero nav a:hover{opacity:1;color:#F3D9A4}
-@media(max-width:820px){.hero nav{display:none}}
+.menubtn{display:none;align-items:center;gap:10px;min-height:44px;padding:0 4px 0 14px;background:none;border:0;color:#FBF4E6;font-family:var(--cap);font-size:13px;letter-spacing:.16em;cursor:pointer}
+.menubtn i{display:block;width:22px;height:2px;background:currentColor;box-shadow:0 -7px 0 currentColor,0 7px 0 currentColor}
+.mmenu{position:fixed;inset:0;z-index:60;background:rgba(18,16,28,.97);display:flex;flex-direction:column;justify-content:center;gap:6px;padding:40px 32px;color:#FBF4E6}
+.mmenu[hidden]{display:none}
+.mmenu a{font-family:var(--cap);font-size:28px;letter-spacing:.08em;text-decoration:none;padding:12px 0;border-bottom:1px solid rgba(251,244,230,.12)}
+.mmenu .x{position:absolute;top:18px;right:18px;width:48px;height:48px;background:none;border:0;color:#FBF4E6;font-size:34px;cursor:pointer}
+@media(max-width:820px){.hero nav{display:none}.menubtn{display:flex}.hero header .wrap{height:72px}.wordmark{font-size:14px;letter-spacing:.16em}.crest{width:36px;height:36px}}
 .hero-text{margin-top:auto;padding-bottom:9vh}
 .hero h1{font-family:var(--cap);font-weight:400;font-size:clamp(48px,8.4vw,120px);line-height:.98;letter-spacing:.04em}
 .hero h1 span{display:block}
@@ -92,19 +98,26 @@ p.body{max-width:56ch;margin-top:16px;color:#4A3B2D}
 .pour .below{max-width:720px;margin:40px auto 0}
 .pour .dial{margin:0;max-width:none;width:100%}
 .pour .dial label{text-align:center}
-.playbtn{display:block;margin:14px auto 0;background:none;border:1px solid rgba(242,234,219,.35);color:#E6D8BE;font-family:var(--cap);font-size:12px;letter-spacing:.16em;padding:8px 14px;border-radius:2px;cursor:pointer}
+.playbtn{display:block;margin:10px auto 0;min-height:44px;min-width:96px;background:none;border:1px solid rgba(242,234,219,.35);color:#E6D8BE;font-family:var(--cap);font-size:12px;letter-spacing:.16em;padding:8px 14px;border-radius:2px;cursor:pointer}
 .playbtn:hover{border-color:#E0A866;color:#FBF4E6}
 @media(prefers-reduced-motion:reduce){.season .leaves{display:none}}
 @media(max-width:1000px){
-  .pour .grid{grid-template-columns:1fr 1fr;gap:16px}
+  .pour .head{margin-bottom:32px}
+  .pour .below{margin-top:24px}
+  .season .cap{padding:50px 16px 14px}
+  .season .en{font-size:16px}
+  .months{font-size:11px;letter-spacing:.08em}
+  .pour .grid{grid-template-columns:1fr 1fr;gap:12px}
   .pour .season{grid-column:1/-1;order:-1}
   .frame{aspect-ratio:4/5;min-height:0}
 }
+.product .desc a{display:inline-block;padding:8px 0}
+.product h3 a{display:inline-block;padding:6px 0}
 .pour h2{color:#FBF4E6}
 .pour .lead{color:#E6D8BE}
 .dial{margin-top:40px;max-width:440px}
 .dial label{display:block;font-style:italic;font-size:19px;color:#CBBE9F;margin-bottom:12px}
-input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:3px;border-radius:2px;background:linear-gradient(90deg,#C9D3DA,#C68A45)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:linear-gradient(90deg,#C9D3DA,#C68A45) center/100% 3px no-repeat;touch-action:pan-y}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:#F7EAD0;border:2px solid var(--gold);cursor:grab}
 input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#F7EAD0;border:2px solid var(--gold);cursor:grab}
 .ends{display:flex;justify-content:space-between;font-family:var(--cap);font-size:15px;letter-spacing:.14em;margin-top:14px}
@@ -174,17 +187,22 @@ footer .wordmark{color:#F2EADB}
 <div class="note">Concept site by Your New Idea for review. Story and tasting details are placeholders until the family's own are in.</div>
 
 <section class="hero" aria-label="Heredad de Luna">
-  <img src="img/fields.jpg" alt="Jimadores working rows of blue agave at sunrise below the hacienda and the Jalisco hills">
+  <img src="img/fields.jpg" srcset="img/fields-800.webp 800w, img/fields-1600.webp 1600w" sizes="(max-width:820px) 100vw, 60vw" alt="Jimadores working rows of blue agave at sunrise below the hacienda and the Jalisco hills">
   <header><div class="wrap">
     <a class="wordmark" href="#"><svg class="crest"><use href="#crest"/></svg>HEREDAD DE LUNA</a>
     <nav aria-label="Main"><a href="#shop">Shop</a><a href="#bottles">The tequila</a><a href="#family">The family</a><a href="#made">How it's made</a><a href="#find">Find a bottle</a></nav>
+    <button class="menubtn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mmenu">Menu <i aria-hidden="true"></i></button>
   </div></header>
+  <div class="mmenu" id="mmenu" hidden role="dialog" aria-modal="true" aria-label="Menu">
+    <button class="x" id="menuX" type="button" aria-label="Close menu">×</button>
+    <a href="#shop">Shop</a><a href="#bottles">The tequila</a><a href="#family">The family</a><a href="#made">How it's made</a><a href="#find">Find a bottle</a>
+  </div>
   <div class="hero-text wrap">
     <div>
       <h1><span>Heredad</span><span>de Luna</span></h1>
       <p class="sub">A family recipe, made by hand in the blue agave fields of Jalisco.</p>
     </div>
-    <figure class="pourframe"><img src="img/pour.jpg" alt="Heredad de Luna Añejo being poured into a crystal glass on the hacienda patio" fetchpriority="high"></figure>
+    <figure class="pourframe"><img src="img/pour.jpg" srcset="img/pour-800.webp 800w, img/pour-1200.webp 1200w" sizes="(max-width:820px) 100vw, 60vw" alt="Heredad de Luna Añejo being poured into a crystal glass on the hacienda patio" fetchpriority="high"></figure>
   </div>
 </section>
 
@@ -196,11 +214,11 @@ footer .wordmark{color:#F2EADB}
     </div>
     <div class="grid">
       <figure class="frame bl" id="blancoFrame">
-        <img src="img/blanco.jpg" alt="Heredad de Luna Blanco">
+        <img src="img/blanco.jpg" srcset="img/blanco-800.webp 800w, img/blanco-1100.webp 1100w" sizes="(max-width:820px) 100vw, 60vw" alt="Heredad de Luna Blanco">
         <figcaption>BLANCO</figcaption>
       </figure>
       <div class="season" aria-hidden="true">
-        <img src="img/season-summer.jpg" alt="">
+        <img src="img/season-summer.jpg" srcset="img/season-summer-800.webp 800w, img/season-summer-1200.webp 1200w" sizes="(max-width:820px) 100vw, 60vw" alt="">
         <img class="fall" id="fallImg" src="img/season-fall.jpg" alt="">
         <div class="leaves" id="leaves"></div>
         <div class="cap">
@@ -210,7 +228,7 @@ footer .wordmark{color:#F2EADB}
         </div>
       </div>
       <figure class="frame an" id="anejoFrame">
-        <img src="img/anejo.jpg" alt="Heredad de Luna Añejo">
+        <img src="img/anejo.jpg" srcset="img/anejo-800.webp 800w, img/anejo-1100.webp 1100w" sizes="(max-width:820px) 100vw, 60vw" alt="Heredad de Luna Añejo">
         <figcaption>AÑEJO</figcaption>
       </figure>
     </div>
@@ -269,7 +287,7 @@ footer .wordmark{color:#F2EADB}
 <section class="family" id="family">
   <div class="wrap grid">
     <figure>
-      <img src="img/family.jpg" alt="Three generations of the family gathered on the hacienda patio at sunset" loading="lazy">
+      <img src="img/family.jpg" srcset="img/family-800.webp 800w, img/family-1600.webp 1600w" sizes="(max-width:820px) 100vw, 60vw" alt="Three generations of the family gathered on the hacienda patio at sunset" loading="lazy">
       <figcaption>Three generations, one table.</figcaption>
     </figure>
     <div>
@@ -285,7 +303,7 @@ footer .wordmark{color:#F2EADB}
   <div class="wrap">
     <h2>From field to bottle</h2>
     <p class="lead">Slow work, done by hand at every step.</p>
-    <div class="photo"><img src="img/process.jpg" alt="Agave hearts roasting in a stone oven beside the tahona wheel and a copper still" loading="lazy"></div>
+    <div class="photo"><img src="img/process.jpg" srcset="img/process-800.webp 800w, img/process-1600.webp 1600w" sizes="(max-width:820px) 100vw, 60vw" alt="Agave hearts roasting in a stone oven beside the tahona wheel and a copper still" loading="lazy"></div>
     <ol class="steps">
       <li><h3>Harvest</h3><p>Jimadores cut each ripe agave by hand down to its heart, the piña.</p></li>
       <li><h3>Roast</h3><p>The piñas cook slowly in stone ovens until they turn sweet.</p></li>
@@ -297,7 +315,7 @@ footer .wordmark{color:#F2EADB}
 </section>
 
 <section class="find" id="find">
-  <img src="img/hacienda.jpg" alt="The hacienda courtyard with its fountain, bell tower and the gate open to the agave fields" loading="lazy">
+  <img src="img/hacienda.jpg" srcset="img/hacienda-800.webp 800w, img/hacienda-1600.webp 1600w" sizes="(max-width:820px) 100vw, 60vw" alt="The hacienda courtyard with its fountain, bell tower and the gate open to the agave fields" loading="lazy">
   <div class="card">
     <h2>Find a bottle</h2>
     <p>Order both bottles here for delivery, or find Heredad de Luna at a short list of restaurants and shops.</p>
@@ -315,10 +333,17 @@ footer .wordmark{color:#F2EADB}
 
 <script src="shop.js" defer></script>
 <script>
+(function(){const m=document.getElementById('mmenu'),b=document.getElementById('menuBtn'),x=document.getElementById('menuX');
+  const open=v=>{m.hidden=!v;b.setAttribute('aria-expanded',v);document.body.style.overflow=v?'hidden':'';if(v)x.focus();else b.focus()};
+  b.onclick=()=>open(true);x.onclick=()=>open(false);m.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>open(false)));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden)open(false)});})();
+</script>
+<script>
 (function(){
   const r=document.getElementById('age'),n=document.getElementById('notes');
   const bf=document.getElementById('blancoFrame'),af=document.getElementById('anejoFrame');
   const fall=document.getElementById('fallImg'),lv=document.getElementById('leaves');
+  const phone=matchMedia('(max-width:1000px)');
   const es=document.getElementById('seasonEs'),en=document.getElementById('seasonEn'),mf=document.getElementById('mfill');
   const ms=[...document.querySelectorAll('#months b')],btn=document.getElementById('playBtn');
   for(let i=0;i<46;i++){const e=document.createElement('i');e.style.left=(Math.random()*105)+'%';e.style.animationDuration=(3.5+Math.random()*5)+'s';e.style.animationDelay=(-Math.random()*8)+'s';e.style.background=['#C8642A','#A8401E','#D98B2E','#8E3A1C','#E0A866'][i%5];const k=.7+Math.random()*.8;e.style.width=18*k+"px";e.style.height=12*k+"px";lv.appendChild(e)}
@@ -327,7 +352,7 @@ footer .wordmark{color:#F2EADB}
   const S=[[0,'VERANO','Summer in the agave fields','#CFE3A8'],[.35,'FINES DE VERANO','Late summer','#F0D98C'],[.62,'OTOÑO','Fall comes to Jalisco','#F0B070'],[.88,'OTOÑO','Fall, and the barrels are ready','#E58A4E']];
   let last='';
   function draw(){const v=+r.value/100;
-    bf.style.opacity=1-v;af.style.opacity=v;
+    const lo=phone.matches?.2:0;bf.style.opacity=lo+(1-lo)*(1-v);af.style.opacity=lo+(1-lo)*v;
     fall.style.opacity=v;lv.style.opacity=Math.max(0,(v-.4)*1.7);
     let st=S[0];for(const x of S)if(v>=x[0])st=x;
     if(es.textContent!==st[1])es.textContent=st[1];en.textContent=st[2];es.style.color=st[3];

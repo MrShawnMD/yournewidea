@@ -24,8 +24,8 @@ a{color:inherit}
 .bar .wrap{display:flex;justify-content:space-between;align-items:center;height:84px;gap:20px}
 .wordmark{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:var(--cap);font-size:16px;letter-spacing:.2em}
 .bar nav{display:flex;gap:26px;font-family:var(--cap);font-size:13px;letter-spacing:.14em}
-.bar nav a{text-decoration:none;color:var(--muted)}.bar nav a:hover,.bar nav a[aria-current]{color:var(--ink)}
-@media(max-width:720px){.bar nav a:not(.keep){display:none}}
+.bar nav a{text-decoration:none;color:var(--muted);display:inline-flex;align-items:center;min-height:44px;padding:0 4px}.bar nav a:hover,.bar nav a[aria-current]{color:var(--ink)}
+@media(max-width:720px){.bar nav a:not(.keep){display:none}.bar .wrap{height:70px}.bar .wordmark{font-size:14px;letter-spacing:.16em}.bar .crest{width:34px;height:34px}}
 
 /* the bottle and the buy box */
 .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:start;padding:20px 0 100px}
@@ -34,7 +34,7 @@ a{color:inherit}
 .photo img{width:100%;height:100%;object-fit:cover}
 .buybox{padding-top:40px}
 .crumb{font-style:italic;color:var(--muted);font-size:18px}
-.crumb a{color:var(--muted)}
+.crumb a{color:var(--muted);display:inline-block;padding:10px 0}
 h1{font-family:var(--cap);font-weight:400;font-size:clamp(56px,7vw,96px);line-height:1;letter-spacing:.05em;color:var(--accent);margin:10px 0 6px}
 .sub{font-family:var(--cap);font-size:15px;letter-spacing:.2em;color:var(--muted)}
 .tagline{font-style:italic;font-size:clamp(24px,2.4vw,30px);line-height:1.35;margin:26px 0 12px;max-width:26ch}
@@ -117,7 +117,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 <main>
 <div class="wrap hero" data-id="anejo">
-  <figure class="photo"><div class="arch"><img src="img/anejo-scene.jpg" alt="Heredad de Luna Añejo beside a copita of amber tequila, with oak barrels and a sunset over the agave fields" fetchpriority="high"></div></figure>
+  <figure class="photo"><div class="arch"><img src="img/anejo-scene.jpg" srcset="img/anejo-scene-800.webp 800w, img/anejo-scene-756.webp 756w" sizes="(max-width:820px) 100vw, 60vw" alt="Heredad de Luna Añejo beside a copita of amber tequila, with oak barrels and a sunset over the agave fields" fetchpriority="high"></div></figure>
   <div class="buybox">
     <p class="crumb"><a href="./#shop">Shop</a> / Añejo</p>
     <h1>Añejo</h1>
