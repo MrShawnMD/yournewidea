@@ -3,120 +3,153 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RowHome — Design-led living in a Chicago row house</title>
-<meta name="description" content="Renovating an 1890s Chicago row house, and building something of my own along the way. Renovation · Design · Storytelling.">
+<title>RowHome — Homepage Concept</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#F3EEE4">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="rowhome.css">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="rh.css">
+<link rel="stylesheet" href="v4.css">
 </head>
 <body>
-<div class="concept">Concept site for RowHome · built by <a href="/">yournewidea.com</a> · photo blocks and <span style="color:#c9a86a">brass-underlined</span> items are placeholders</div>
-<header class="site-head">
+
+<div class="concept"><b>Homepage concept, version 4</b> for review, by Shawn D. (yournewidea.com). Photos are free stock placeholders, not RowHome's. Names and stories are placeholders too. See a <a href="story.html" style="text-decoration:underline">sample story</a> and a <a href="pro.html" style="text-decoration:underline">sample pro profile</a>.</div>
+
+<header class="over" id="hdr">
   <div class="wrap hbar">
-    <a class="wordmark" href="index.html">Row<i>Home</i></a>
-    <nav class="nav"><a href="build.html">The Build</a><a href="trades.html">The Trades</a><a href="notes.html">Design Notes</a><a href="work.html">Work With Us</a><a href="about.html">About</a></nav>
-    <button class="menu-btn" aria-expanded="false" aria-controls="drawer" onclick="var d=document.getElementById('drawer');d.classList.toggle('open');this.setAttribute('aria-expanded',d.classList.contains('open'))">Menu</button>
+    <a class="logo" href="#"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2 24V9l5-4 5 4v15M12 24V9l5-4 5 4v15M1 24h24"/><path d="M5 14h4M5 18h4M15 14h4M15 18h4"/></svg>Row<em>Home</em></a>
+    <nav class="main"><a href="#stories">Stories</a><a href="#projects">Projects</a><a href="#materials">Materials</a><a href="#trades">The Trades</a><a href="#about">About</a></nav>
+    <button class="menu-btn" onclick="document.getElementById('drawer').classList.toggle('open')">Menu</button>
   </div>
-  <nav class="drawer" id="drawer"><a href="build.html">The Build</a><a href="trades.html">The Trades</a><a href="notes.html">Design Notes</a><a href="work.html">Work With Us</a><a href="about.html">About</a><a class="tt" href="https://www.tiktok.com/@rowhome.co" target="_blank" rel="noopener">TikTok · @rowhome.co</a></nav>
+  <div class="drawer" id="drawer"><a href="#stories">Stories</a><a href="#projects">Projects</a><a href="#materials">Materials</a><a href="#trades">The Trades</a><a href="#about">About</a></div>
 </header>
 <main>
+<section class="hero4">
+  <picture><source media="(max-width:899px)" srcset="img/brick-900.jpg 900w, img/brick-1800.jpg 1800w" sizes="100vw"><img class="bg" src="img/hero-1800.jpg" srcset="img/hero-900.jpg 900w, img/hero-1800.jpg 1800w" sizes="100vw" alt="Brick and limestone row house facades" fetchpriority="high"></picture>
+  <div class="shade"></div>
+  <div class="wrap hero4-in">
+    <div class="eyebrow">Chicago · Renovation · Architecture · Interiors · Craft</div>
+    <h1 class="mark">Row<em>Home</em></h1>
+    <p class="lede">Stories about old houses, honest materials and the skilled people who keep them standing.</p>
+    <a class="pill light" href="#read">Start reading</a>
+  </div>
+</section>
 
-<section class="hero"><div class="wrap">
-  <div class="ph r-hero" ><svg class="draw" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid meet" fill="none" stroke-width="1" aria-hidden="true">
-<path d="M70 450V118h260v332"/><path d="M60 118h280M62 106h276l-6-14H68z"/><path d="M60 128h280"/>
-<g stroke-width=".8"><path d="M95 150h50v70H95zM175 150h50v70h-50zM255 150h50v70h-50z"/><path d="M95 150a25 12 0 0 1 50 0M175 150a25 12 0 0 1 50 0M255 150a25 12 0 0 1 50 0"/>
-<path d="M95 250h50v70H95zM175 250h50v70h-50zM255 250h50v70h-50z"/><path d="M90 220h60M170 220h60M250 220h60M90 320h60M170 320h60M250 320h60"/>
-<path d="M95 360h50v60H95zM255 350h50v100h-50z"/><path d="M255 350a25 14 0 0 1 50 0"/><path d="M175 360h50v60h-50z"/></g>
-<path d="M240 450h80v-8h-80zM246 442v-8h68v8"/><path d="M20 450h360"/>
-<g stroke-width=".5" opacity=".6"><path d="M70 140h260M70 240h260M70 340h260"/></g>
-</svg><span class="cap">Photo: the row house from the street</span></div>
-  <div class="hero-text fade">
-    <div><p class="label">Chicago · Built 1890s</p><h1 style="margin-top:14px">Design-led living in a Chicago <em>row house.</em></h1></div>
-    <div>
-      <p class="lede">I'm renovating a Chicago rowhouse, and trying to build something of my own along the way. This is where I keep track of it: the build, the materials, the people doing the work, and the small decisions in between.</p>
-      <p class="lede" style="margin-top:12px">I don't know exactly what RowHome becomes yet. I'm building it in public and letting the work lead.</p>
-      <p style="margin-top:24px"><a class="link" href="build.html">Watch the build</a></p>
+<section class="wrap intro reveal" id="read">
+  <p>Every block in this city has a house someone is quietly bringing back. <em>We follow the work</em>, from the first crack in the plaster to the last coat of paint.</p>
+</section>
+
+<section class="pane reveal">
+  <a class="pane-img tall" href="story.html"><img class="" src="img/stoop-1800.jpg" srcset="img/stoop-900.jpg 900w, img/stoop-1800.jpg 1800w" sizes="(min-width:900px) 55vw, 100vw" alt="Brownstone stoop with carved stone rails" loading="lazy"></a>
+  <div class="pane-txt">
+    <div class="kicker">Craft</div>
+    <h2><a href="story.html">The lost art of matching 100-year-old mortar</a></h2>
+    <p>Why the wrong mix can quietly destroy a facade, and how to find a mason who knows the difference.</p>
+    <a class="cta" href="story.html">Read the story &nbsp;→</a>
+  </div>
+</section>
+
+<section class="mosaic wrap reveal">
+  <a class="m big" href="#"><img class="" src="img/kitchen-1800.jpg" srcset="img/kitchen-900.jpg 900w, img/kitchen-1800.jpg 1800w" sizes="(min-width:900px) 62vw, 100vw" alt="Original wood kitchen cabinets with tiled backsplash" loading="lazy"><span><b>Interiors</b>A two-flat kitchen that kept its bones</span></a>
+  <a class="m" href="#"><img class="" src="img/hall-1800.jpg" srcset="img/hall-900.jpg 900w, img/hall-1800.jpg 1800w" sizes="(min-width:900px) 30vw, 100vw" alt="Hallway with original wood doors and trim" loading="lazy"><span><b>Materials</b>Restore or replace? Old wood doors and trim</span></a>
+  <a class="m" href="#"><img class="" src="img/blossom-1800.jpg" srcset="img/blossom-900.jpg 900w, img/blossom-1800.jpg 1800w" sizes="(min-width:900px) 30vw, 100vw" alt="Brick row house with blossoming tree" loading="lazy"><span><b>Streets</b>Spring on a block of red brick</span></a>
+  <a class="m wide" href="#"><img class="" src="img/panel-1800.jpg" srcset="img/panel-900.jpg 900w, img/panel-1800.jpg 1800w" sizes="(min-width:900px) 62vw, 100vw" alt="Paneled room with tall windows and parquet floor" loading="lazy"><span><b>Architecture</b>Paneled rooms, tall windows and the light they let in</span></a>
+</section>
+
+<section class="full reveal">
+  <img class="bg" src="img/street-1800.jpg" srcset="img/street-900.jpg 900w, img/street-1800.jpg 1800w" sizes="100vw" alt="Narrow brick street with gas lamps" loading="lazy">
+  <div class="shade"></div>
+  <div class="wrap full-in"><p>"Good houses aren't bought. They're made, and then made again by every person who cares for them."</p><span>The RowHome idea</span></div>
+</section>
+
+<section class="wrap sec" id="projects">
+  <div class="shead"><h2>Project feature</h2><a href="#">All projects →</a></div>
+  <div class="feat4 reveal">
+    <div class="f-img"><img class="" src="img/fireplace-1800.jpg" srcset="img/fireplace-900.jpg 900w, img/fireplace-1800.jpg 1800w" sizes="(min-width:900px) 58vw, 100vw" alt="Room with fireplace, armchairs and period details" loading="lazy"></div>
+    <div class="f-txt">
+      <div class="kicker">Project feature template</div>
+      <h3>A Logan Square greystone, <em>brought back slowly</em></h3>
+      <p>Each feature follows the same pattern: the house, the people, the decisions, the materials and the trades who did the work.</p>
+      <dl class="specs dark">
+        <div><dt>Built</dt><dd>Placeholder year</dd></div>
+        <div><dt>Style</dt><dd>Greystone two-flat</dd></div>
+        <div><dt>Scope</dt><dd>Facade, windows, kitchen</dd></div>
+        <div><dt>Trades</dt><dd>Mason, carpenter, plasterer</dd></div>
+      </dl>
+      <a class="cta" href="#">Read the project &nbsp;→</a>
     </div>
   </div>
-</div></section>
-
-<section class="rule-top"><div class="wrap">
-  <div class="sec-head"><h2>Now building</h2><span class="label brass">Ep 10 of the series</span></div>
-  <div class="now">
-    <div class="fade"><div class="ph r-tall" ><svg class="draw" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet" fill="none" stroke-width="1" aria-hidden="true">
-<path d="M10 250h380"/><path d="M80 250V120h240v130"/><path d="M72 120h256v-10H72z"/>
-<path d="M80 110V78M320 110V78M80 82h240M80 96h240"/><g stroke-width=".7"><path d="M100 82v28M120 82v28M140 82v28M160 82v28M180 82v28M200 82v28M220 82v28M240 82v28M260 82v28M280 82v28M300 82v28"/></g>
-<path d="M120 250v-92h110v92"/><path d="M114 152h122v6H114z"/><g stroke-width=".6"><path d="M120 180h110M120 204h110M120 228h110"/></g>
-<path d="M260 250v-80h36v80"/><path d="M256 164h44v6h-44z"/>
-<g stroke-width=".45" opacity=".55"><path d="M80 136h40M230 136h90M80 152h34M236 152h84M80 168h40M300 180h20M80 184h40M80 200h40M80 216h40M80 232h40M300 200h20M300 220h20M300 240h20"/></g>
-<path d="M340 250v-60l18-12v72" stroke-width=".7"/>
-</svg><span class="cap">Photo: the garage walls up, steel lintels in place</span></div></div>
-    <div class="fade">
-      <p class="label">The garage + rooftop deck</p>
-      <blockquote style="margin-top:16px">One way to get a backyard in Chicago? Build it on top of your garage.</blockquote>
-      <p class="lede" style="margin-top:24px">A new masonry garage behind the house, with a deck on the roof. Concrete block for strength, reclaimed Chicago common brick on the face, so it looks like it has always stood next to the 1890s row houses.</p>
-      <div class="facts">
-        <div><span class="label">Permit</span><b>156 days</b></div>
-        <div><span class="label">Episodes</span><b>10 so far</b></div>
-        <div><span class="label">The beam</span><b>~1,000 lb</b></div>
-        <div><span class="label">Up next</span><b>Deck joists</b></div>
-      </div>
-      <p style="margin-top:26px"><a class="link" href="build.html">See every episode</a></p>
+  <div class="reveal" style="margin-top:34px">
+    <div class="kicker" style="margin-bottom:10px">Before / After · drag the handle</div>
+    <div class="ba photo" id="ba">
+      <img src="img/reno-1800.jpg" alt="Kitchen in the middle of a renovation" loading="lazy">
+      <img class="after" src="img/kitchen-1800.jpg" alt="Finished kitchen with original wood cabinets" loading="lazy">
+      <span class="lab l">Before</span><span class="lab r">After</span>
+      <div class="handle" id="bah"><div class="knob">⇆</div></div>
+      <input type="range" min="0" max="100" value="50" aria-label="Before and after slider" id="bar">
     </div>
+    <div class="cap">Placeholder photos from two different kitchens. On the real site this block takes your own before and after shots of the same room.</div>
   </div>
-</div></section>
+</section>
 
-<section class="rule-top" style="padding-top:56px"><div class="wrap">
-  <div class="rows">
-    <a class="row fade" href="trades.html"><div class="ph r-sq" ><span class="cap">Photo: Montoya Concrete crew at the pour</span></div><div><p class="label brass">The Trades</p><h3>The people who build it</h3><p>Chicago tradespeople I've worked with and would hire again. First up: Montoya Concrete.</p></div></a>
-    <a class="row fade" href="notes.html"><div class="ph r-sq" ><span class="cap">Photo: unlacquered brass, up close</span></div><div><p class="label brass">Design Notes</p><h3>Small decisions, written down</h3><p>Quartzite and firelight. Brass that changes. A stock chair, made right.</p></div></a>
-    <a class="row fade" href="#newsletter"><div class="ph r-sq" ><span class="cap">Photo: the parkway garden</span></div><div><p class="label green">The letter</p><h3>Follow the house</h3><p>A short note when something real happens. That's it.</p></div></a>
+<section class="wrap sec" id="materials">
+  <div class="shead"><h2>Considered products</h2><a href="#">The full list →</a></div>
+  <div class="reveal products">
+    <div class="prod"><div class="sw" style="background:#a8834a"><svg width="70" height="70" viewBox="0 0 70 70" fill="none" stroke="#1f1c19" stroke-width="2"><circle cx="35" cy="35" r="22"/><path d="M35 13v44M13 35h44"/></svg></div><h4>Unlacquered brass hardware</h4><p class="why">Ages with the house instead of against it.</p><div class="src">Placeholder · affiliate-ready</div></div>
+    <div class="prod"><div class="sw" style="background:#e6ddcf"><svg width="70" height="70" viewBox="0 0 70 70" fill="none" stroke="#1f1c19" stroke-width="2"><rect x="14" y="10" width="42" height="50"/><path d="M14 35h42"/></svg></div><h4>Lime-based mortar mix</h4><p class="why">Breathes like the original, so the brick lasts.</p><div class="src">Placeholder · affiliate-ready</div></div>
+    <div class="prod"><div class="sw" style="background:#6f7a64"><svg width="70" height="70" viewBox="0 0 70 70" fill="none" stroke="#f4efe6" stroke-width="2"><path d="M10 50l25-30 25 30z"/><path d="M10 58h50"/></svg></div><h4>Mineral paint, matte</h4><p class="why">The flat, deep color old plaster was made for.</p><div class="src">Placeholder · affiliate-ready</div></div>
+    <div class="prod"><div class="sw" style="background:#9a4a32"><svg width="70" height="70" viewBox="0 0 70 70" fill="none" stroke="#f4efe6" stroke-width="2"><path d="M12 20h46v30H12zM12 30h46M12 40h46M28 20v10M44 30v10M28 40v10"/></svg></div><h4>Reclaimed Chicago common brick</h4><p class="why">The right color and size for patching a facade.</p><div class="src">Placeholder · affiliate-ready</div></div>
   </div>
-</div></section>
+</section>
 
-<section class="tt-band"><div class="wrap fade">
-  <p class="label">Follow along</p>
-  <h2>The whole build, one short video at a time.</h2>
-  <p>Permits, setbacks, the surprise under the garage, the day the steel went in. It all goes up on TikTok first.</p>
-  <a class="btn" href="https://www.tiktok.com/@rowhome.co" target="_blank" rel="noopener">Follow on TikTok</a>
-  <span class="handle">@rowhome.co</span>
-</div></section>
-<section class="rule-top" id="newsletter"><div class="wrap letter fade">
-  <div><p class="label brass">The letter</p><h2 style="margin-top:12px">Follow the <em>house.</em></h2></div>
-  <div>
-    <p class="lede">A short note when something real happens. A wall goes up, a permit comes through, a material turns out better than I hoped. No schedule, no noise.</p>
-    <form class="signup" data-concept="Thanks. This is a concept, so the signup isn't connected yet.">
-      <input type="email" required placeholder="Your email" aria-label="Your email">
-      <button class="btn solid" type="submit">Follow along</button>
-    </form>
-    <p class="formnote"></p>
+
+<section class="wrap sec" id="trades">
+  <div class="shead"><h2>The Trades</h2><a href="#">Browse the directory →</a></div>
+  <div class="reveal trades">
+    <a class="trade" href="pro.html"><div class="mono">M</div><div><h4>Masonry &amp; tuckpointing</h4><p>See a sample profile →</p><div class="tags"><span>Historic brick</span><span>Limestone</span><span>North Side</span></div></div></a>
+    <div class="trade"><div class="mono">C</div><div><h4>Finish carpentry</h4><p>Professional profile template · Placeholder name</p><div class="tags"><span>Trim</span><span>Built-ins</span><span>Window restoration</span></div></div></div>
+    <div class="trade"><div class="mono">P</div><div><h4>Plaster &amp; lime</h4><p>Professional profile template · Placeholder name</p><div class="tags"><span>Ornamental</span><span>Repair</span><span>Citywide</span></div></div></div>
+    <div class="trade"><div class="mono">A</div><div><h4>Architects &amp; designers</h4><p>Professional profile template · Placeholder name</p><div class="tags"><span>Two-flats</span><span>Permits</span><span>Interiors</span></div></div></div>
   </div>
-</div></section></main>
-<footer class="site-foot">
+</section>
+
+
+<section class="strip reveal">
+  <img class="" src="img/flowers-1800.jpg" srcset="img/flowers-900.jpg 900w, img/flowers-1800.jpg 1800w" sizes="33vw" alt="Brownstone stoop with flowers" loading="lazy"><img class="" src="img/redbrick-1800.jpg" srcset="img/redbrick-900.jpg 900w, img/redbrick-1800.jpg 1800w" sizes="33vw" alt="Red brick row houses" loading="lazy"><img class="" src="img/dining-1800.jpg" srcset="img/dining-900.jpg 900w, img/dining-1800.jpg 1800w" sizes="33vw" alt="Dining room through an open doorway" loading="lazy">
+</section>
+<section class="wrap manifesto" id="about">
+  
+  <div class="news">
+    <div><div class="kicker">The RowHome letter</div><h3>One good house, one good idea, every Sunday.</h3></div>
+    <form onsubmit="event.preventDefault();this.querySelector('button').textContent='Thanks!'"><input type="email" placeholder="Your email" aria-label="Email"><button>Subscribe</button></form>
+  </div>
+  <div class="notes" style="text-align:left">
+    <b>Notes for review:</b> this is version 4 of a first pass at the direction, built without your brand files or photos, so the logo, colors, fonts, copy and stock photos are all placeholders. The finished build would be on your existing WordPress/SiteGround setup, with:
+    <ul>
+      <li>Reusable templates for stories, project features, product picks and professional profiles, so you can publish on your own.</li>
+      <li>Mobile-first layouts, since most of your traffic will come from social.</li>
+      <li>A clean structure ready for affiliate links, brand collaborations and the trades directory.</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer>
   <div class="wrap">
-    <a class="wordmark" href="index.html">Row<i>Home</i></a>
-    <p style="margin-top:10px;max-width:28em">Design-led living in a Chicago row house. Renovation · Design · Storytelling.</p>
     <div class="fgrid">
-      <div></div>
-      <div><p class="label">Read</p><a href="build.html">The Build</a><a href="trades.html">The Trades</a><a href="notes.html">Design Notes</a></div>
-      <div><p class="label">Say hello</p><a href="mailto:hello@rowhome.co">hello@RowHome.co</a><a href="https://www.tiktok.com/@rowhome.co" target="_blank" rel="noopener">TikTok @rowhome.co</a><a href="work.html">Work With Us</a></div>
-      <div><p class="label">Where</p><p>Chicago, IL</p><a href="about.html">About</a></div>
+      <div><div class="logo" style="font-size:22px">Row<em>Home</em></div><p style="margin-top:8px;max-width:30ch">Renovation, architecture, interiors and craft, from Chicago.</p></div>
+      <div><h5>Read</h5><a href="#stories">Stories</a><a href="#projects">Projects</a><a href="#materials">Materials</a></div>
+      <div><h5>Find</h5><a href="#trades">The Trades</a><a href="#">Consulting</a><a href="#">Collaborations</a></div>
+      <div><h5>Follow</h5><a href="#">Instagram</a><a href="#">Pinterest</a><a href="#">Newsletter</a></div>
     </div>
-    <div class="fine"><span>© RowHome Collective · rowhome.co</span><span>Concept by yournewidea.com</span></div>
+    <p class="fine">Homepage concept by Shawn D. for review only. Not affiliated with or endorsed by RowHome. Placeholder content throughout.</p>
   </div>
 </footer>
 <script>
-(function(){
-  var els=document.querySelectorAll('.fade');
-  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
-  els.forEach(function(e){io.observe(e)});
-  document.querySelectorAll('form[data-concept]').forEach(function(f){
-    f.addEventListener('submit',function(ev){ev.preventDefault();var n=f.querySelector('.formnote');if(n)n.textContent=f.getAttribute('data-concept');});
-  });
+(function(){var r=document.getElementById('bar'),a=document.querySelector('#ba .after'),h=document.getElementById('bah');
+if(r){var f=function(){a.style.clipPath='inset(0 0 0 '+r.value+'%)';h.style.left=r.value+'%';};r.addEventListener('input',f);f();}
+var els=document.querySelectorAll('.reveal');var H=document.getElementById('hdr');if(H){var sc=function(){H.classList.toggle('solid',window.scrollY>60);};window.addEventListener('scroll',sc,{passive:true});sc();}
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}});},{threshold:.12});els.forEach(function(e){io.observe(e);});}else{els.forEach(function(e){e.classList.add('on');});}
 })();
 </script>
 </body>
