@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Heredad de Luna Añejo — Tequila</title>
+<meta name="description" content="Heredad de Luna Añejo. The same recipe, rested in oak until it turns to amber. 100% blue agave, Jalisco.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shop.css">
+<link rel="preload" as="image" href="img/anejo-scene.jpg">
+<style>
+.pdp{--bg:#1B1D2E;--bg2:#23263A;--ink:#F2EADB;--muted:#C2B79F;--accent:#E0A866;--moonc:#E0A866;--card:#262A40;--rule:#3B3F58;--btn:#B8893E;--btnink:#1B1D2E}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--body);font-size:21px;line-height:1.55;-webkit-font-smoothing:antialiased}
+body.pdp{background:var(--bg);color:var(--ink)}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--moonc);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+.note{background:#FFF7E0;color:#5B4A12;font:500 13px/1.4 system-ui,sans-serif;text-align:center;padding:8px 16px}
+.crest{width:38px;height:38px;color:var(--moonc)}
+.bar .wrap{display:flex;justify-content:space-between;align-items:center;height:84px;gap:20px}
+.wordmark{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:var(--cap);font-size:16px;letter-spacing:.2em}
+.bar nav{display:flex;gap:26px;font-family:var(--cap);font-size:13px;letter-spacing:.14em}
+.bar nav a{text-decoration:none;color:var(--muted)}.bar nav a:hover,.bar nav a[aria-current]{color:var(--ink)}
+@media(max-width:720px){.bar nav a:not(.keep){display:none}}
+
+/* the bottle and the buy box */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:start;padding:20px 0 100px}
+.photo{position:sticky;top:20px}
+.photo .arch{border-radius:50% 50% 4px 4px / 28% 28% 4px 4px;overflow:hidden;border:2px solid color-mix(in srgb,var(--moonc) 70%,transparent);box-shadow:0 40px 80px rgba(0,0,0,.28);aspect-ratio:3/4}
+.photo img{width:100%;height:100%;object-fit:cover}
+.buybox{padding-top:40px}
+.crumb{font-style:italic;color:var(--muted);font-size:18px}
+.crumb a{color:var(--muted)}
+h1{font-family:var(--cap);font-weight:400;font-size:clamp(56px,7vw,96px);line-height:1;letter-spacing:.05em;color:var(--accent);margin:10px 0 6px}
+.sub{font-family:var(--cap);font-size:15px;letter-spacing:.2em;color:var(--muted)}
+.line{font-style:italic;font-size:clamp(24px,2.4vw,30px);line-height:1.35;margin:26px 0 12px;max-width:26ch}
+.story{max-width:46ch;color:var(--muted)}
+.pricebar{display:flex;align-items:baseline;gap:16px;margin:34px 0 18px;padding-top:26px;border-top:1px solid var(--rule)}
+.pricebar .price{font-family:var(--cap);font-size:34px;margin:0}
+.pricebar span{color:var(--muted);font-style:italic}
+.buy{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.pdp .qty{border-color:var(--rule)}.pdp .qty button{color:var(--ink)}
+.pdp .add{background:var(--btn);color:var(--btnink);height:52px;padding:0 30px;font-size:14px}
+.pdp .add:hover{filter:brightness(1.08);background:var(--btn)}
+.pdp .added{color:var(--accent)}
+.promise{list-style:none;margin-top:26px;display:grid;gap:8px;font-size:18px;color:var(--muted)}
+.promise li::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--moonc);margin-right:12px;vertical-align:3px}
+@media(max-width:900px){.hero{grid-template-columns:1fr;gap:20px;padding-bottom:70px}.photo{position:static;max-width:460px;margin:0 auto;width:100%}.buybox{padding-top:10px}}
+
+/* tasting by the moon: the one unusual thing on the page */
+.taste{background:var(--bg2);padding:110px 0}
+.taste .grid{display:grid;grid-template-columns:5fr 7fr;gap:60px;align-items:start}
+h2{font-family:var(--cap);font-weight:400;font-size:clamp(30px,3.8vw,48px);line-height:1.1;letter-spacing:.04em}
+.taste p.how{margin-top:18px;max-width:34ch;color:var(--muted)}
+.key{display:flex;gap:18px;margin-top:22px;color:var(--moonc);flex-wrap:wrap}
+.key span{display:flex;align-items:center;gap:6px;font-size:16px;color:var(--muted)}
+.notes{list-style:none}
+.notes li{display:grid;grid-template-columns:1fr 40px 6em;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--rule);font-size:22px}
+.notes li:first-child{border-top:1px solid var(--rule)}
+.moon{color:var(--moonc);display:block}
+.nw{font-style:italic;color:var(--muted);font-size:18px;text-align:right}
+@media(max-width:900px){.taste .grid{grid-template-columns:1fr;gap:30px}.taste{padding:80px 0}}
+
+/* serving */
+.serve{padding:110px 0}
+.serve ol{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:40px}
+.serve li{border-top:2px solid var(--moonc);padding-top:18px}
+.serve h3{font-family:var(--cap);font-weight:500;font-size:20px;letter-spacing:.06em;margin-bottom:8px}
+.serve p{color:var(--muted);font-size:19px}
+@media(max-width:800px){.serve ol{grid-template-columns:1fr}.serve{padding:80px 0}}
+
+/* details + the other bottle */
+.more{padding:0 0 110px}
+.more .grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:stretch}
+.specs{background:var(--card);border:1px solid var(--rule);border-radius:3px;padding:34px}
+.specs dl{display:grid;grid-template-columns:auto 1fr;gap:10px 24px;margin-top:20px;font-size:19px}
+.specs dt{font-style:italic;color:var(--muted)}
+.other{display:grid;grid-template-columns:140px 1fr;gap:28px;align-items:center;background:var(--card);border:1px solid var(--rule);border-radius:3px;padding:34px;text-decoration:none}
+.other img{filter:drop-shadow(0 16px 20px rgba(0,0,0,.3))}
+.other .k{font-style:italic;color:var(--muted)}
+.other h3{font-family:var(--cap);font-weight:400;font-size:34px;letter-spacing:.05em;margin:4px 0 8px}
+.other p{color:var(--muted);font-size:19px}
+.other .go{display:inline-block;margin-top:14px;font-family:var(--cap);font-size:13px;letter-spacing:.16em;color:var(--accent);border-bottom:1px solid currentColor}
+.other:hover .go{color:var(--ink)}
+@media(max-width:860px){.more .grid{grid-template-columns:1fr}.other{grid-template-columns:100px 1fr;padding:24px}}
+footer{border-top:1px solid var(--rule);padding:40px 0 60px;color:var(--muted);font-size:16px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media(prefers-reduced-motion:no-preference){.photo .arch{animation:rise 1.1s cubic-bezier(.2,.7,.2,1) both}@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body class="pdp">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="crest" viewBox="0 0 64 64">
+    <path d="M38 6a17 17 0 1 0 12 29A14 14 0 1 1 38 6z" fill="currentColor"/>
+    <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M32 60V40"/><path d="M32 60c-4-7-10-11-18-12"/><path d="M32 60c4-7 10-11 18-12"/><path d="M32 60c-2-9-6-15-11-19"/><path d="M32 60c2-9 6-15 11-19"/></g>
+  </symbol>
+</svg>
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gq">
+  <div>
+    <svg class="crest" style="width:64px;height:64px;margin:0 auto 18px"><use href="#crest"/></svg>
+    <div class="wm">HEREDAD DE LUNA</div>
+    <p id="gq">You need to be of legal drinking age to enter. Are you 21 or older?</p>
+    <button id="yes">Yes, I'm 21+</button><button class="no" id="nope">No</button>
+    <div class="msg" id="gmsg" aria-live="polite"></div>
+  </div>
+</div>
+<div class="note">Concept site by Your New Idea for review. Prices, tasting notes and details are placeholders until the family's own are in.</div>
+
+<header class="bar"><div class="wrap">
+  <a class="wordmark" href="./"><svg class="crest"><use href="#crest"/></svg>HEREDAD DE LUNA</a>
+  <nav aria-label="Main"><a href="./#shop" class="keep">Shop</a><a href="blanco.html">Blanco</a><a href="anejo.html">Añejo</a><a href="./#family">The family</a></nav>
+</div></header>
+
+<main>
+<div class="wrap hero" data-id="anejo">
+  <figure class="photo"><div class="arch"><img src="img/anejo-scene.jpg" alt="Heredad de Luna Añejo beside a copita of amber tequila, with oak barrels and a sunset over the agave fields" fetchpriority="high"></div></figure>
+  <div class="buybox">
+    <p class="crumb"><a href="./#shop">Shop</a> / Añejo</p>
+    <h1>Añejo</h1>
+    <p class="sub">Tequila · 100% de agave azul</p>
+    <p class="line">The same recipe, rested in oak until it turns to amber.</p>
+    <p class="story">Time in the barrel rounds off the edges and adds vanilla, toasted oak and dried fruit, while the agave still shows underneath. A tequila for slow evenings.</p>
+    <div class="pricebar"><p class="price" data-price></p><span>750 ml · 40% alc./vol.</span></div>
+    <div class="buy">
+      <span class="qty"><button type="button" data-step="-1" aria-label="One fewer bottle">−</button><output aria-live="polite">1</output><button type="button" data-step="1" aria-label="One more bottle">+</button></span>
+      <button class="add" type="button">Add to cart</button>
+    </div>
+    <span class="added" aria-live="polite"></span>
+    <ul class="promise">
+      <li>Ships in a gift box</li>
+      <li>Free shipping on orders over $150</li>
+      <li>An adult 21+ signs for delivery, with ID</li>
+    </ul>
+  </div>
+</div>
+
+<section class="taste" aria-labelledby="th">
+  <div class="wrap grid">
+    <div>
+      <h2 id="th">Tasting by the moon</h2>
+      <p class="how">The fuller the moon, the stronger the note. A new moon means you won't find it here.</p>
+      <div class="key" aria-hidden="true"><span><svg class="moon" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="1.2"/></svg> Absent</span><span><svg class="moon" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="1.2"/><path d="M11,2 A9,9 0 0 1 11,20 A4.50,9 0 0 0 11,2Z" fill="currentColor"/></svg> A hint</span><span><svg class="moon" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="1.2"/><path d="M11,2 A9,9 0 0 1 11,20 A0.00,9 0 0 1 11,2Z" fill="currentColor"/></svg> Present</span><span><svg class="moon" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="1.2"/><circle cx="11" cy="11" r="9" fill="currentColor"/></svg> Leads</span></div>
+    </div>
+    <ul class="notes"><li><span class="nn">Toasted oak</span><svg class="moon" width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="1.2"/><path d="M17,2 A15,15 0 0 1 17,32 A10.80,15 0 0 1 17,2Z" fill="currentColor"/></svg><span class="nw">Leads</span></li><li><span class="nn">Vanilla</span><svg class="moon" width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="1.2"/><path d="M17,2 A15,15 0 0 1 17,32 A9.00,15 0 0 1 17,2Z" fill="currentColor"/></svg><span class="nw">Leads</span></li><li><span class="nn">Caramel</span><svg class="moon" width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="1.2"/><path d="M17,2 A15,15 0 0 1 17,32 A5.40,15 0 0 1 17,2Z" fill="currentColor"/></svg><span class="nw">Clear</span></li><li><span class="nn">Dried fruit</span><svg class="moon" width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="1.2"/><path d="M17,2 A15,15 0 0 1 17,32 A2.40,15 0 0 1 17,2Z" fill="currentColor"/></svg><span class="nw">Clear</span></li><li><span class="nn">Cooked agave</span><svg class="moon" width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="1.2"/><path d="M17,2 A15,15 0 0 1 17,32 A0.60,15 0 0 1 17,2Z" fill="currentColor"/></svg><span class="nw">Present</span></li><li><span class="nn">Black pepper</span><svg class="moon" width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="1.2"/><path d="M17,2 A15,15 0 0 1 17,32 A7.80,15 0 0 0 17,2Z" fill="currentColor"/></svg><span class="nw">A hint</span></li></ul>
+  </div>
+</section>
+
+<section class="serve" aria-labelledby="sh">
+  <div class="wrap">
+    <h2 id="sh">How to drink it</h2>
+    <ol><li><h3>Neat</h3><p>In a copita, after dinner. Let it sit a minute before the first sip.</p></li><li><h3>With a drop of water</h3><p>One or two drops open up the vanilla and fruit.</p></li><li><h3>Beside dark chocolate</h3><p>The bitterness brings out the caramel and oak.</p></li></ol>
+  </div>
+</section>
+
+<section class="more">
+  <div class="wrap grid">
+    <div class="specs"><h2 style="font-size:26px">The details</h2><dl><dt>Agave</dt><dd>100% blue Weber, Jalisco</dd><dt>Cooked in</dt><dd>Stone ovens</dd><dt>Crushed by</dt><dd>Tahona stone wheel</dd><dt>Distilled</dt><dd>Twice, in copper pot stills</dd><dt>Aged</dt><dd>Rested in American oak barrels</dd><dt>Size</dt><dd>750 ml</dd><dt>Strength</dt><dd>40% alc./vol.</dd></dl></div>
+    <a class="other" href="blanco.html">
+      <img src="img/blanco-bottle.webp" alt="" loading="lazy">
+      <div><p class="k">The other bottle</p><h3>Blanco</h3><p>Unaged and bright, bottled fresh from the still.</p><span class="go">See the Blanco</span></div>
+    </a>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>Heredad de Luna Tequila · Jalisco, México</span><span>Enjoy responsibly. Please don't drink and drive.</span></div></footer>
+<script src="shop.js" defer></script>
+</body>
+</html>
