@@ -163,6 +163,38 @@ footer a{color:#fff;text-decoration:none}
  .mbar a{text-align:center;text-decoration:none;font-weight:700;padding:13px 6px;border-radius:8px;border:1.5px solid #D5DAE1;font-size:15px}
  .mbar a.p{background:var(--amber);border-color:var(--amber);color:var(--navy)}
 }
+
+/* depth pass */
+.btn{box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 6px 16px -6px rgba(0,0,0,.35);transition:transform .15s,box-shadow .15s,background .15s}
+.btn.a{box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 -2px 0 rgba(0,0,0,.12) inset,0 10px 24px -8px rgba(245,179,33,.65)}
+.btn:hover{transform:translateY(-2px)}
+.btn.a:hover{box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 -2px 0 rgba(0,0,0,.12) inset,0 16px 30px -8px rgba(245,179,33,.75)}
+.btn.g{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35),0 8px 20px -10px rgba(0,0,0,.5)}
+.hero:after{content:"";position:absolute;width:760px;height:760px;right:-160px;top:40px;background:radial-gradient(circle,rgba(70,120,220,.28),transparent 62%);pointer-events:none}
+.win{box-shadow:0 2px 4px rgba(0,0,0,.2),0 30px 60px -12px rgba(0,0,0,.55),0 60px 120px -30px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.1);transform:perspective(1600px) rotateY(-4deg) rotateX(2deg);transition:transform .6s}
+.win:hover{transform:none}
+.slide{background:#fff;border-radius:14px;padding:12px 12px 18px;box-shadow:0 1px 2px rgba(15,28,51,.06),0 12px 28px -10px rgba(15,28,51,.22),0 30px 60px -30px rgba(15,28,51,.25);transition:transform .25s,box-shadow .25s}
+.slide:hover{transform:translateY(-6px);box-shadow:0 1px 2px rgba(15,28,51,.06),0 22px 40px -12px rgba(15,28,51,.3),0 40px 80px -30px rgba(15,28,51,.3)}
+.slide img{border-radius:8px;box-shadow:0 0 0 1px var(--line);transform:none!important}
+.sb{padding:0 6px}
+.car{padding:10px 4px 40px;margin:-10px -4px 0}
+.card{border-top:5px solid var(--amber);box-shadow:0 1px 2px rgba(15,28,51,.06),0 20px 40px -12px rgba(15,28,51,.25),0 50px 90px -40px rgba(15,28,51,.35)}
+input,select{box-shadow:0 1px 2px rgba(15,28,51,.06) inset}
+button.go{box-shadow:0 -2px 0 rgba(0,0,0,.25) inset,0 12px 24px -10px rgba(15,28,51,.6);transition:transform .15s}
+button.go:hover{transform:translateY(-1px)}
+.step{background:#fff;border-top:0;border-radius:14px;padding:30px 28px 32px;box-shadow:0 1px 2px rgba(15,28,51,.05),0 18px 40px -18px rgba(15,28,51,.25);position:relative}
+.step:before{width:44px;height:44px;border-radius:12px;background:var(--navy);color:var(--amber);display:grid;place-items:center;font-size:19px;margin-bottom:18px;box-shadow:0 8px 16px -6px rgba(15,28,51,.5)}
+.steps{gap:28px}
+.inc{gap:24px}
+.inc div{background:#fff;border-top:0;border-radius:14px;padding:28px;box-shadow:0 1px 2px rgba(15,28,51,.05),0 16px 36px -18px rgba(15,28,51,.25);transition:transform .2s,box-shadow .2s}
+.inc div:hover{transform:translateY(-4px);box-shadow:0 1px 2px rgba(15,28,51,.05),0 24px 44px -18px rgba(15,28,51,.32)}
+.ic{width:46px;height:46px;border-radius:12px;background:linear-gradient(180deg,#1d3460,var(--navy));color:var(--amber);display:grid;place-items:center;margin-bottom:16px;box-shadow:0 8px 18px -6px rgba(15,28,51,.55)}
+.ic svg{width:24px;height:24px}
+.pbox{box-shadow:0 0 0 1px rgba(245,179,33,.35),0 30px 70px -20px rgba(0,0,0,.6),0 0 80px -20px rgba(245,179,33,.25)}
+.amt{text-shadow:0 6px 24px rgba(0,0,0,.35)}
+details{background:#fff;border:0;border-radius:12px;margin-bottom:12px;padding:0 24px;box-shadow:0 1px 2px rgba(15,28,51,.05),0 10px 26px -16px rgba(15,28,51,.3)}
+summary{padding-right:40px}
+@media(max-width:900px){.win{transform:none}.steps,.inc{gap:16px}.steps .step{margin-bottom:0}.inc div,.step{padding:24px}details{padding:0 18px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -238,7 +270,7 @@ footer a{color:#fff;text-decoration:none}
  </div>
 </div></section>
 
-<section class="paper"><div class="wrap">
+<section><div class="wrap">
  <h2 class="h sh">How it works</h2>
  <p class="sub">You see your real website before you pay a thing. That's the whole deal.</p>
  <div class="steps">
@@ -248,16 +280,16 @@ footer a{color:#fff;text-decoration:none}
  </div>
 </div></section>
 
-<section><div class="wrap">
+<section class="paper"><div class="wrap">
  <h2 class="h sh">Everything your site needs to bring in work</h2>
  <p class="sub">Built to turn people searching for your service into phone calls and booked jobs.</p>
  <div class="inc">
-  <div><h3>Built for phones</h3><p>Fast, clean and easy to use on any phone.</p></div>
-  <div><h3>Click-to-call</h3><p>One tap and they're calling you. Your number is on every page.</p></div>
-  <div><h3>Quote requests</h3><p>A simple form that sends new leads to your phone and email.</p></div>
-  <div><h3>Online booking</h3><p>Optional calendar so customers can book estimates themselves.</p></div>
-  <div><h3>Found on Google</h3><p>Set up so Google knows what you do and where you work.</p></div>
-  <div><h3>We keep it running</h3><p>Hosting, security, updates and small changes. Just text us.</p></div>
+  <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18h2"/></svg></span><h3>Built for phones</h3><p>Fast, clean and easy to use on any phone.</p></div>
+  <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><h3>Click-to-call</h3><p>One tap and they're calling you. Your number is on every page.</p></div>
+  <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/></svg></span><h3>Quote requests</h3><p>A simple form that sends new leads to your phone and email.</p></div>
+  <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><h3>Online booking</h3><p>Optional calendar so customers can book estimates themselves.</p></div>
+  <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></span><h3>Found on Google</h3><p>Set up so Google knows what you do and where you work.</p></div>
+  <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span><h3>We keep it running</h3><p>Hosting, security, updates and small changes. Just text us.</p></div>
  </div>
 </div></section>
 
