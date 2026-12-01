@@ -71,25 +71,34 @@ p.body{max-width:56ch;margin-top:16px;color:#4A3B2D}
 .pour{background:var(--night);color:#F2EADB}
 .pour .head{text-align:center;max-width:760px;margin:0 auto 56px}
 .pour .head .lead{margin-left:auto;margin-right:auto}
-.pour .grid{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:44px;align-items:center}
-.frame{position:relative;aspect-ratio:4/5;border-radius:3px;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.45);background:#0E1418;transition:opacity .08s linear,transform .08s linear}
-.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .08s linear}
-.frame figcaption{position:absolute;left:0;right:0;bottom:0;padding:16px 18px;font-family:var(--cap);letter-spacing:.16em;font-size:15px;background:linear-gradient(transparent,rgba(0,0,0,.55));transition:opacity .08s linear}
+.pour .grid{display:grid;grid-template-columns:.9fr 2.4fr .9fr;gap:24px;align-items:stretch}
+.frame{position:relative;border-radius:3px;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.45);background:#0E1418;min-height:100%}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.frame figcaption{position:absolute;left:0;right:0;bottom:0;padding:16px 18px;font-family:var(--cap);letter-spacing:.16em;font-size:15px;background:linear-gradient(transparent,rgba(0,0,0,.6))}
 .frame.bl figcaption{color:#DCE5F5}.frame.an figcaption{color:#F0C48C}
-.middle{display:flex;flex-direction:column}
-.season{position:relative;aspect-ratio:16/10;border-radius:3px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.4)}
+.season{position:relative;aspect-ratio:4/3;border-radius:3px;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.5)}
 .season img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .season .fall{opacity:0}
-.season .tag{position:absolute;top:14px;left:14px;font-family:var(--cap);font-size:13px;letter-spacing:.16em;color:#FBF4E6;background:rgba(10,14,18,.55);padding:6px 11px;border-radius:2px}
 .season .leaves{position:absolute;inset:0;pointer-events:none;opacity:0}
-.season .leaves i{position:absolute;top:-6%;width:10px;height:7px;border-radius:7px 0;background:#C8642A;animation:fallleaf linear infinite}
-@keyframes fallleaf{to{transform:translate(-40px,115%) rotate(540deg)}}
-@media(prefers-reduced-motion:reduce){.season .leaves{display:none}}
-.pour .dial{margin:28px auto 0;max-width:none;width:100%}
+.season .leaves i{position:absolute;top:-6%;width:18px;height:12px;border-radius:12px 0;background:#C8642A;box-shadow:0 2px 4px rgba(0,0,0,.35);animation:fallleaf linear infinite}
+@keyframes fallleaf{to{transform:translate(-60px,120%) rotate(560deg)}}
+.season .cap{position:absolute;left:0;right:0;bottom:0;padding:70px 24px 20px;background:linear-gradient(transparent,rgba(8,10,14,.78));color:#FBF4E6}
+.season .es{font-family:var(--cap);font-size:clamp(30px,3.4vw,48px);letter-spacing:.14em;line-height:1;transition:color .4s}
+.season .en{font-style:italic;font-size:18px;color:#E6D8BE;margin-top:6px}
+.months{display:flex;justify-content:space-between;margin-top:16px;position:relative;font-family:var(--cap);font-size:12px;letter-spacing:.14em;color:rgba(251,244,230,.55)}
+.months::before{content:"";position:absolute;left:0;right:0;top:-8px;height:2px;background:rgba(251,244,230,.22)}
+.months .fill{position:absolute;left:0;top:-8px;height:2px;background:linear-gradient(90deg,#9CC46B,#E0A866,#C8642A);width:0}
+.months b{font-weight:400}.months b.on{color:#FBF4E6}
+.pour .below{max-width:720px;margin:40px auto 0}
+.pour .dial{margin:0;max-width:none;width:100%}
 .pour .dial label{text-align:center}
+.playbtn{display:block;margin:14px auto 0;background:none;border:1px solid rgba(242,234,219,.35);color:#E6D8BE;font-family:var(--cap);font-size:12px;letter-spacing:.16em;padding:8px 14px;border-radius:2px;cursor:pointer}
+.playbtn:hover{border-color:#E0A866;color:#FBF4E6}
+@media(prefers-reduced-motion:reduce){.season .leaves{display:none}}
 @media(max-width:1000px){
-  .pour .grid{grid-template-columns:1fr 1fr;gap:20px}
-  .pour .middle{grid-column:1/-1;order:3}
+  .pour .grid{grid-template-columns:1fr 1fr;gap:16px}
+  .pour .season{grid-column:1/-1;order:-1}
+  .frame{aspect-ratio:4/5;min-height:0}
 }
 .pour h2{color:#FBF4E6}
 .pour .lead{color:#E6D8BE}
@@ -190,24 +199,29 @@ footer .wordmark{color:#F2EADB}
         <img src="img/blanco.jpg" alt="Heredad de Luna Blanco">
         <figcaption>BLANCO</figcaption>
       </figure>
-      <div class="middle">
-        <div class="season" aria-hidden="true">
-          <img src="img/season-summer.jpg" alt="">
-          <img class="fall" id="fallImg" src="img/season-fall.jpg" alt="">
-          <div class="leaves" id="leaves"></div>
-          <span class="tag" id="seasonTag">SUMMER</span>
+      <div class="season" aria-hidden="true">
+        <img src="img/season-summer.jpg" alt="">
+        <img class="fall" id="fallImg" src="img/season-fall.jpg" alt="">
+        <div class="leaves" id="leaves"></div>
+        <div class="cap">
+          <div class="es" id="seasonEs">VERANO</div>
+          <div class="en" id="seasonEn">Summer in the agave fields</div>
+          <div class="months" id="months"><span class="fill" id="mfill"></span><b>JUN</b><b>JUL</b><b>AGO</b><b>SEP</b><b>OCT</b><b>NOV</b></div>
         </div>
-        <div class="dial">
-          <label for="age">Slide to see what time in the barrel does</label>
-          <input type="range" id="age" min="0" max="100" value="0" aria-valuetext="Blanco">
-          <div class="ends"><span>BLANCO</span><span>AÑEJO</span></div>
-        </div>
-        <div class="notes" id="notes" aria-live="polite"></div>
       </div>
       <figure class="frame an" id="anejoFrame">
         <img src="img/anejo.jpg" alt="Heredad de Luna Añejo">
         <figcaption>AÑEJO</figcaption>
       </figure>
+    </div>
+    <div class="below">
+      <div class="dial">
+        <label for="age">Slide to see what time in the barrel does</label>
+        <input type="range" id="age" min="0" max="100" value="0" aria-valuetext="Blanco">
+        <div class="ends"><span>BLANCO</span><span>AÑEJO</span></div>
+      </div>
+      <button class="playbtn" id="playBtn" type="button">Pause</button>
+      <div class="notes" id="notes" aria-live="polite"></div>
     </div>
   </div>
 </section>
@@ -304,19 +318,47 @@ footer .wordmark{color:#F2EADB}
 (function(){
   const r=document.getElementById('age'),n=document.getElementById('notes');
   const bf=document.getElementById('blancoFrame'),af=document.getElementById('anejoFrame');
-  const fall=document.getElementById('fallImg'),tag=document.getElementById('seasonTag'),lv=document.getElementById('leaves');
-  for(let i=0;i<18;i++){const e=document.createElement('i');e.style.left=(Math.random()*100)+'%';e.style.animationDuration=(4+Math.random()*5)+'s';e.style.animationDelay=(-Math.random()*8)+'s';e.style.background=['#C8642A','#A8401E','#D98B2E','#8E3A1C'][i%4];lv.appendChild(e)}
+  const fall=document.getElementById('fallImg'),lv=document.getElementById('leaves');
+  const es=document.getElementById('seasonEs'),en=document.getElementById('seasonEn'),mf=document.getElementById('mfill');
+  const ms=[...document.querySelectorAll('#months b')],btn=document.getElementById('playBtn');
+  for(let i=0;i<46;i++){const e=document.createElement('i');e.style.left=(Math.random()*105)+'%';e.style.animationDuration=(3.5+Math.random()*5)+'s';e.style.animationDelay=(-Math.random()*8)+'s';e.style.background=['#C8642A','#A8401E','#D98B2E','#8E3A1C','#E0A866'][i%5];const k=.7+Math.random()*.8;e.style.width=18*k+"px";e.style.height=12*k+"px";lv.appendChild(e)}
   const B={t:'Blanco',a:'Unaged. Bottled fresh from the still.',d:[['Nose','Cooked agave, citrus peel, wet stone'],['Taste','Bright and peppery, a touch of sweetness'],['Best','Neat, or in a simple margarita']]};
   const A={t:'Añejo',a:'Rested in oak barrels.',d:[['Nose','Vanilla, toasted oak, dried fruit'],['Taste','Round and warm, the agave still showing'],['Best','Neat, slowly, after dinner']]};
+  const S=[[0,'VERANO','Summer in the agave fields','#CFE3A8'],[.35,'FINES DE VERANO','Late summer','#F0D98C'],[.62,'OTOÑO','Fall comes to Jalisco','#F0B070'],[.88,'OTOÑO','Fall, and the barrels are ready','#E58A4E']];
   let last='';
   function draw(){const v=+r.value/100;
-    bf.style.opacity=1-v;af.style.opacity=v;bf.style.transform='scale('+(1-.04*v)+')';af.style.transform='scale('+(.96+.04*v)+')';
-    fall.style.opacity=v;lv.style.opacity=Math.max(0,(v-.45)*1.8);
-    tag.textContent=v<.25?'SUMMER':v<.6?'LATE SUMMER':v<.85?'EARLY FALL':'FALL';
+    bf.style.opacity=1-v;af.style.opacity=v;
+    fall.style.opacity=v;lv.style.opacity=Math.max(0,(v-.4)*1.7);
+    let st=S[0];for(const x of S)if(v>=x[0])st=x;
+    if(es.textContent!==st[1])es.textContent=st[1];en.textContent=st[2];es.style.color=st[3];
+    mf.style.width=(v*100)+'%';const mi=Math.min(5,Math.floor(v*6));ms.forEach((m,i)=>m.classList.toggle('on',i<=mi));
     const e=v<.5?B:A;
     if(e.t!==last){last=e.t;n.innerHTML=`<h3>${e.t}</h3><p class="age">${e.a}</p><dl>${e.d.map(([k,x])=>`<dt>${k}</dt><dd>${x}</dd>`).join('')}</dl>`}
     r.setAttribute('aria-valuetext',e.t)}
-  r.addEventListener('input',draw);draw();
+  // plays on its own: Blanco -> Añejo, hold, back, hold. Touching the slider pauses it.
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let playing=!reduce,inView=false,t0=null,base=0,dir=1,hold=0,resumeT=null;
+  const RUN=8000,HOLD=2600;
+  const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+  function tick(ts){
+    if(playing&&inView){
+      if(hold){if(ts-hold>HOLD){hold=0;t0=ts;base=+r.value/100;}}
+      else{if(t0===null){t0=ts;base=+r.value/100;}
+        const target=dir>0?1:0,dist=Math.abs(target-base)||0.0001;
+        const p=Math.min(1,(ts-t0)/(RUN*dist));
+        r.value=(base+(target-base)*ease(p))*100;draw();
+        if(p>=1){dir=-dir;hold=ts;}}
+    }
+    requestAnimationFrame(tick)}
+  function setPlay(on){playing=on;t0=null;hold=0;btn.textContent=on?'Pause':'Play';}
+  btn.addEventListener('click',()=>{clearTimeout(resumeT);setPlay(!playing);if(playing)dir=+r.value>50?-1:1;});
+  r.addEventListener('input',draw);
+  r.addEventListener('change',()=>{clearTimeout(resumeT);resumeT=setTimeout(()=>{dir=+r.value>50?-1:1;setPlay(true);},7000);});
+  r.addEventListener('pointerdown',()=>{clearTimeout(resumeT);setPlay(false);});
+  r.addEventListener('keydown',()=>{clearTimeout(resumeT);setPlay(false);});
+  new IntersectionObserver(es=>{inView=es[0].isIntersecting;t0=null;},{threshold:.35}).observe(document.getElementById('bottles'));
+  if(reduce)btn.textContent='Play';
+  draw();requestAnimationFrame(tick);
 })();
 </script>
 </body>
