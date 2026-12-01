@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Websites for Contractors | Built First, Pay Only If You Like It | Your New Idea</title>
+<title>Your New Website Starts Now | Free Home Page, No Risk</title>
 <meta name="description" content="Professional websites for roofers, plumbers, lawn care, excavating and every trade. We build your home page free. Like it? $79 a month. Don't? You owe nothing.">
 <meta property="og:title" content="We build your website first. You only pay if you like it.">
 <meta property="og:description" content="Professional websites for contractors and trades. $0 up front, $79 a month once you approve.">
@@ -277,17 +277,20 @@ footer{background:var(--brushed),linear-gradient(180deg,#2A303A,#14181F);color:#
 .hero .wrap{grid-template-columns:1.1fr 1fr;gap:56px}
 .hero .wrap>div:last-child{order:-1;margin-top:58px}
 @media(max-width:900px){.hero{padding-top:92px}.hero .wrap>div:last-child{order:-1;margin-top:0}.hero .wrap{grid-template-columns:1fr;gap:30px}}
+
+.tl{color:var(--slate);text-decoration:none;font-size:15px}
+.tl b{font-weight:700}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<header class="nav"><div class="wrap"><a class="logo" href="/contractors/">Your<i>New</i>Idea</a><div class="nright"><a class="ph" href="tel:+19418229730">(941) 822-9730</a><a class="btn a sm" href="#start">Free home page</a></div></div></header>
+<header class="nav"><div class="wrap"><a class="tl" href="tel:+19418229730">Call or text <b>(941) 822-9730</b></a><a class="btn a sm" href="#start">Start my free site</a></div></header>
 
 <section class="hero"><div class="wrap">
  <div>
-  <span class="free">100% free home page</span>
-  <h1 class="h">Your new home page is on us. Free.</h1>
-  <p class="lead">Tell us who you are and what you do. We'll design your business a professional home page at no cost. Like it? We'll talk. Don't? You don't even have to reply. You have nothing to lose.</p>
+  <span class="free">No risk. No credit card. No cancellation.</span>
+  <h1 class="h">Your new website starts now.</h1>
+  <p class="lead">We design your home page for free. Like it? Let's keep going. Don't like it? No hard feelings. Just say no thanks. That simple.</p>
   <div class="qcard" id="start">
    <form id="leadForm" novalidate>
     <div class="qg">
@@ -297,8 +300,8 @@ footer{background:var(--brushed),linear-gradient(180deg,#2A303A,#14181F);color:#
      <div><label for="contact">Phone or email</label><input id="contact" name="contact" autocomplete="tel" required placeholder="So we can send your page"></div>
     </div>
     <input class="hp" name="website_hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <button class="go" type="submit">Build my free home page</button>
-    <p class="fine">Free. No credit card. No obligation. We never sell your info.</p>
+    <button class="go" type="submit">Start my free website</button>
+    <p class="fine">Takes 30 seconds. We never sell your info.</p>
     <div class="msg" id="msg" role="status"></div>
    </form>
   </div>
@@ -392,7 +395,7 @@ footer{background:var(--brushed),linear-gradient(180deg,#2A303A,#14181F);color:#
 </div></section>
 
 <div class="hr-chrome"></div><footer><div class="wrap"><span>© <span id="yr">2026</span> Your New Idea, Sarasota, Florida</span><span>Call or text <a href="tel:+19418229730">(941) 822-9730</a> &nbsp; <a href="/privacy/">Privacy</a></span></div></footer>
-<div class="mbar"><a href="tel:+19418229730">Call</a><a href="sms:+19418229730">Text</a><a class="p" href="#start">Free home page</a></div>
+<div class="mbar"><a href="tel:+19418229730">Call</a><a href="sms:+19418229730">Text</a><a class="p" href="#start">Start free</a></div>
 
 <script>
 document.getElementById('yr').textContent=new Date().getFullYear();
@@ -425,7 +428,7 @@ function slideBy(d){var c=document.getElementById('car'),w=c.querySelector('.sli
    .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
    .then(function(){var q=new URLSearchParams();['name','business'].forEach(function(k){if(f.elements[k]&&f.elements[k].value)q.set(k,f.elements[k].value)});var cv=f.elements.contact.value;q.set(cv.indexOf('@')>-1?'email':'phone',cv);f.reset();m.className='msg ok';m.innerHTML='Got it! We\'ll call or text you within one business day. <br><a href="/contractors/style/?'+q.toString().replace(/"/g,'')+'" style="color:#0f5f2c;font-weight:800">Want it to look a certain way? Pick your style (2 min) →</a>';b.textContent='Sent ✓';
      if(window.fbq)fbq('track','Lead')})
-   .catch(function(){b.disabled=false;b.textContent='Build my free home page';show('Something went wrong sending that. Please try again in a moment.',false)});
+   .catch(function(){b.disabled=false;b.textContent='Start my free website';show('Something went wrong sending that. Please try again in a moment.',false)});
  });
 })();
 </script>
