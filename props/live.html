@@ -380,7 +380,12 @@ a:focus-visible,.gcard:focus-visible{outline:2px solid var(--signal);outline-off
     });
 
     var g = el('#games');
-    if (!games.length) { g.innerHTML = '<p class="note">No games in progress.</p>'; return; }
+    if (!games.length) {
+      g.className = '';
+      g.innerHTML = '<p class="note">Nothing in progress right now. Legs above ' +
+        'show their final box-score numbers.</p>';
+      return;
+    }
     g.innerHTML = games.map(function (x) {
       return '<div class="gcard" style="cursor:default"><h3>' + x.away + ' ' +
         x.as + ' – ' + x.hs + ' ' + x.home + '</h3><p class="meta">' +
@@ -394,7 +399,12 @@ a:focus-visible,.gcard:focus-visible{outline:2px solid var(--signal);outline-off
       var want = [], games = [];
       (sb.events || []).forEach(function (ev) {
         var c = ev.competitions[0], s = c.status.type;
-        if (s.state === 'pre') return;
+        // stats are needed from finals too (a leg may have just settled),
+        // but only live games get listed below
+        if (s.state !== 'pre') want.push(ev.id);
+        // Only games still being played. A list of yesterday's finals is
+        // noise on a page you open to watch one game.
+        if (s.state !== 'in') return;
         var away, home, as, hs;
         c.competitors.forEach(function (t) {
           if (t.homeAway === 'away') { away = t.team.abbreviation; as = t.score; }
@@ -402,7 +412,6 @@ a:focus-visible,.gcard:focus-visible{outline:2px solid var(--signal);outline-off
         });
         games.push({ away: away, home: home, as: as, hs: hs,
                      detail: s.detail || s.shortDetail || '' });
-        want.push(ev.id);
       });
       return Promise.all(want.slice(0, 16).map(function (id) {
         return fetchJSON(API + '/summary?event=' + id).catch(function () { return null; });
