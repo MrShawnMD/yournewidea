@@ -96,3 +96,8 @@ img{width:100%;height:100%;object-fit:cover}
 @media(min-width:900px){.hero-badge{width:104px;height:104px}}
 .mhero h1 i{color:#f2b48f}
 .tkplayer{aspect-ratio:auto;width:100%;max-width:304px;height:540px}
+/* Build page: give each episode video its own proper column */
+.ep .tkwrap{grid-column:2;width:100%;max-width:300px;margin-top:18px}
+.ep .tkwrap .tkplayer{max-width:300px;height:533px}
+@media(min-width:960px){.ep,.ep.next{grid-template-columns:110px 1fr 300px}.ep .tkwrap{grid-column:auto;margin-top:0}}
+@media(max-width:959px){.ep .tkwrap .tkplayer{height:484px}}
