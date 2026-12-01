@@ -101,3 +101,25 @@ img{width:100%;height:100%;object-fit:cover}
 .ep .tkwrap .tkplayer{max-width:300px;height:533px}
 @media(min-width:960px){.ep,.ep.next{grid-template-columns:110px 1fr 300px}.ep .tkwrap{grid-column:auto;margin-top:0}}
 @media(max-width:959px){.ep .tkwrap .tkplayer{height:484px}}
+/* ---- Flair: soft light sweep on the logo, shimmer on buttons ---- */
+.shine{position:relative;display:inline-block;border-radius:50%;overflow:hidden;line-height:0}
+.shine::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;
+  background:linear-gradient(115deg,rgba(255,246,230,0) 38%,rgba(255,246,230,.62) 50%,rgba(255,246,230,0) 62%);
+  background-size:300% 100%;background-repeat:no-repeat;background-position:130% 0;animation:sweep 6.5s ease-in-out infinite}
+@keyframes sweep{0%{background-position:130% 0}32%{background-position:-30% 0}100%{background-position:-30% 0}}
+.badge-wrap{margin-right:11px;flex:0 0 40px}
+.badge-wrap .badge{margin-right:0}
+.badge-wrap::after{animation-delay:1.4s}
+.hero-shine{margin-bottom:18px;animation:breathe 6.5s ease-in-out infinite}
+.hero-shine .hero-badge{margin-bottom:0;filter:none}
+@keyframes breathe{0%,100%{filter:drop-shadow(0 4px 14px rgba(0,0,0,.35))}50%{filter:drop-shadow(0 4px 24px rgba(242,180,143,.5))}}
+.glint{position:relative;overflow:hidden;transition:background .35s ease,color .35s ease,box-shadow .35s ease}
+.glint::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(110deg,rgba(255,240,220,0) 40%,rgba(255,240,220,.55) 50%,rgba(255,240,220,0) 60%);
+  background-size:300% 100%;background-repeat:no-repeat;background-position:130% 0;animation:sweep 5s ease-in-out infinite;animation-delay:.8s}
+.glint:hover{box-shadow:0 0 0 4px rgba(255,255,255,.12),0 8px 24px rgba(0,0,0,.25)}
+.arrow{transition:letter-spacing .35s ease,color .35s ease}
+.arrow:hover{letter-spacing:.2em;color:var(--brick)}
+.mmosaic .m span{transition:transform .6s ease}
+.mmosaic .m:hover span{transform:translateY(-4px)}
+@media (prefers-reduced-motion:reduce){.shine::after,.glint::after,.hero-shine{animation:none}}
