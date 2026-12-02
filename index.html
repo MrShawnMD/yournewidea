@@ -64,6 +64,12 @@ h3{letter-spacing:-.02em}
 
 /* hero */
 .hero{position:relative;overflow:hidden;padding:150px 0 0;background:radial-gradient(50% 60% at 75% 45%,rgba(110,107,255,.18),transparent 70%),var(--bg)}
+.pieces{position:relative;overflow:hidden;padding:clamp(150px,16vw,220px) 0;margin-bottom:var(--sec);background:radial-gradient(45% 60% at 50% 50%,rgba(110,107,255,.14),transparent 70%)}
+.pieces-copy{position:relative;z-index:1;text-align:center;display:flex;flex-direction:column;align-items:center;pointer-events:none}
+.pieces-copy .label{justify-content:center}
+.pieces-copy h2{max-width:12ch;font-size:clamp(40px,5.4vw,76px);line-height:1}
+.pieces-copy .lead{margin-left:auto;margin-right:auto;max-width:40ch;text-align:center;text-wrap:balance}
+@media(max-width:940px){.pieces{padding:230px 0 250px}}
 #orbs{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0;transition:opacity 1.2s ease}
 #orbs.ready{opacity:1}
 .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:center}
@@ -359,7 +365,6 @@ footer a:hover{color:var(--text)}
 
 <main>
 <section class="hero">
-  <canvas id="orbs" aria-hidden="true"></canvas>
   <div class="wrap hero-grid">
     <div>
       <h1>See your new website before you pay a dime.</h1>
@@ -397,6 +402,15 @@ footer a:hover{color:var(--text)}
     <div class="arrows"><button type="button" id="left" aria-label="Previous sites"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><span class="ctr" id="ctr" aria-live="polite"></span><button type="button" id="right" aria-label="More sites"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button></div>
   </div>
   <div class="track" id="track"></div>
+</section>
+
+<section class="pieces" id="design" aria-labelledby="piecesH">
+  <canvas id="orbs" aria-hidden="true"></canvas>
+  <div class="wrap pieces-copy">
+    <p class="label">Design</p>
+    <h2 id="piecesH">Every piece, designed for you.</h2>
+    <p class="lead">Buttons, photos, fonts, colors. We sweat the small stuff so your site looks like a real brand from day one.</p>
+  </div>
 </section>
 
 <section class="sec" id="how" style="padding-top:0">

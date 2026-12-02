@@ -1,11 +1,11 @@
-// Floating 3D web-design pieces behind the hero devices (Your New Idea homepage)
+// Floating 3D web-design pieces around the "Every piece, designed for you" line (Your New Idea homepage)
 import * as THREE from 'three';
 import { RoomEnvironment } from '/vendor/RoomEnvironment.js';
 import { RoundedBoxGeometry } from '/vendor/RoundedBoxGeometry.js';
 
 const canvas = document.getElementById('orbs');
-const hero = document.querySelector('.hero');
-const stage = document.querySelector('.stage');
+const hero = document.getElementById('design');
+const stage = document.querySelector('.pieces-copy');
 if (canvas && hero && stage) (document.fonts ? document.fonts.ready : Promise.resolve()).then(start);
 
 function start() {
@@ -69,14 +69,14 @@ function start() {
     geo.center();
     const ptr = new THREE.Mesh(geo, mat.pearl);
     ptr.scale.setScalar(0.85);
-    add(ptr, small ? null : [-2.55, 2.8, 1.1], [0.15, 0.35, 0.28], { amp: 0.16 });
+    add(ptr, small ? [-1.7, 3.55, 1.1] : [-5.6, 1.5, 1.1], [0.15, 0.35, 0.28], { amp: 0.16 });
   }
   // 2. "Get started" button
   {
     const b = rbox(2.1, 0.66, 0.26, 0.32, mat.violet);
     const f = face(2.1, 0.66, (g, w, h) => { g.fillStyle = '#fff'; g.font = HEAD.replace('{s}', Math.round(h * 0.36)); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('Get started  →', w / 2, h / 2 + 2); });
     f.position.z = 0.135; b.add(f);
-    add(b, small ? null : [3.8, -0.65, 0.9], [0.05, -0.38, -0.1]);
+    add(b, small ? [1.1, -3.7, 0.9] : [5.7, -0.5, 0.9], [0.05, -0.38, -0.1]);
   }
   // 3. photo card
   {
@@ -90,14 +90,14 @@ function start() {
       g.fillStyle = '#b7bac6'; rr(g, w * 0.07, h * 0.83, w * 0.78, h * 0.05, 8); g.fill();
     });
     f.position.z = 0.065; c.add(f);
-    add(c, small ? [3.4, 2.3, -0.4] : [1.55, 2.95, -0.4], [0.12, -0.42, 0.12], { amp: 0.12 });
+    add(c, small ? [1.5, 3.9, -0.4] : [4.9, 1.85, -0.4], [0.12, -0.42, 0.12], { amp: 0.12 });
   }
   // 4. code tile
   {
     const t = rbox(1.0, 1.0, 0.28, 0.2, mat.onyx);
     const f = face(1, 1, (g, w, h) => { g.fillStyle = '#A9A7FF'; g.font = HEAD.replace('{s}', Math.round(h * 0.36)); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('</>', w / 2, h / 2 + 4); });
     f.position.z = 0.145; t.add(f);
-    add(t, small ? [3.55, -1.4, 0.6] : [3.95, 2.3, 0.6], [-0.1, 0.45, -0.18], { amp: 0.14 });
+    add(t, small ? [-1.9, -3.55, 0.6] : [-6.6, -0.6, 0.6], [-0.1, 0.45, -0.18], { amp: 0.14 });
   }
   // 5. color swatches
   {
@@ -107,7 +107,7 @@ function start() {
       chip.position.set(i * 0.34, -i * 0.12, i * 0.08); chip.rotation.z = -0.25 + i * 0.25;
       sw.add(chip);
     });
-    add(sw, small ? null : [3.0, -2.75, 0.8], [0.2, -0.3, 0], { amp: 0.14 });
+    add(sw, small ? [0.1, 4.6, 0.8] : [-1.2, 2.85, 0.8], [0.2, -0.3, 0], { amp: 0.14 });
   }
   // 6. on/off switch (flips on its own)
   {
@@ -117,14 +117,14 @@ function start() {
     const knob = new THREE.Mesh(new THREE.SphereGeometry(0.22, 40, 24), mat.pearl);
     knob.position.set(0.28, 0, 0.12); sw.add(knob);
     sw.userData.isSwitch = true; sw.userData.knob = knob; sw.userData.track = track;
-    add(sw, small ? [3.75, 0.55, -0.6] : [4.05, 0.95, -0.6], [0.1, 0.15, 0.06], { amp: 0.1 });
+    add(sw, small ? [-0.2, -4.75, -0.6] : [4.3, -2.25, -0.6], [0.1, 0.15, 0.06], { amp: 0.1 });
   }
   if (!small) {
     // 7. font tile
     const t = rbox(0.95, 0.95, 0.22, 0.18, mat.pearl);
     const f = face(0.95, 0.95, (g, w, h) => { g.fillStyle = '#16181f'; g.font = "500 " + Math.round(h * 0.46) + "px 'Fraunces', Georgia, serif"; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('Aa', w / 2, h / 2 + 4); });
     f.position.z = 0.115; t.add(f);
-    add(t, [-0.75, 3.05, -0.3], [0.05, 0.3, 0.1], { amp: 0.12 });
+    add(t, [-4.3, -2.2, -0.3], [0.05, 0.3, 0.1], { amp: 0.12 });
     // 8. star rating pill
     const pill = rbox(1.55, 0.5, 0.16, 0.25, mat.pearl);
     const pf = face(1.55, 0.5, (g, w, h) => {
@@ -132,10 +132,10 @@ function start() {
       for (let i = 0; i < 5; i++) { const cx = w * (0.16 + i * 0.17), cy = h / 2, R = h * 0.26; g.beginPath(); for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + k * Math.PI / 5, r2 = k % 2 ? R * 0.45 : R; g.lineTo(cx + Math.cos(a) * r2, cy + Math.sin(a) * r2); } g.fill(); }
     });
     pf.position.z = 0.085; pill.add(pf);
-    add(pill, [-0.7, -3.0, 0.5], [-0.15, -0.1, 0.05], { amp: 0.1 });
+    add(pill, [1.6, -2.9, 0.5], [-0.15, -0.1, 0.05], { amp: 0.1 });
   }
   // a few small glossy dots for depth
-  (small ? [[mat.violet, [3.9, -2.2, -1.2], 0.14]] : [[mat.violet, [-1.8, 3.3, -1.2], 0.16], [mat.cyan, [4.3, -1.9, -1.5], 0.13], [mat.violet, [2.9, 3.4, -1.6], 0.11]]).forEach(([m, p, s]) => {
+  (small ? [[mat.violet, [2.3, -4.6, -1.2], 0.13], [mat.cyan, [-2.4, 4.6, -1.5], 0.11]] : [[mat.violet, [2.4, 2.9, -1.2], 0.15], [mat.cyan, [7.0, 1.0, -1.5], 0.13], [mat.violet, [-7.1, 1.9, -1.6], 0.11], [mat.cyan, [-2.2, -3.1, -1.4], 0.1]]).forEach(([m, p, s]) => {
     const d = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 20), m); d.scale.setScalar(s); add(d, p, [0, 0, 0], { amp: 0.2 });
   });
 
@@ -147,11 +147,12 @@ function start() {
     camera.aspect = w / h; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
     const hr = hero.getBoundingClientRect(), sr = stage.getBoundingClientRect();
     const cx = (sr.left + sr.width / 2 - hr.left) / w * 2 - 1;
-    const cy = -((sr.top + sr.height * (small ? 0.5 : 0.44) - hr.top) / h * 2 - 1);
+    const cy = -((sr.top + sr.height * 0.5 - hr.top) / h * 2 - 1);
     v.set(cx, cy, 0.5).unproject(camera).sub(camera.position).normalize();
     group.position.copy(camera.position.clone().add(v.multiplyScalar(-camera.position.z / v.z)));
     const worldH = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z;
-    group.scale.setScalar(Math.max(0.45, Math.min(1.0, (sr.width / h * worldH) / (small ? 8.2 : 7.2))));
+    const secW = w / h * worldH;
+    group.scale.setScalar(small ? Math.min(0.9, secW / 6.2) : Math.min(1.15, secW / 16.5));
   }
 
   let mx = 0, my = 0, tx = 0, ty = 0;
