@@ -163,8 +163,9 @@
   "stake": "full",
   "source": "rushing screen (calibrated), 75% band",
   "note": "Monday 8:15. Best edge of the week: model 74%, own 7/10, 27 of 33 carries last game",
-  "actual": null,
-  "result": "ungraded"
+  "actual": 198,
+  "result": "WIN",
+  "pnl": 0.42
  },
  {
   "date": "11/29",
