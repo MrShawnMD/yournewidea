@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0A0B10">
 <title>Your New Idea | See your new website before you pay</title>
-<meta name="description" content="Your New Idea builds websites from start to finish: design, online stores, Facebook ads and Google. See a working draft of your site before you pay a dime.">
+<meta name="description" content="Your New Idea builds websites and online stores, with optional Facebook ads and Google help. See a working draft of your site before you pay a dime.">
 <meta property="og:title" content="Your New Idea | See your new website before you pay a dime">
-<meta property="og:description" content="Website design, online stores, Facebook ads and Google. Your first draft is free.">
+<meta property="og:description" content="Websites and online stores, with optional ads and Google help. Your first draft is free.">
 <meta property="og:image" content="https://yournewidea.com/img/showcase/heredad-d.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -261,7 +261,10 @@ dialog::backdrop{background:rgba(5,6,10,.88);backdrop-filter:blur(8px)}
 .svc{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:56px}
 .svc article{background:var(--surf);border-radius:24px;padding:clamp(26px,3vw,38px);box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .3s,transform .3s}
 .svc article:hover{box-shadow:inset 0 0 0 1px rgba(169,167,255,.35);transform:translateY(-3px)}
+.svc article{position:relative}
 .svc .ic{width:44px;height:44px;border-radius:12px;background:rgba(110,107,255,.12);color:var(--violet2);display:grid;place-items:center;margin-bottom:28px}
+.svc .addon{position:absolute;top:clamp(26px,3vw,38px);right:clamp(26px,3vw,38px);font-size:13px;font-weight:500;color:var(--text2);padding:6px 12px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line2)}
+.svc article:has(.addon){background:transparent;box-shadow:inset 0 0 0 1px var(--line2)}
 .svc .ic svg{width:22px;height:22px}
 .svc h3{font-size:clamp(24px,2.2vw,30px);margin-bottom:10px}
 .svc p{color:var(--text2);max-width:42ch}
@@ -357,7 +360,7 @@ footer a:hover{color:var(--text)}
   <div class="wrap hero-grid">
     <div>
       <h1>See your new website before you pay a dime.</h1>
-      <p class="sub">Tell us about your business and we'll build a working first draft for free. Love it? We finish it and help you get customers. Not for you? You owe nothing.</p>
+      <p class="sub">Tell us about your business and we'll build a working first draft for free. Love it? We finish it and launch it. Not for you? You owe nothing.</p>
       <div class="ctas">
         <a class="btn primary" href="#start">Start my free draft</a>
         <a class="btn quiet" href="#work">See our work</a>
@@ -376,7 +379,7 @@ footer a:hover{color:var(--text)}
   <div class="wrap"><div class="trust">
     <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Built for phones first</span>
     <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Online stores that take payments</span>
-    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Ads and Google set up for you</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Optional ads and Google help</span>
     <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Real people in Sarasota, Florida</span>
   </div></div>
 </section>
@@ -402,7 +405,7 @@ footer a:hover{color:var(--text)}
       <li><h3>Tell us about your business</h3><p>Your name, what you do and what you like. Rough notes are fine.</p></li>
       <li><h3>We build a free draft</h3><p>Your homepage plus up to 2 more pages, usually within 24 hours.</p></li>
       <li><h3>You decide</h3><p>Open the link, show it around. Love it and we finish it. If not, you owe nothing.</p></li>
-      <li><h3>We bring customers</h3><p>We launch it, run your ads and Google, and keep it updated.</p></li>
+      <li><h3>We launch it</h3><p>We connect your domain and go live. Want more customers? Add Facebook ads or Google anytime. It's optional.</p></li>
     </ol>
   </div>
 </section>
@@ -489,15 +492,15 @@ footer a:hover{color:var(--text)}
   <div class="wrap">
     <p class="label">Services</p>
     <h2>Everything your website needs, in one place</h2>
-    <p class="lead">No juggling a designer, a developer and an ad guy. We do all of it, and we stay with you after launch.</p>
+    <p class="lead">Your website or online store is what we build. Facebook ads and Google are optional add-ons, there if you want more customers.</p>
     <div class="svc">
       <article><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><h3>Websites</h3><p>Designed, built and written for your business. Fast on every phone.</p>
         <ul><li>Custom design, not a template</li><li>Quote, booking and contact forms that reach your phone</li><li>Domain, hosting and setup handled</li></ul></article>
       <article><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.5 11h11L21 7H6.5"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></svg></span><h3>Online stores</h3><p>WooCommerce and Shopify stores that take payments from day one.</p>
         <ul><li>Products, checkout and shipping set up</li><li>Card payments plus financing like Affirm</li><li>Inventory feeds from your suppliers</li></ul></article>
-      <article><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4l11 5V5L4 10z"/><path d="M15 9a3 3 0 010 6M7 14.5l1.5 5h3"/></svg></span><h3>Facebook and Instagram ads</h3><p>Ads aimed at the people who actually buy from you.</p>
+      <article><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4l11 5V5L4 10z"/><path d="M15 9a3 3 0 010 6M7 14.5l1.5 5h3"/></svg></span><span class="addon">Optional add-on</span><h3>Facebook and Instagram ads</h3><p>Ads aimed at the people who actually buy from you.</p>
         <ul><li>Ad design and wording written for your customers</li><li>Lead forms that send customers straight to you</li><li>Tracking so you see what each dollar brings back</li></ul></article>
-      <article><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></span><h3>Google and SEO</h3><p>Show up when people near you search for what you do.</p>
+      <article><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></span><span class="addon">Optional add-on</span><h3>Google and SEO</h3><p>Show up when people near you search for what you do.</p>
         <ul><li>Google Business Profile set up or cleaned up</li><li>Pages built so search engines understand them</li><li>Your reviews shown on your site</li></ul></article>
     </div>
     <div class="stats" id="nums">
@@ -517,7 +520,7 @@ footer a:hover{color:var(--text)}
       <p class="lead">Fill this out and we'll reach out within one business day to get started.</p>
       <ul class="checks">
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>A working first draft before you pay anything</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Design, store, ads and Google from one team</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Website and store from one team, with ads and Google if you want them</li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Plain answers, no tech talk</li>
       </ul>
     </div>
