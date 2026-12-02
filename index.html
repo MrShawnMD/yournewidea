@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0B0D12">
-<title>Your New Idea | Website Design, Online Stores, Ads and SEO</title>
+<title>Your New Idea | See your new website before you pay</title>
 <meta name="description" content="Your New Idea builds websites from start to finish: design, online stores, Facebook ads and Google SEO. We build your first draft free.">
-<meta property="og:title" content="Your New Idea | We build your website, then help people find it">
+<meta property="og:title" content="Your New Idea | See your new website before you pay a dime">
 <meta property="og:description" content="Website design, online stores, Facebook ads and Google SEO. Your first draft is free.">
 <meta property="og:image" content="https://yournewidea.com/img/showcase/heredad-d.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -184,6 +184,14 @@ dialog::backdrop{background:rgba(6,7,11,.86);backdrop-filter:blur(6px)}
 .form .btn{width:100%;margin-top:4px}
 .fine{font-size:13px;color:var(--ink2);text-align:center;margin-top:12px}
 .hp{position:absolute;left:-9999px}
+.got{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--cyan);margin-bottom:14px}
+.got:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--cyan)}
+.incl{list-style:none;margin:0 0 14px}
+.incl li{position:relative;padding:9px 0 9px 28px;border-top:1px solid var(--line);font-size:15px}
+.incl li:before{content:"";position:absolute;left:3px;top:16px;width:12px;height:7px;border-left:2.2px solid var(--violet2);border-bottom:2.2px solid var(--violet2);transform:rotate(-45deg)}
+.note2{font-size:14px;color:var(--text2);margin-bottom:22px}
+.form h3.sm{font-size:18px;margin-bottom:14px}
+
 .msg{margin-top:12px;font-weight:600;font-size:15px;text-align:center}
 .msg.ok{color:#5CE1E6}.msg.err{color:#FF8A8A}
 @media(max-width:860px){.contact{grid-template-columns:1fr}}
@@ -219,13 +227,13 @@ footer a{color:var(--text2)}
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <h1>We build your website. Then we help people find it.</h1>
-      <p class="sub">Design, build, online store, Facebook ads and Google. One team handles all of it, from your first draft to your first customers.</p>
+      <h1>See your new website before you pay a dime.</h1>
+      <p class="sub">Tell us about your business and we'll build a working first draft for free. Love it? We finish it and help you get customers. Not for you? You owe nothing.</p>
       <div class="ctas">
-        <a class="btn yellow" href="#start">Get a free draft of your site</a>
+        <a class="btn yellow" href="#start">Start my free draft</a>
         <a class="btn ghost" href="#work">See our work</a>
       </div>
-      <p class="free">Your first draft is free. Don't love it? You owe nothing.</p>
+      <p class="free">No credit card. No contract. Usually ready within 24 hours.</p>
     </div>
     <div class="stage" aria-label="Sites we've built, shown on a laptop and a phone">
       <div class="laptop">
@@ -279,7 +287,7 @@ footer a{color:var(--text2)}
     <p class="lead">No long contracts and no money up front for something you haven't seen.</p>
     <ol class="steps">
       <li><h3>Tell us about your business</h3><p>Send your logo, photos, services and the area you cover. Rough notes are fine.</p></li>
-      <li><h3>We build a free draft</h3><p>You get a link to a real, working first draft of your site, usually within a day or two.</p></li>
+      <li><h3>We build a free draft</h3><p>You get a link to a real, working first draft of your site, usually within 24 hours.</p></li>
       <li><h3>We finish it together</h3><p>Like it? We fine-tune every page with you, connect your domain and launch.</p></li>
       <li><h3>We bring in customers</h3><p>We run your ads and Google setup, and keep the site updated as you grow.</p></li>
     </ol>
@@ -298,29 +306,50 @@ footer a{color:var(--text2)}
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Plain answers, no tech talk</li>
       </ul>
     </div>
-    <form class="form" id="leadForm" novalidate>
-      <h3>Get your free draft</h3>
-      <label for="name">Your name</label>
-      <input id="name" name="name" autocomplete="name" required>
-      <label for="business">Business name</label>
-      <input id="business" name="business" autocomplete="organization" required>
-      <label for="need">What do you need?</label>
-      <select id="need" name="trade" required>
-        <option value="">Pick one</option>
-        <option>A new website</option>
-        <option>A redesign of my current site</option>
-        <option>An online store</option>
-        <option>Facebook and Instagram ads</option>
-        <option>Google and SEO</option>
-        <option>A little of everything</option>
-      </select>
-      <label for="contact">Phone or email</label>
-      <input id="contact" name="contact" autocomplete="tel" required>
-      <input class="hp" name="website_hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button class="btn green" type="submit">Get my free draft</button>
-      <p class="fine">Takes 30 seconds. We never sell your info.</p>
-      <div class="msg" id="msg" role="status"></div>
-    </form>
+    <div class="form">
+      <form id="leadForm" novalidate>
+        <h3>Start your free draft</h3>
+        <label for="name">Your name</label>
+        <input id="name" name="name" autocomplete="name" required>
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required>
+        <label for="phone">Phone</label>
+        <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required>
+        <input class="hp" name="website_hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn green" type="submit">Start my free draft</button>
+        <p class="fine">Takes 20 seconds. We never sell your info.</p>
+        <div class="msg" id="msg" role="status"></div>
+      </form>
+      <form id="step2" hidden novalidate>
+        <p class="got" id="gotMsg">Got it. Your free draft is started.</p>
+        <h3>Here's what you get, free</h3>
+        <ul class="incl">
+          <li>Your homepage plus up to 2 more pages, like Services and Contact</li>
+          <li>Built to look great on phones and computers</li>
+          <li>Your logo, photos and wording if you have them. If not, we fill in and swap yours in later</li>
+          <li>A private link to your draft, usually within 24 hours</li>
+        </ul>
+        <p class="note2">Online stores, booking systems and extra pages come after you say yes.</p>
+        <h3 class="sm">Help us get it right (optional)</h3>
+        <label for="business">Business name</label>
+        <input id="business" name="business" autocomplete="organization">
+        <label for="need">What do you need?</label>
+        <select id="need" name="trade">
+          <option value="">Pick one</option>
+          <option>A new website</option>
+          <option>A redesign of my current site</option>
+          <option>An online store</option>
+          <option>Facebook and Instagram ads</option>
+          <option>Google and SEO</option>
+          <option>A little of everything</option>
+        </select>
+        <label for="site">Current website, if you have one</label>
+        <input id="site" name="current_site" inputmode="url" autocomplete="url">
+        <button class="btn green" type="submit">Send these details</button>
+        <div class="msg" id="msg2" role="status"></div>
+      </form>
+    </div>
+
   </div>
 </section>
 </main>
@@ -330,7 +359,7 @@ footer a{color:var(--text2)}
   <span><a href="/marketplace.html">Sites for sale</a> &nbsp;·&nbsp; <a href="/privacy/">Privacy</a></span>
 </div></footer>
 
-<div class="sticky" id="sticky"><a class="btn yellow" href="#start">Get a free draft of your site</a></div>
+<div class="sticky" id="sticky"><a class="btn yellow" href="#start">Start my free draft</a></div>
 
 <dialog id="pv" aria-label="Phone preview">
   <button class="x" type="button" id="pvClose" aria-label="Close preview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -410,21 +439,32 @@ dlg.addEventListener('keydown',function(e){if(e.key==='ArrowRight')show(cur+1);i
 
 /* lead form */
 (function(){
- var f=document.getElementById('leadForm'),m=document.getElementById('msg'),b=f.querySelector('button');
- function say(t,ok){m.className='msg '+(ok?'ok':'err');m.textContent=t}
+ var f=document.getElementById('leadForm'),f2=document.getElementById('step2'),m=document.getElementById('msg'),b=f.querySelector('button'),saved={};
+ function say(el,t,ok){el.className='msg '+(ok?'ok':'err');el.textContent=t}
+ function send(d){return fetch('https://globalwheelsource.com/wp-json/yni/v1/lead',{method:'POST',body:d}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})}
  f.addEventListener('submit',function(e){
   e.preventDefault();
   var bad=[].slice.call(f.querySelectorAll('[required]')).filter(function(el){return !el.value.trim()});
-  if(bad.length){bad[0].focus();say('Please fill out all 4 boxes so we can reach you.',false);return}
-  var d=new URLSearchParams(new FormData(f));var c=(d.get('contact')||'').trim();d.delete('contact');if(c.indexOf('@')>-1)d.set('email',c);else d.set('phone',c);
-  d.append('source','yournewidea-home '+(location.search||'').slice(0,180));
+  if(bad.length){bad[0].focus();say(m,'Please fill in your name, email and phone.',false);return}
+  var em=f.elements.email.value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){f.elements.email.focus();say(m,'Please check your email address.',false);return}
+  var ph=f.elements.phone.value.replace(/\D/g,'');if(ph.length<10){f.elements.phone.focus();say(m,'Please enter a 10-digit phone number.',false);return}
+  var d=new URLSearchParams(new FormData(f));d.set('trade','Free website draft');d.append('source','yournewidea-home '+(location.search||'').slice(0,180));
+  saved={name:f.elements.name.value.trim(),email:em,phone:f.elements.phone.value.trim()};
   b.disabled=true;b.textContent='Sending…';
-  fetch('https://globalwheelsource.com/wp-json/yni/v1/lead',{method:'POST',body:d})
-   .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
-   .then(function(){f.reset();say("Got it. We'll call or text you within one business day.",true);b.textContent='Sent';if(window.fbq)fbq('track','Lead')})
-   .catch(function(){b.disabled=false;b.textContent='Get my free draft';say("That didn't send. Please try again in a moment.",false)});
+  send(d).then(function(){f.hidden=true;f2.hidden=false;document.getElementById('gotMsg').textContent='Thanks, '+saved.name.split(' ')[0]+'. Your free draft is started.';f2.scrollIntoView({behavior:'smooth',block:'start'});if(window.fbq)fbq('track','Lead')})
+   .catch(function(){b.disabled=false;b.textContent='Start my free draft';say(m,"That didn't send. Please try again in a moment.",false)});
+ });
+ f2.addEventListener('submit',function(e){
+  e.preventDefault();var m2=document.getElementById('msg2'),b2=f2.querySelector('button');
+  var d=new URLSearchParams(new FormData(f2));Object.keys(saved).forEach(function(k){d.set(k,saved[k])});
+  if(d.get('current_site'))d.set('business',(d.get('business')||'')+' | site: '+d.get('current_site'));
+  d.append('source','yournewidea-home details');
+  b2.disabled=true;b2.textContent='Sending…';
+  send(d).then(function(){b2.textContent='Sent';say(m2,"Thanks. We'll reach out within one business day.",true)})
+   .catch(function(){b2.disabled=false;b2.textContent='Send these details';say(m2,"That didn't send. Please try again in a moment.",false)});
  });
 })();
+
 </script>
 </body>
 </html>
