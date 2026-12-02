@@ -362,7 +362,7 @@ footer a:hover{color:var(--text)}
       <h1>See your new website before you pay a dime.</h1>
       <p class="sub">Tell us about your business and we'll build a working first draft for free. Love it? We finish it and launch it. Not for you? You owe nothing.</p>
       <div class="ctas">
-        <a class="btn primary" href="#start">Start my free draft</a>
+        <a class="btn primary" href="#start" data-orbit>Start my free draft</a>
         <a class="btn quiet" href="#work">See our work</a>
       </div>
       <p class="note">No credit card. No contract. Usually ready within 24 hours.</p>
@@ -451,7 +451,7 @@ footer a:hover{color:var(--text)}
               <button type="button" role="radio" aria-checked="false" data-v="#7C5CFF" style="--c:#7C5CFF" aria-label="Purple"></button>
               <button type="button" role="radio" aria-checked="false" data-v="#111318" style="--c:#111318" aria-label="Black"></button>
             </div>
-            <button class="btn primary dx-go" type="button" id="bGo">Build the real one free<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            <button class="btn primary dx-go" type="button" id="bGo" data-orbit>Build the real one free<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
             <p class="dx-fine">This demo is a quick sample. Your free draft is designed by a real person.</p>
           </div>
           <form id="dxLead" hidden novalidate>
@@ -534,7 +534,7 @@ footer a:hover{color:var(--text)}
         <label for="phone">Phone</label>
         <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required>
         <input class="hp" name="website_hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button class="btn green" type="submit">Start my free draft</button>
+        <button class="btn green" type="submit" data-orbit>Start my free draft</button>
         <p class="fine">Takes 20 seconds. We never sell your info.</p>
         <div class="msg" id="msg" role="status"></div>
       </form>
@@ -838,5 +838,6 @@ var BUILT={};
 </script>
 <script type="importmap">{"imports":{"three":"/vendor/three.module.min.js"}}</script>
 <script type="module" src="/vendor/orbs.js"></script>
+<script src="/vendor/buddy.js" defer></script>
 </body>
 </html>
