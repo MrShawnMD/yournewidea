@@ -283,8 +283,7 @@ function start() {
   });
   canvas.addEventListener('pointerleave', () => { hovered = null; canvas.style.cursor = ''; });
   const clock = new THREE.Clock();
-  canvas.addEventListener('click', (e) => {
-    const o = pick(e); if (!o) return;
+  function trigger(o) {
     const t = clock.getElapsedTime(), k = o.userData.kind;
     o.userData.spin = t;
     if (k === 'code') ignite(t);
@@ -295,7 +294,24 @@ function start() {
     if (k === 'card') cardShine = t;
     if (k === 'pointer') clickNow(t);
     go();
-  });
+  }
+  canvas.addEventListener('click', (e) => { const o = pick(e); if (o) trigger(o); });
+
+  // let the little guy (buddy.js) find pieces on screen and tap them
+  const byKind = {};
+  pieces.forEach(o => { if (o.userData.kind) byKind[o.userData.kind] = o; });
+  const wp = new THREE.Vector3();
+  window.yniPieces = {
+    kinds: () => Object.keys(byKind).filter(k => k !== 'pointer' && k !== 'switch'),
+    pos: (k) => {
+      const o = byKind[k]; if (!o || !visible) return null;
+      o.getWorldPosition(wp); wp.project(camera);
+      const r = canvas.getBoundingClientRect();
+      return { x: r.left + (wp.x + 1) / 2 * r.width, y: r.top + (1 - wp.y) / 2 * r.height };
+    },
+    tap: (k) => { const o = byKind[k]; if (o) trigger(o); },
+    section: hero
+  };
 
   // ---------- animation ----------
   let visible = false, raf = 0, last = 0;

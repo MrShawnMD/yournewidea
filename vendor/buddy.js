@@ -43,6 +43,7 @@
   var mx = null, my = null;          // cursor
   var mode = 'follow';               // follow | orbit
   var tgt = null, t0 = 0, done = new Set(), lastOrbit = 0, typing = false;
+  var visit = null, lastVisit = 0, lastKind = '';
   var start = performance.now();
 
   addEventListener('resize', function () { W = innerWidth; H = innerHeight; });
@@ -83,9 +84,24 @@
     return r.width > 0 && r.top > H * 0.12 && r.bottom < H * 0.88;
   }
   function orbit(n) {
-    if (mode === 'orbit' || typing) return;
+    if (mode !== 'follow' || typing) return;
     tgt = n; mode = 'orbit'; t0 = performance.now(); lastOrbit = t0; done.add(n);
   }
+  // when the 3D design pieces are on screen, fly over and tap one to show off its trick
+  function sectionInView() {
+    var P = window.yniPieces; if (!P || !P.section) return false;
+    var r = P.section.getBoundingClientRect(); return r.top < H * 0.55 && r.bottom > H * 0.45;
+  }
+  setInterval(function () {
+    if (mode !== 'follow' || typing || !sectionInView()) return;
+    var now = performance.now(), gap = (fine && now - lastMove < 1500) ? 7000 : 4200;
+    if (now - lastVisit < gap) return;
+    var ks = window.yniPieces.kinds().filter(function (k) { return k !== lastKind; });
+    var k = ks[Math.floor(Math.random() * ks.length)];
+    if (!k || !window.yniPieces.pos(k)) return;
+    lastKind = k; lastVisit = now; mode = 'visit'; visit = { k: k, t0: now, phase: 'go', tapAt: 0, fired: false };
+  }, 300);
+
   // first time each target is in view and the visitor pauses, circle it
   var dwell = new Map();
   setInterval(function () {
@@ -127,7 +143,24 @@
   function frame(now) {
     var dt = Math.min(0.1, Math.max(0, (now - last) / 1000)); last = now;
     var gx, gy, k, d;
-    if (mode === 'orbit' && tgt) {
+    if (mode === 'visit' && visit) {
+      var vp = window.yniPieces && window.yniPieces.pos(visit.k);
+      if (!vp || now - visit.t0 > 4500) { mode = 'follow'; visit = null; lastVisit = now; var hv = home(now); gx = hv[0]; gy = hv[1]; k = 60; d = 14; }
+      else {
+        if (visit.phase === 'go') {                     // swoop over, hover just above it
+          gx = vp.x - 6; gy = vp.y - 34; k = 150; d = 19;
+          if (Math.hypot(x - gx, y - gy) < 14) { visit.phase = 'tap'; visit.tapAt = now; }
+        } else if (visit.phase === 'tap') {             // dip down and tap it
+          var q = (now - visit.tapAt) / 260;
+          gx = vp.x; gy = vp.y - 34 + Math.sin(Math.min(1, q) * Math.PI) * 30; k = 400; d = 30;
+          if (q > 0.45 && !visit.fired) { visit.fired = true; window.yniPieces.tap(visit.k); el.classList.add('blink'); setTimeout(function () { el.classList.remove('blink'); }, 160); }
+          if (q >= 1) { visit.phase = 'watch'; visit.tapAt = now; }
+        } else {                                         // admire the trick for a moment, then leave
+          gx = vp.x + 22; gy = vp.y - 46 + Math.sin(now / 200) * 3; k = 90; d = 15;
+          if (now - visit.tapAt > 1300) { mode = 'follow'; visit = null; lastVisit = now; }
+        }
+      }
+    } else if (mode === 'orbit' && tgt) {
       var r = tgt.getBoundingClientRect();
       var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
       var rx = r.width / 2 + 22, ry = r.height / 2 + 20;
