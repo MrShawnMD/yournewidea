@@ -46,7 +46,30 @@
   var start = performance.now();
 
   addEventListener('resize', function () { W = innerWidth; H = innerHeight; });
-  if (fine) addEventListener('pointermove', function (e) { mx = e.clientX; my = e.clientY; }, { passive: true });
+  var lastMove = -1e9, tch = null, tchAt = -1e9, wander = null, wanderAt = 0;
+  if (fine) {
+    addEventListener('pointermove', function (e) { mx = e.clientX; my = e.clientY; lastMove = performance.now(); }, { passive: true });
+    document.addEventListener('mouseleave', function () { mx = null; lastMove = -1e9; });
+    addEventListener('blur', function () { mx = null; lastMove = -1e9; });
+  }
+  // phones: follow the finger for a moment after each touch
+  addEventListener('touchstart', function (e) { var t = e.touches[0]; if (t) { tch = [t.clientX, t.clientY]; tchAt = performance.now(); } }, { passive: true });
+  addEventListener('touchmove', function (e) { var t = e.touches[0]; if (t) { tch = [t.clientX, t.clientY]; tchAt = performance.now(); } }, { passive: true });
+  addEventListener('scroll', function () { wanderAt = 0; }, { passive: true });
+  // when nobody is steering, explore: drift to a new spot every few seconds,
+  // sometimes stopping by a picture or heading to "look" at it
+  var sights = [].slice.call(document.querySelectorAll('h2, .card .browser, .svc article, .dx-browser, .lscreen, .steps li'));
+  function pickWander(now) {
+    var cand = sights.filter(function (n) { var r = n.getBoundingClientRect(); return r.top > 60 && r.bottom < H - 40 && r.width > 0; });
+    if (cand.length && Math.random() < 0.6) {
+      var r = cand[Math.floor(Math.random() * cand.length)].getBoundingClientRect();
+      var side = Math.random() < 0.5 ? -1 : 1;
+      wander = [Math.max(24, Math.min(W - 24, side < 0 ? r.left - 18 : r.right + 18)), Math.max(70, Math.min(H - 40, r.top + Math.random() * Math.min(r.height, 220)))];
+    } else {
+      wander = [W * (0.12 + Math.random() * 0.76), H * (0.2 + Math.random() * 0.6)];
+    }
+    wanderAt = now + 2600 + Math.random() * 2600;
+  }
 
   // calm down while someone is typing in a form
   document.addEventListener('focusin', function (e) { if (e.target.matches('input,select,textarea')) { typing = true; el.classList.add('calm'); } });
@@ -86,18 +109,23 @@
   var ORBIT_MS = 1900;
   function home(t) {
     var bob = Math.sin(t / 520) * 5, sway = Math.cos(t / 830) * 4;
-    if (fine && mx !== null) {
+    if (fine && mx !== null && t - lastMove < 3500) {
       // trail the cursor up and to the right, never on top of it
       var ox = mx + 34 > W - 20 ? -34 : 34;
       return [mx + ox + sway, my - 30 + bob];
     }
-    // touch screens: rest near the right edge, mid screen
-    return [W - 22 + sway * 0.5, H * 0.5 + bob];
+    if (tch && t - tchAt < 1800) {
+      // just above and beside the finger, never under it
+      var tx2 = tch[0] + (tch[0] > W / 2 ? -48 : 48);
+      return [tx2 + sway, Math.max(60, tch[1] - 60) + bob];
+    }
+    if (!wander || t > wanderAt) pickWander(t);
+    return [wander[0] + sway, wander[1] + bob, 1];
   }
 
   var last = performance.now();
   function frame(now) {
-    var dt = Math.min(0.05, (now - last) / 1000); last = now;
+    var dt = Math.min(0.1, Math.max(0, (now - last) / 1000)); last = now;
     var gx, gy, k, d;
     if (mode === 'orbit' && tgt) {
       var r = tgt.getBoundingClientRect();
@@ -117,12 +145,19 @@
         var h = home(now); gx = h[0]; gy = h[1]; k = 60; d = 14;
       }
     } else {
-      var h2 = home(now); gx = h2[0]; gy = h2[1]; k = 60; d = 14;
+      var h2 = home(now); gx = h2[0]; gy = h2[1]; k = h2[2] ? 9 : 60; d = h2[2] ? 5.5 : 14;
     }
-    // spring toward the goal
-    vx += ((gx - x) * k - vx * d) * dt;
-    vy += ((gy - y) * k - vy * d) * dt;
-    x += vx * dt; y += vy * dt;
+    // spring toward the goal, in small steps so it stays stable on slow devices
+    var n = Math.max(1, Math.ceil(dt / 0.006)), h = dt / n;
+    for (var st = 0; st < n; st++) {
+      vx += ((gx - x) * k - vx * d) * h;
+      vy += ((gy - y) * k - vy * d) * h;
+      x += vx * h; y += vy * h;
+    }
+    // safety net: never leave the screen, never go wild
+    if (!isFinite(x) || !isFinite(y)) { x = W * 0.7; y = H * 0.5; vx = vy = 0; }
+    x = Math.max(-40, Math.min(W + 40, x)); y = Math.max(-40, Math.min(H + 40, y));
+    vx = Math.max(-4000, Math.min(4000, vx)); vy = Math.max(-4000, Math.min(4000, vy));
 
     // squash and stretch along the direction of travel
     var sp = Math.min(1, Math.hypot(vx, vy) / 1400), ang = Math.atan2(vy, vx);
