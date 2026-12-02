@@ -191,6 +191,24 @@ dialog::backdrop{background:rgba(6,7,11,.86);backdrop-filter:blur(6px)}
 .incl li:before{content:"";position:absolute;left:3px;top:16px;width:12px;height:7px;border-left:2.2px solid var(--violet2);border-bottom:2.2px solid var(--violet2);transform:rotate(-45deg)}
 .note2{font-size:14px;color:var(--text2);margin-bottom:22px}
 .form h3.sm{font-size:18px;margin-bottom:14px}
+.form textarea{width:100%;font:400 16px/1.5 var(--body);padding:13px 15px;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:#0E1117;color:var(--text);margin-bottom:16px;resize:vertical}
+.form textarea:focus{outline:none;border-color:var(--violet);box-shadow:0 0 0 4px rgba(110,107,255,.22)}
+.form ::placeholder{color:#626a79}
+.form fieldset{border:0;margin:4px 0 18px}
+.form legend{font-weight:600;font-size:14px;margin-bottom:10px}
+.form legend small{font-weight:400;color:var(--text2);margin-left:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative;display:inline-flex;align-items:center;gap:8px;margin:0;min-height:42px;padding:0 15px;border-radius:999px;background:#0E1117;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);font-weight:500;font-size:15px;cursor:pointer;user-select:none;transition:background .15s,box-shadow .15s}
+.chips input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.chips label:has(input:checked){background:rgba(110,107,255,.2);box-shadow:inset 0 0 0 1.5px var(--violet2);color:#fff}
+.chips label:has(input:focus-visible){outline:3px solid var(--violet2);outline-offset:2px}
+.swatches i{width:16px;height:16px;border-radius:50%;box-shadow:0 0 0 1px rgba(255,255,255,.25)}
+.swatches i.logoi{background:conic-gradient(#2F6FED,#2E9E5B,#F5A524,#D93A3A,#2F6FED)}
+.swatches i.pick{background:conic-gradient(from 90deg,#7C5CFF,#5CE1E6,#7C5CFF)}
+.form fieldset > input{margin-top:10px;margin-bottom:0}
+.hint2{font-size:14px;color:var(--cyan);margin-top:10px}
+.form label.inl{display:flex;align-items:center;gap:10px;font-weight:500;font-size:15px;margin:-6px 0 22px;cursor:pointer}
+.form label.inl input{width:20px;height:20px;min-height:0;margin:0;accent-color:var(--violet);-webkit-appearance:auto;appearance:auto}
 
 .msg{margin-top:12px;font-weight:600;font-size:15px;text-align:center}
 .msg.ok{color:#5CE1E6}.msg.err{color:#FF8A8A}
@@ -322,32 +340,84 @@ footer a{color:var(--text2)}
       </form>
       <form id="step2" hidden novalidate>
         <p class="got" id="gotMsg">Got it. Your free draft is started.</p>
-        <h3>Here's what you get, free</h3>
-        <ul class="incl">
-          <li>Your homepage plus up to 2 more pages, like Services and Contact</li>
-          <li>Built to look great on phones and computers</li>
-          <li>Your logo, photos and wording if you have them. If not, we fill in and swap yours in later</li>
-          <li>A private link to your draft, usually within 24 hours</li>
-        </ul>
-        <p class="note2">Online stores, booking systems and extra pages come after you say yes.</p>
-        <h3 class="sm">Help us get it right (optional)</h3>
+        <h3>Tell us about your business</h3>
+        <p class="note2">This takes about a minute and helps us get your draft right the first time. Your free draft includes your homepage plus up to 2 more pages.</p>
+
         <label for="business">Business name</label>
-        <input id="business" name="business" autocomplete="organization">
-        <label for="need">What do you need?</label>
-        <select id="need" name="trade">
+        <input id="business" name="business" autocomplete="organization" required>
+
+        <label for="industry">What industry are you in?</label>
+        <select id="industry" name="industry" required>
           <option value="">Pick one</option>
-          <option>A new website</option>
-          <option>A redesign of my current site</option>
-          <option>An online store</option>
-          <option>Facebook and Instagram ads</option>
-          <option>Google and SEO</option>
-          <option>A little of everything</option>
+          <option>Home services or contractor</option>
+          <option>Restaurant, food or drink</option>
+          <option>Retail or online store</option>
+          <option>Health, beauty or fitness</option>
+          <option>Automotive</option>
+          <option>Real estate</option>
+          <option>Professional services (legal, finance, insurance)</option>
+          <option>Events, travel or entertainment</option>
+          <option>Nonprofit or community</option>
+          <option>Something else</option>
         </select>
-        <label for="site">Current website, if you have one</label>
-        <input id="site" name="current_site" inputmode="url" autocomplete="url">
-        <button class="btn green" type="submit">Send these details</button>
+
+        <label for="want">What are you looking for?</label>
+        <textarea id="want" name="want" rows="3" required placeholder="Example: A site that shows our work and gets people to call for a quote."></textarea>
+
+        <fieldset><legend>What style fits you? <small>Pick any</small></legend>
+          <div class="chips" data-group="style">
+            <label><input type="checkbox" value="Modern">Modern</label>
+            <label><input type="checkbox" value="Clean and simple">Clean and simple</label>
+            <label><input type="checkbox" value="Bold">Bold</label>
+            <label><input type="checkbox" value="High-end">High-end</label>
+            <label><input type="checkbox" value="Friendly and local">Friendly and local</label>
+            <label><input type="checkbox" value="Classic">Classic</label>
+            <label><input type="checkbox" value="Fun and colorful">Fun and colorful</label>
+            <label><input type="checkbox" value="Rugged">Rugged</label>
+          </div>
+        </fieldset>
+
+        <fieldset><legend>Favorite colors <small>Pick any</small></legend>
+          <div class="chips swatches" data-group="colors">
+            <label><input type="checkbox" value="Blues"><i style="background:#2F6FED"></i>Blues</label>
+            <label><input type="checkbox" value="Greens"><i style="background:#2E9E5B"></i>Greens</label>
+            <label><input type="checkbox" value="Reds"><i style="background:#D93A3A"></i>Reds</label>
+            <label><input type="checkbox" value="Oranges and yellows"><i style="background:#F5A524"></i>Oranges</label>
+            <label><input type="checkbox" value="Purples"><i style="background:#7C5CFF"></i>Purples</label>
+            <label><input type="checkbox" value="Black and white"><i style="background:linear-gradient(90deg,#111 50%,#fff 50%)"></i>Black and white</label>
+            <label><input type="checkbox" value="Earth tones"><i style="background:#9A7B57"></i>Earth tones</label>
+            <label><input type="checkbox" value="Match my logo"><i class="logoi"></i>Match my logo</label>
+            <label><input type="checkbox" value="You pick"><i class="pick"></i>You pick</label>
+          </div>
+          <input id="colorsx" name="colors_other" placeholder="Any exact colors? (optional)">
+        </fieldset>
+
+        <fieldset><legend>Do you have a logo?</legend>
+          <div class="chips" data-group="logo" data-single>
+            <label><input type="radio" name="logo" value="Yes, I have one">Yes, I have one</label>
+            <label><input type="radio" name="logo" value="No, I'd like one made">No, make me one</label>
+            <label><input type="radio" name="logo" value="Sort of, it needs work">Sort of</label>
+          </div>
+          <p class="hint2" id="logoHint" hidden>Great. Just reply to our email with your logo and any photos.</p>
+        </fieldset>
+
+        <label for="site">Do you have a current website?</label>
+        <input id="site" name="current_site" inputmode="url" autocomplete="url" placeholder="yourbusiness.com">
+        <label class="inl"><input type="checkbox" id="nosite"> I don't have a website yet</label>
+
+        <button class="btn green" type="submit">Finish my free draft request</button>
         <div class="msg" id="msg2" role="status"></div>
       </form>
+      <div id="done" hidden>
+        <p class="got">All set</p>
+        <h3>We're on it.</h3>
+        <p class="note2" style="font-size:16px">We'll start building your free draft and reach out within one business day. If you have a logo or photos, reply to our email with them.</p>
+        <ul class="incl">
+          <li>Your homepage plus up to 2 more pages</li>
+          <li>Built to look great on phones and computers</li>
+          <li>A private link to your draft, usually within 24 hours</li>
+        </ul>
+      </div>
     </div>
 
   </div>
@@ -454,14 +524,23 @@ dlg.addEventListener('keydown',function(e){if(e.key==='ArrowRight')show(cur+1);i
   send(d).then(function(){f.hidden=true;f2.hidden=false;document.getElementById('gotMsg').textContent='Thanks, '+saved.name.split(' ')[0]+'. Your free draft is started.';f2.scrollIntoView({behavior:'smooth',block:'start'});if(window.fbq)fbq('track','Lead')})
    .catch(function(){b.disabled=false;b.textContent='Start my free draft';say(m,"That didn't send. Please try again in a moment.",false)});
  });
+ function picks(g){return [].slice.call(document.querySelectorAll('[data-group="'+g+'"] input:checked')).map(function(i){return i.value}).join(', ')}
+ [].slice.call(document.querySelectorAll('input[name="logo"]')).forEach(function(r){r.addEventListener('change',function(){document.getElementById('logoHint').hidden=!(r.checked&&r.value.indexOf('Yes')===0)})});
+ document.getElementById('nosite').addEventListener('change',function(){var s=document.getElementById('site');s.disabled=this.checked;if(this.checked)s.value=''});
  f2.addEventListener('submit',function(e){
-  e.preventDefault();var m2=document.getElementById('msg2'),b2=f2.querySelector('button');
-  var d=new URLSearchParams(new FormData(f2));Object.keys(saved).forEach(function(k){d.set(k,saved[k])});
-  if(d.get('current_site'))d.set('business',(d.get('business')||'')+' | site: '+d.get('current_site'));
-  d.append('source','yournewidea-home details');
+  e.preventDefault();var m2=document.getElementById('msg2'),b2=f2.querySelector('button[type=submit]');
+  var bad=[].slice.call(f2.querySelectorAll('[required]')).filter(function(el){return !el.value.trim()});
+  if(bad.length){bad[0].focus();say(m2,'Please fill in your business name, industry and what you\'re looking for.',false);return}
+  var v=function(id){return (document.getElementById(id).value||'').trim()};
+  var logo=(f2.querySelector('input[name="logo"]:checked')||{}).value||'';
+  var site=document.getElementById('nosite').checked?'None yet':v('site');
+  var colors=picks('colors')+(v('colorsx')?' | exact: '+v('colorsx'):'');
+  var sum='FREE DRAFT REQUEST\nBusiness: '+v('business')+'\nIndustry: '+v('industry')+'\nLooking for: '+v('want')+'\nStyle: '+(picks('style')||'-')+'\nColors: '+(colors||'-')+'\nLogo: '+(logo||'-')+'\nCurrent site: '+(site||'-');
+  var d=new URLSearchParams();Object.keys(saved).forEach(function(k){d.set(k,saved[k])});
+  d.set('business',v('business'));d.set('trade',v('industry'));d.set('style',picks('style'));d.set('colors',colors);d.set('logo',logo);d.set('current_site',site);d.set('notes',sum);d.set('source',sum.slice(0,1000));
   b2.disabled=true;b2.textContent='Sending…';
-  send(d).then(function(){b2.textContent='Sent';say(m2,"Thanks. We'll reach out within one business day.",true)})
-   .catch(function(){b2.disabled=false;b2.textContent='Send these details';say(m2,"That didn't send. Please try again in a moment.",false)});
+  send(d).then(function(){f2.hidden=true;var dn=document.getElementById('done');dn.hidden=false;dn.scrollIntoView({behavior:'smooth',block:'start'})})
+   .catch(function(){b2.disabled=false;b2.textContent='Finish my free draft request';say(m2,"That didn't send. Please try again in a moment.",false)});
  });
 })();
 
