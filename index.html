@@ -106,10 +106,13 @@ h3{letter-spacing:-.02em}
 .arrows button:hover{background:rgba(255,255,255,.08)}
 .arrows svg{width:18px;height:18px}
 @media(max-width:640px){.arrows{display:none}}
-.track{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:48px var(--pad) 8px;scroll-padding:0 var(--pad)}
+.track{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:48px 0 8px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 5%,#000 95%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 5%,#000 95%,transparent 100%)}
 .track::-webkit-scrollbar{display:none}
-@media(min-width:1200px){.track{padding-left:calc((100vw - 1200px)/2 + var(--pad));scroll-padding-left:calc((100vw - 1200px)/2 + var(--pad))}}
-.card{flex:0 0 min(80vw,500px);scroll-snap-align:start;background:none;border:0;text-align:left;cursor:pointer;padding:0}
+.card{flex:0 0 min(70vw,540px);scroll-snap-align:center;background:none;border:0;text-align:left;cursor:pointer;padding:0;opacity:.42;transform:scale(.92);transition:opacity .5s,transform .6s cubic-bezier(.2,.7,.2,1)}
+.card.on{opacity:1;transform:none}
+.card:not(.on):hover{opacity:.7}
+.ctr{font:500 14px var(--body);color:var(--text2);min-width:56px;text-align:center;font-variant-numeric:tabular-nums}
+.arrows{align-items:center}
 .browser{border-radius:14px;overflow:hidden;background:var(--surf2);box-shadow:0 0 0 1px var(--line),0 30px 60px -34px rgba(0,0,0,.9);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
 .bbar{height:30px;display:flex;align-items:center;gap:6px;padding:0 12px;background:#1A1D25}
 .bbar i{width:9px;height:9px;border-radius:50%;background:#353A46}
@@ -391,7 +394,7 @@ footer a:hover{color:var(--text)}
       <h2>Sites we've built</h2>
       <p class="lead">Online stores, local businesses, brands and web apps. Tap any site to see it on a phone.</p>
     </div>
-    <div class="arrows"><button type="button" id="left" aria-label="Previous sites"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><button type="button" id="right" aria-label="More sites"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button></div>
+    <div class="arrows"><button type="button" id="left" aria-label="Previous sites"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><span class="ctr" id="ctr" aria-live="polite"></span><button type="button" id="right" aria-label="More sites"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button></div>
   </div>
   <div class="track" id="track"></div>
 </section>
@@ -678,11 +681,27 @@ var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 })();
 
 /* work track */
-var T=document.getElementById('track');
-T.innerHTML=SITES.map(function(s,i){return '<button class="card" type="button" data-i="'+i+'" aria-label="Preview '+s.n+' on a phone"><div class="browser"><div class="bbar"><i></i><i></i><i></i><span>'+s.d+'</span></div><img src="'+src(s,'d')+'" alt="'+s.n+' home page on desktop" loading="lazy" width="1280" height="800"></div><div class="meta"><div><b>'+s.n+'</b><small>'+s.t+'</small></div><span class="peek" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg>Phone view</span></div></button>'}).join('');
-function stepW(){var c=T.querySelector('.card');return c.getBoundingClientRect().width+24}
-document.getElementById('left').onclick=function(){T.scrollBy({left:-stepW(),behavior:reduce?'auto':'smooth'})};
-document.getElementById('right').onclick=function(){T.scrollBy({left:stepW(),behavior:reduce?'auto':'smooth'})};
+var T=document.getElementById('track'),NS=SITES.length;
+function cardHTML(s,i,dup){return '<button class="card" type="button" data-i="'+i+'"'+(dup?' tabindex="-1" aria-hidden="true"':'')+' aria-label="Preview '+s.n+' on a phone"><div class="browser"><div class="bbar"><i></i><i></i><i></i><span>'+s.d+'</span></div><img src="'+src(s,'d')+'" alt="'+(dup?'':s.n+' home page on desktop')+'" loading="lazy" width="1280" height="800"></div><div class="meta"><div><b>'+s.n+'</b><small>'+s.t+'</small></div><span class="peek" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg>Phone view</span></div></button>'}
+T.innerHTML=[0,1,2].map(function(k){return SITES.map(function(s,i){return cardHTML(s,i,k!==1)}).join('')}).join('');
+var CARDS=[].slice.call(T.children);
+function centerTo(ix,smooth){var c=CARDS[Math.max(0,Math.min(CARDS.length-1,ix))];T.scrollTo({left:c.offsetLeft+c.offsetWidth/2-T.clientWidth/2,behavior:smooth&&!reduce?'smooth':'auto'})}
+function curIx(){var mid=T.scrollLeft+T.clientWidth/2,b=0,bd=1e9;for(var i=0;i<CARDS.length;i++){var c=CARDS[i],d=Math.abs(c.offsetLeft+c.offsetWidth/2-mid);if(d<bd){bd=d;b=i}}return b}
+function paint(){var c=curIx();CARDS.forEach(function(el,i){el.classList.toggle('on',i===c)});document.getElementById('ctr').textContent=(c%NS+1)+' / '+NS}
+var settleT,pausedUntil=0,overTrack=false,trackSeen=false;
+T.addEventListener('scroll',function(){requestAnimationFrame(paint);clearTimeout(settleT);settleT=setTimeout(function(){var c=curIx();if(c<NS||c>=2*NS){var to=c<NS?c+NS:c-NS,off=T.scrollLeft-CARDS[c].offsetLeft;T.scrollLeft=CARDS[to].offsetLeft+off}},160)},{passive:true});
+function holdAuto(){pausedUntil=performance.now()+9000}
+function step(d){holdAuto();centerTo(curIx()+d,true)}
+document.getElementById('left').onclick=function(){step(-1)};
+document.getElementById('right').onclick=function(){step(1)};
+T.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')overTrack=true});
+T.addEventListener('pointerleave',function(){overTrack=false});
+['touchstart','wheel','keydown','pointerdown'].forEach(function(ev){T.addEventListener(ev,holdAuto,{passive:true})});
+if('IntersectionObserver' in window)new IntersectionObserver(function(es){trackSeen=es[0].isIntersecting},{threshold:.4}).observe(T);
+setInterval(function(){var d=document.getElementById('pv');if(reduce||overTrack||!trackSeen||document.hidden||(d&&d.open)||performance.now()<pausedUntil)return;centerTo(curIx()+1,true)},3800);
+addEventListener('resize',function(){centerTo(curIx(),false)});
+centerTo(NS,false);paint();
+addEventListener('load',function(){centerTo(curIx(),false);paint()});
 
 /* phone preview */
 var dlg=document.getElementById('pv'),cur=0,opener=null;
