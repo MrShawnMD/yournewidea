@@ -129,6 +129,9 @@ details{margin-top:22px;background:#fff;border:1px solid var(--line);border-radi
 details summary{cursor:pointer;font-weight:700;padding:12px 0}
 details[open]{padding-bottom:18px}
 </style>
+<!-- Meta Pixel -->
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1652511686504639');fbq('track','PageView');</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1652511686504639&ev=PageView&noscript=1"/></noscript>
 </head>
 <body>
 <header class="nav"><div class="wrap"><a class="logo" href="/contractors/">Your<em>New</em>Idea</a><a class="cta" href="tel:+19418229730">(941) 822-9730</a></div></header>
@@ -213,7 +216,7 @@ document.getElementById('yr').textContent=new Date().getFullYear();
   d.set('notes',sum);d.set('source',sum.slice(0,1000));
   b.disabled=true;b.textContent='Sending...';
   fetch('https://globalwheelsource.com/wp-json/yni/v1/lead',{method:'POST',body:d}).then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})}).then(function(x){
-   if(x.ok){f.querySelectorAll('input,select,textarea').forEach(function(i){i.disabled=true});b.style.display='none';show("Got it, thank you! We'll start designing your free page and reach out within 1 business day.",true)}
+   if(x.ok){if(window.fbq)fbq('trackCustom','YNILead',{form:'style'});f.querySelectorAll('input,select,textarea').forEach(function(i){i.disabled=true});b.style.display='none';show("Got it, thank you! We'll start designing your free page and reach out within 1 business day.",true)}
    else{b.disabled=false;b.textContent='Design my free page';show((x.j&&x.j.message)||'Something went wrong. Please call or text (941) 822-9730.',false)}
   }).catch(function(){b.disabled=false;b.textContent='Design my free page';show('Something went wrong. Please call or text (941) 822-9730.',false)});
  });

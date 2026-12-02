@@ -346,6 +346,9 @@ footer a:hover{color:var(--text)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 
+<!-- Meta Pixel -->
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1652511686504639');fbq('track','PageView');</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1652511686504639&ev=PageView&noscript=1"/></noscript>
 </head>
 <body>
 
@@ -815,7 +818,7 @@ var BUILT={};
   var d=new URLSearchParams();d.set('name',nm);d.set('email',em);d.set('phone',ph);d.set('business',BUILT.business||'');d.set('trade',BUILT.industry);d.set('style',BUILT.style);d.set('colors',BUILT.color);d.set('notes',sum);d.set('source',sum);
   btn.disabled=true;btn.textContent='Sending…';
   fetch('https://globalwheelsource.com/wp-json/yni/v1/lead',{method:'POST',body:d}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
-   .then(function(){lf.hidden=true;dn.hidden=false;$('dxDoneH').textContent=BUILT.business?'We\'re building the real '+BUILT.business+' site.':'We\'re building your real site.';if(window.fbq)fbq('track','Lead')})
+   .then(function(){lf.hidden=true;dn.hidden=false;$('dxDoneH').textContent=BUILT.business?'We\'re building the real '+BUILT.business+' site.':'We\'re building your real site.';if(window.fbq)fbq('trackCustom','YNILead')})
    .catch(function(){btn.disabled=false;btn.textContent='Send me my free draft';say("That didn't send. Please try again in a moment.",false)});
  });
  $('dxMore').addEventListener('click',function(){if(window.yniStep2)window.yniStep2(saved)});
@@ -844,7 +847,7 @@ var BUILT={};
   var d=new URLSearchParams(new FormData(f));d.set('trade','Free website draft');d.append('source','yournewidea-home '+(location.search||'').slice(0,180));
   saved={name:f.elements.name.value.trim(),email:em,phone:f.elements.phone.value.trim()};
   b.disabled=true;b.textContent='Sending…';
-  send(d).then(function(){f.hidden=true;f2.hidden=false;prefill();document.getElementById('gotMsg').textContent='Thanks, '+saved.name.split(' ')[0]+'. Your free draft is started.';f2.scrollIntoView({behavior:'smooth',block:'start'});if(window.fbq)fbq('track','Lead')})
+  send(d).then(function(){f.hidden=true;f2.hidden=false;prefill();document.getElementById('gotMsg').textContent='Thanks, '+saved.name.split(' ')[0]+'. Your free draft is started.';f2.scrollIntoView({behavior:'smooth',block:'start'});if(window.fbq)fbq('trackCustom','YNILead')})
    .catch(function(){b.disabled=false;b.textContent='Start my free draft';say(m,"That didn't send. Please try again in a moment.",false)});
  });
  function picks(g){return [].slice.call(document.querySelectorAll('[data-group="'+g+'"] input:checked')).map(function(i){return i.value}).join(', ')}
