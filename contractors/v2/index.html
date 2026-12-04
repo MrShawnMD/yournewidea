@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>We Build Your Website First. Pay Only If You Like It. | Your New Idea</title>
+<meta name="description" content="Websites for roofers, plumbers, lawn care and every trade. We design your home page free. Like it? $79 a month. Don't? You owe nothing.">
+<meta property="og:title" content="We build your website first. You only pay if you like it.">
+<meta property="og:description" content="Free home page for contractors and trades. $0 today. $79 a month only after you approve.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yournewidea.com/contractors/">
+<meta property="og:image" content="https://yournewidea.com/img/landscaping.jpg">
+<link rel="canonical" href="https://yournewidea.com/contractors/">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --ink:#18212E;--ink2:#3A4558;--mute:#5E6A7D;--line:#E3E7EE;--bg:#FFFFFF;--soft:#F4F6F9;
+ --pen:#1D4ED8;--pen2:#1840B0;--canary:#FFF2A6;--canary2:#F7E27A;--rule:#C7D3EA;--ok:#13753A;
+ --hd:'Barlow Condensed',Impact,sans-serif;--bd:'Barlow',system-ui,sans-serif;--hand:'Caveat',cursive
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--bd);color:var(--ink);background:var(--bg);font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+:focus-visible{outline:3px solid var(--pen);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--hd);font-weight:800;line-height:1;letter-spacing:-.005em;text-transform:uppercase}
+h2{font-size:clamp(34px,4.6vw,54px);margin-bottom:14px}
+.sub{color:var(--ink2);font-size:19px;max-width:36em}
+section{padding:96px 0}
+
+/* top bar */
+.top{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:40}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{font-family:var(--hd);font-weight:800;font-size:24px;text-transform:uppercase;text-decoration:none;letter-spacing:.01em}
+.logo span{color:var(--pen)}
+.top .r{display:flex;align-items:center;gap:18px}
+.top .call{text-decoration:none;font-weight:600;font-size:16px;color:var(--ink2)}
+.top .call b{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--bd);font-weight:700;font-size:17px;text-decoration:none;border:0;border-radius:8px;padding:15px 24px;cursor:pointer;background:var(--pen);color:#fff;transition:background .15s}
+.btn:hover{background:var(--pen2)}
+.btn.sm{padding:10px 16px;font-size:15px}
+.btn.line{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn.line:hover{background:var(--soft)}
+
+/* hero */
+.hero{padding:56px 0 80px;background:linear-gradient(180deg,var(--soft),#fff 70%)}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.hero h1{font-size:clamp(46px,6.2vw,80px);margin-bottom:18px}
+.hero h1 em{font-style:normal;color:var(--pen)}
+.hero .lead{font-size:20px;color:var(--ink2);margin-bottom:26px;max-width:28em}
+.form{background:#fff;border:2px solid var(--ink);border-radius:12px;padding:24px;box-shadow:8px 8px 0 var(--ink);scroll-margin-top:84px}
+.form .ft{font-family:var(--hd);font-weight:800;text-transform:uppercase;font-size:24px;line-height:1.05;margin-bottom:4px}
+.form .fs{color:var(--mute);font-size:15px;margin-bottom:6px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;font-size:14px;font-weight:700;margin:14px 0 6px}
+input,select{width:100%;font:inherit;font-size:17px;padding:13px 14px;border:2px solid #CCD3DE;border-radius:8px;background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:none;border-color:var(--pen);box-shadow:0 0 0 3px rgba(29,78,216,.18)}
+.hp{position:absolute;left:-5000px;width:1px;height:1px;opacity:0}
+.go{width:100%;margin-top:18px;font-size:19px;padding:17px}
+.go:disabled{opacity:.6;cursor:wait}
+.fine{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;margin-top:12px;font-size:14px;color:var(--mute)}
+.fine span:before{content:"✓ ";color:var(--ok);font-weight:700}
+.msg{margin-top:14px;padding:14px 16px;border-radius:8px;font-weight:600;display:none;font-size:16px}
+.msg.ok{display:block;background:#E8F5EC;color:#0D5A2B}
+.msg.err{display:block;background:#FDECEC;color:#9B1C1C}
+.msg a{color:inherit;font-weight:800}
+
+/* estimate sheet */
+.est{position:relative;background:var(--canary);border-radius:4px;padding:28px 30px 26px;box-shadow:0 1px 0 var(--canary2),0 2px 0 #fff,0 3px 0 var(--canary2),0 30px 50px -24px rgba(24,33,46,.45);transform:rotate(1.2deg)}
+.est:before{content:"";position:absolute;top:-10px;left:50%;width:120px;height:22px;margin-left:-60px;background:rgba(255,255,255,.6);box-shadow:0 1px 3px rgba(0,0,0,.08);transform:rotate(-2deg)}
+.est .eh{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:6px;background:var(--canary)}
+.est .eh b{font-family:var(--hd);font-weight:800;font-size:30px;text-transform:uppercase;letter-spacing:.02em;line-height:1}
+.est .eh small{display:block;font-size:13px;color:var(--ink2);margin-top:4px}
+.est .no{font-family:var(--hd);font-weight:700;font-size:16px;text-align:right;color:var(--ink2)}
+.est .no span{display:block;font-family:var(--hand);font-size:24px;color:var(--pen);line-height:1}
+.est .to{font-size:14px;color:var(--ink2);height:42px;border-bottom:1px solid var(--rule);display:flex;align-items:center;gap:8px}
+.est .to i{font-style:normal;font-family:var(--hand);font-size:25px;color:var(--pen)}
+.est table{width:100%;border-collapse:collapse}
+.est td{height:40px;font-size:16px;vertical-align:middle;border-bottom:1px solid var(--rule)}
+.est td:last-child{text-align:right;font-family:var(--hand);font-size:26px;color:var(--pen);white-space:nowrap;padding-left:10px}
+.est td small{color:var(--mute);font-size:13px}
+.est tr.tot td{border-bottom:0;border-top:2px solid var(--ink);font-weight:700;padding-top:4px;height:46px}
+.est tr.tot td:first-child{font-family:var(--hd);text-transform:uppercase;font-size:22px;font-weight:800}
+.est tr.tot td:last-child{font-size:38px;color:var(--ok)}
+.est .then{font-size:15px;color:var(--ink2);margin-top:6px}
+.est .then b{color:var(--ink)}
+.est .sig{width:52%;margin-top:44px}
+.est .sig div{border-top:1.5px solid var(--ink);padding-top:4px;font-size:12px;color:var(--ink2);position:relative}
+.est .sig div i{position:absolute;bottom:20px;left:2px;font-style:normal;font-family:var(--hand);font-size:28px;color:var(--pen);white-space:nowrap}
+.stamp{position:absolute;right:26px;bottom:22px;transform:rotate(-12deg);border:3px solid var(--ok);color:var(--ok);font-family:var(--hd);font-weight:800;text-transform:uppercase;font-size:20px;line-height:1;padding:7px 10px;border-radius:6px;opacity:.85;text-align:center;background:rgba(255,242,166,.6)}
+.stamp small{display:block;font-size:12px;letter-spacing:.06em}
+
+/* who */
+.who .wrap{display:grid;grid-template-columns:auto 1fr;gap:44px;align-items:center}
+.face{width:180px;height:180px;border-radius:50%;background:var(--soft);border:2px solid var(--ink);display:grid;place-items:center;font-family:var(--hd);font-weight:800;font-size:72px;color:var(--pen)}
+.who p{font-size:19px;color:var(--ink2);max-width:40em;margin-bottom:14px}
+.who .sign{font-family:var(--hand);font-size:34px;color:var(--pen);line-height:1;margin:6px 0 18px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 26px;font-weight:600;font-size:16px}
+.facts span{display:flex;align-items:center;gap:8px}
+.facts span:before{content:"";width:8px;height:8px;background:var(--pen);border-radius:2px}
+
+/* next */
+.next{background:var(--soft)}
+.tl{list-style:none;margin-top:44px;display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative}
+.tl:before{content:"";position:absolute;left:0;right:0;top:21px;height:2px;background:var(--ink)}
+.tl li{position:relative;padding:0 22px 0 0}
+.tl .n{width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;font-family:var(--hd);font-weight:800;font-size:22px;display:grid;place-items:center;margin-bottom:18px;position:relative}
+.tl .when{font-family:var(--hd);font-weight:700;text-transform:uppercase;color:var(--pen);font-size:17px;letter-spacing:.03em}
+.tl h3{font-size:25px;margin:4px 0 8px}
+.tl p{color:var(--ink2);font-size:17px}
+
+/* work */
+.wtop{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:36px}
+.arrows{display:flex;gap:10px}
+.arrows button{width:48px;height:48px;border-radius:8px;border:2px solid var(--ink);background:#fff;font-size:22px;cursor:pointer;color:var(--ink)}
+.arrows button:hover{background:var(--soft)}
+.car{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 48px)/3);gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:8px}
+.car::-webkit-scrollbar{display:none}
+.slide{scroll-snap-align:start;text-decoration:none;display:block}
+.slide .shot{border:2px solid var(--ink);border-radius:10px;overflow:hidden;background:#fff}
+.slide .shot b{display:flex;gap:5px;height:24px;align-items:center;padding:0 10px;border-bottom:2px solid var(--ink);background:var(--soft)}
+.slide .shot b i{width:8px;height:8px;border-radius:50%;background:#B8C0CC}
+.slide img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;transition:transform .4s}
+.slide:hover img{transform:scale(1.03)}
+.slide .cap{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:12px}
+.slide .cap strong{font-family:var(--hd);font-weight:700;text-transform:uppercase;font-size:21px;line-height:1.1}
+.slide .cap span{font-size:14px;color:var(--mute);white-space:nowrap}
+.tag{display:inline-block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:2px 7px;border-radius:4px;margin-left:6px;vertical-align:2px}
+.tag.live{background:#E3F4E8;color:var(--ok)}
+.tag.sample{background:#EEF1F6;color:var(--ink2)}
+
+/* price */
+.price .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.terms{border:2px solid var(--ink);border-radius:12px;overflow:hidden}
+.terms .row{display:grid;grid-template-columns:1fr auto;gap:16px;padding:18px 22px;border-bottom:1px solid var(--line);align-items:baseline}
+.terms .row:last-child{border-bottom:0}
+.terms .row b{font-weight:700}
+.terms .row small{display:block;color:var(--mute);font-size:15px;font-weight:400;margin-top:2px}
+.terms .row span{font-family:var(--hd);font-weight:800;font-size:26px;white-space:nowrap}
+.terms .head{background:var(--ink);color:#fff;font-family:var(--hd);font-weight:800;text-transform:uppercase;font-size:22px;padding:14px 22px}
+.inc{list-style:none;margin-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:12px 24px}
+.inc li{padding-left:28px;position:relative;font-size:17px}
+.inc li:before{content:"✓";position:absolute;left:0;top:0;color:var(--ok);font-weight:800}
+
+/* faq */
+.faq{background:var(--soft)}
+.faq .wrap{max-width:840px}
+details{background:#fff;border:2px solid var(--ink);border-radius:10px;margin-bottom:12px}
+summary{list-style:none;cursor:pointer;font-weight:700;font-size:19px;padding:20px 56px 20px 22px;position:relative}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";position:absolute;right:22px;top:14px;font-size:30px;font-weight:500;line-height:1.2}
+details[open] summary:after{content:"–"}
+details p{padding:0 22px 22px;color:var(--ink2)}
+
+/* end */
+.end{text-align:center}
+.end h2{max-width:15em;margin:0 auto 16px}
+.end .sub{margin:0 auto 30px}
+.end .ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+footer{border-top:1px solid var(--line);padding:30px 0;font-size:15px;color:var(--mute)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:var(--ink);text-decoration:none;font-weight:600}
+.mbar{display:none}
+
+@media(max-width:960px){
+ body{font-size:17px}
+ section{padding:64px 0}
+ .top .call{display:none}
+ .hero{padding:24px 0 56px}
+ .hero .wrap{grid-template-columns:1fr;gap:40px}
+ .hero h1{font-size:clamp(38px,10.2vw,60px);margin-bottom:12px}
+ .hero .lead{font-size:18px;margin-bottom:20px}
+ .form{padding:18px;box-shadow:6px 6px 0 var(--ink)}
+ .g2{gap:10px}
+ input,select{font-size:16px;padding:12px 11px}
+ label{font-size:13px;margin:12px 0 5px}
+ .est{transform:none;padding:24px 18px 22px}
+ .est .eh b{font-size:25px}
+ .est td{font-size:15px}
+ .stamp{right:14px;bottom:18px;font-size:16px}
+ .est .sig{width:50%}
+ .who .wrap{grid-template-columns:1fr;gap:24px}
+ .face{width:120px;height:120px;font-size:48px}
+ .tl{grid-template-columns:1fr;gap:28px}
+ .tl:before{left:21px;right:auto;top:0;bottom:0;width:2px;height:auto}
+ .tl li{padding:0 0 0 66px}
+ .tl .n{position:absolute;left:0;top:0;margin:0}
+ .wtop{flex-direction:column;align-items:flex-start;margin-bottom:24px}
+ .arrows{display:none}
+ .car{grid-auto-columns:84%;gap:16px}
+ .price .wrap{grid-template-columns:1fr;gap:36px}
+ .inc{grid-template-columns:1fr}
+ footer{padding-bottom:100px}
+ .mbar{display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:2px solid var(--ink)}
+ .mbar a{text-align:center;text-decoration:none;font-weight:700;padding:13px 6px;border-radius:8px;border:2px solid var(--ink);font-size:16px}
+ .mbar a.p{background:var(--pen);border-color:var(--pen);color:#fff}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<!-- Meta Pixel -->
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1652511686504639');fbq('track','PageView');</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1652511686504639&ev=PageView&noscript=1"/></noscript>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+ <a class="logo" href="/contractors/">Your New <span>Idea</span></a>
+ <div class="r"><a class="call" href="tel:+19418229730">Call or text Shawn <b>(941) 822-9730</b></a><a class="btn sm" href="#start">Get my free page</a></div>
+</div></header>
+
+<section class="hero"><div class="wrap">
+ <div>
+  <h1>We build your website first. <em>You pay only if you like it.</em></h1>
+  <p class="lead">Websites for roofers, plumbers, lawn care and every trade. We design your home page for free. Like it? $79 a month. Don't? Just say no thanks.</p>
+  <div class="form" id="start">
+   <form id="leadForm" novalidate>
+    <p class="ft">Start your free home page</p>
+    <p class="fs">4 quick boxes. Shawn will call or text you within 1 business day.</p>
+    <div class="g2">
+     <div><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required placeholder="Mike Johnson"></div>
+     <div><label for="business">Business name</label><input id="business" name="business" autocomplete="organization" required placeholder="Johnson Roofing"></div>
+     <div><label for="trade">What you do</label><select id="trade" name="trade" required><option value="">Pick one</option><option>Roofing</option><option>Plumbing</option><option>Lawn care / landscaping</option><option>Excavating / site work</option><option>HVAC</option><option>Electrical</option><option>Pressure washing</option><option>Concrete / paving</option><option>Tree service</option><option>Painting</option><option>General contractor / remodeling</option><option>Other trade</option></select></div>
+     <div><label for="contact">Best phone or email</label><input id="contact" name="contact" autocomplete="tel" required placeholder="(941) 555-0123"></div>
+    </div>
+    <input class="hp" name="website_hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="btn go" type="submit">Get my free home page</button>
+    <div class="fine"><span>No credit card</span><span>No contract to start</span><span>We never sell your info</span></div>
+    <div class="msg" id="msg" role="status"></div>
+   </form>
+  </div>
+ </div>
+
+ <div class="est" aria-label="How the pricing works, written as an estimate">
+  <div class="eh"><div><b>Estimate</b><small>Your New Idea · Sarasota, FL</small></div><div class="no">No.<span>0001</span></div></div>
+  <div class="to">Prepared for: <i>Your business</i></div>
+  <table>
+   <tr><td>Custom home page design</td><td>$0</td></tr>
+   <tr><td>Your changes until it's right</td><td>$0</td></tr>
+   <tr><td>Full site build <small>after you approve</small></td><td>$0</td></tr>
+   <tr><td>Hosting, security, updates</td><td>included</td></tr>
+   <tr class="tot"><td>Due today</td><td>$0.00</td></tr>
+  </table>
+  <p class="then">Then <b>$79 a month</b>, and only if you approve your site.</p>
+  <div class="sig"><div><i>Shawn</i>Shawn, Your New Idea</div></div>
+  <div class="stamp">No risk<small>Pay nothing to see it</small></div>
+ </div>
+
+</div></section>
+
+<section class="who"><div class="wrap">
+ <div class="face" aria-hidden="true">S</div>
+ <div>
+  <h2>You'll work with one person. Me.</h2>
+  <p>I'm Shawn. I've run my own businesses in Sarasota for over 10 years, starting in my garage and growing into a 10,000 square foot warehouse. I build websites the way I'd want my own built: simple, fast on a phone, and set up to make the phone ring.</p>
+  <p>No call center, no sales team. You'll have my cell, and you can call or text me anytime.</p>
+  <p class="sign">Shawn</p>
+  <div class="facts"><span>Based in Sarasota, Florida</span><span>Call or text (941) 822-9730</span><span>Your domain stays in your name</span></div>
+ </div>
+</div></section>
+
+<section class="next"><div class="wrap">
+ <h2>What happens after you hit send</h2>
+ <p class="sub">No spam, no pushy sales calls. Here's exactly how it goes.</p>
+ <ol class="tl">
+  <li><div class="n">1</div><div class="when">Within 1 business day</div><h3>I call or text you</h3><p>A quick chat about your services, your area, your logo and a few job photos. About 10 minutes.</p></li>
+  <li><div class="n">2</div><div class="when">A few days later</div><h3>You get your home page</h3><p>I send you a link to your real home page, built around your business. Not a template with your name dropped in.</p></li>
+  <li><div class="n">3</div><div class="when">Your call</div><h3>Love it, or no thanks</h3><p>Want changes? I'll make them. Not for you? Tell me and you owe nothing. No hard feelings.</p></li>
+  <li><div class="n">4</div><div class="when">About a week</div><h3>Your site goes live</h3><p>I finish the rest of the pages, connect your domain and set it up on Google. Then it's $79 a month.</p></li>
+ </ol>
+</div></section>
+
+<section id="work"><div class="wrap">
+ <div class="wtop"><div><h2>Sites I've built</h2><p class="sub">Tap any one and click around it yourself. Live sites are real businesses running today.</p></div>
+ <div class="arrows"><button type="button" aria-label="Previous sites" onclick="slideBy(-1)">&#8249;</button><button type="button" aria-label="More sites" onclick="slideBy(1)">&#8250;</button></div></div>
+ <div class="car" id="car">
+  <a class="slide" href="https://globalwheelsource.com" target="_blank" rel="noopener"><div class="shot"><b><i></i><i></i><i></i></b><img src="/img/global-wheel-source.jpg" alt="Global Wheel Source website" loading="lazy" width="900" height="562"></div><div class="cap"><strong>Global Wheel Source<span class="tag live">Live</span></strong><span>Wheels &amp; tires</span></div></a>
+  <a class="slide" href="/landscaping/" target="_blank" rel="noopener"><div class="shot"><b><i></i><i></i><i></i></b><img src="/img/landscaping.jpg" alt="Sample landscaping company website" loading="lazy" width="900" height="562"></div><div class="cap"><strong>Lawn care<span class="tag sample">Sample</span></strong><span>Trade site example</span></div></a>
+  <a class="slide" href="/4play/" target="_blank" rel="noopener"><div class="shot"><b><i></i><i></i><i></i></b><img src="/img/4play-revamp.jpg" alt="4PLAY Wheels website redesign" loading="lazy" width="900" height="562"></div><div class="cap"><strong>4PLAY Wheels<span class="tag sample">Redesign</span></strong><span>Wheel brand</span></div></a>
+  <a class="slide" href="https://www.spotsforless.com" target="_blank" rel="noopener"><div class="shot"><b><i></i><i></i><i></i></b><img src="/img/spotdrop.jpg" alt="Spots for Less website" loading="lazy" width="900" height="562"></div><div class="cap"><strong>Spots for Less<span class="tag live">Live</span></strong><span>Local deals</span></div></a>
+  <a class="slide" href="https://patrihits.com" target="_blank" rel="noopener"><div class="shot"><b><i></i><i></i><i></i></b><img src="/img/patrihits.jpg" alt="PatriHits website" loading="lazy" width="900" height="562"></div><div class="cap"><strong>PatriHits<span class="tag live">Live</span></strong><span>Online store</span></div></a>
+  <a class="slide" href="https://bottlebreaks.com" target="_blank" rel="noopener"><div class="shot"><b><i></i><i></i><i></i></b><img src="/img/bottle-breaks.jpg" alt="Bottle Breaks website" loading="lazy" width="900" height="562"></div><div class="cap"><strong>Bottle Breaks<span class="tag live">Live</span></strong><span>Live events</span></div></a>
+ </div>
+</div></section>
+
+<section class="price"><div class="wrap">
+ <div>
+  <h2>Straight answers on price</h2>
+  <p class="sub">Most web companies want thousands up front before you've seen a thing. I do it backwards. You see your site first, then decide.</p>
+  <ul class="inc">
+   <li>Built for phones</li><li>Click-to-call on every page</li>
+   <li>Quote form that texts you leads</li><li>Set up to show on Google</li>
+   <li>Hosting and security</li><li>Small changes anytime, just text me</li>
+  </ul>
+ </div>
+ <div class="terms">
+  <div class="head">The whole deal</div>
+  <div class="row"><b>To see your home page<small>No card, no commitment</small></b><span>$0</span></div>
+  <div class="row"><b>If you don't like it<small>Tell me and we part ways</small></b><span>$0</span></div>
+  <div class="row"><b>If you approve it<small>Billing starts only once it's live</small></b><span>$79/mo</span></div>
+  <div class="row"><b>Term after you approve<small>12 months, then month to month</small></b><span>12 mo</span></div>
+  <div class="row"><b>Your domain name<small>Registered in your name, always yours</small></b><span>Yours</span></div>
+ </div>
+</div></section>
+
+<section class="faq"><div class="wrap">
+ <h2>Questions people ask</h2>
+ <details><summary>Do I really pay nothing if I don't like it?</summary><p>Yes. I build your home page first. If it's not right for you, tell me and we part ways. No bill, no hard feelings, and you don't even have to call me back.</p></details>
+ <details><summary>Is there a contract?</summary><p>Nothing until you approve your site. Once you say yes, it's a 12-month term at $79 a month, then month to month after that. I tell you this up front so there are no surprises.</p></details>
+ <details><summary>What do you need from me?</summary><p>Your logo if you have one, a few photos of your work, the services you offer and the areas you cover. A 10-minute call usually covers it.</p></details>
+ <details><summary>I already have a website. Can you redo it?</summary><p>Yes. Mention it when I call and I'll build you a cleaner, faster version you can compare side by side.</p></details>
+ <details><summary>I don't have a domain name. Is that a problem?</summary><p>Not at all. I'll help you pick one and register it in your name, so it's always yours.</p></details>
+ <details><summary>Can I make changes later?</summary><p>Yes. Text me and I'll handle small updates like new photos, services or hours as part of your monthly plan.</p></details>
+</div></section>
+
+<section class="end"><div class="wrap">
+ <h2>See your new website before you spend a dime.</h2>
+ <p class="sub">It takes about a minute to get started. Or just call or text me.</p>
+ <div class="ctas"><a class="btn" href="#start">Get my free home page</a><a class="btn line" href="tel:+19418229730">Call (941) 822-9730</a></div>
+</div></section>
+
+<footer><div class="wrap"><span>© <span id="yr">2026</span> Your New Idea, Sarasota, Florida</span><span>Call or text <a href="tel:+19418229730">(941) 822-9730</a> &nbsp; <a href="/privacy/">Privacy</a></span></div></footer>
+<div class="mbar"><a href="tel:+19418229730">Call</a><a href="sms:+19418229730">Text</a><a class="p" href="#start">Free page</a></div>
+
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+(function(){var c=document.getElementById('car');if(!c)return;var paused=false,t;
+['mouseenter','touchstart','pointerdown','focusin'].forEach(function(e){c.addEventListener(e,function(){paused=true;clearTimeout(t);t=setTimeout(function(){paused=false},8000)},{passive:true})});
+if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(function(){if(paused||document.hidden)return;var w=c.querySelector('.slide').getBoundingClientRect().width+(window.innerWidth>960?24:16);if(c.scrollLeft+c.clientWidth>=c.scrollWidth-10){c.scrollTo({left:0,behavior:'smooth'})}else{c.scrollBy({left:w,behavior:'smooth'})}},4500)})();
+function slideBy(d){var c=document.getElementById('car'),w=c.querySelector('.slide').getBoundingClientRect().width+24;c.scrollBy({left:d*w,behavior:'smooth'})}
+(function(){
+ var f=document.getElementById('leadForm'),m=document.getElementById('msg'),b=f.querySelector('button');
+ function show(t,ok){m.className='msg '+(ok?'ok':'err');m.textContent=t}
+ f.addEventListener('submit',function(e){
+  e.preventDefault();
+  var bad=[].slice.call(f.querySelectorAll('[required]')).filter(function(el){return !el.value.trim()});
+  if(bad.length){bad[0].focus();show('Please fill out all 4 boxes so I can build your page.',false);return}
+  var d=new URLSearchParams(new FormData(f));var c=(d.get('contact')||'').trim();d.delete('contact');if(c.indexOf('@')>-1)d.set('email',c);else d.set('phone',c);
+  d.append('source',('v3'+(location.search||'')).slice(0,200));
+  b.disabled=true;b.textContent='Sending…';
+  fetch('https://globalwheelsource.com/wp-json/yni/v1/lead',{method:'POST',body:d})
+   .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
+   .then(function(){var q=new URLSearchParams();['name','business'].forEach(function(k){if(f.elements[k]&&f.elements[k].value)q.set(k,f.elements[k].value)});var cv=f.elements.contact.value;q.set(cv.indexOf('@')>-1?'email':'phone',cv);f.reset();m.className='msg ok';m.innerHTML='Got it. I\'ll call or text you within 1 business day. — Shawn<br><a href="/contractors/style/?'+q.toString().replace(/"/g,'')+'">Want it to look a certain way? Pick your style (2 min) →</a>';b.textContent='Sent ✓';
+     if(window.fbq)fbq('trackCustom','YNILead')})
+   .catch(function(){b.disabled=false;b.textContent='Get my free home page';show('Something went wrong sending that. Please try again, or call or text (941) 822-9730.',false)});
+ });
+})();
+</script>
+</body>
+</html>
