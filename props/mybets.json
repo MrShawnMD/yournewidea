@@ -1,6 +1,12 @@
 {
- "updated": "2026-11-30",
+ "updated": "2026-12-03",
  "days": [
+  {
+   "id": "thu1203",
+   "label": "Thu Dec 3",
+   "sub": "Chiefs @ Rams",
+   "link": "/tnf-bets/"
+  },
   {
    "id": "mon",
    "label": "Mon Nov 30",
@@ -36,7 +42,7 @@
    "name": "3-pick combo",
    "cost": 100,
    "pays": 333,
-   "r": "P",
+   "r": "W",
    "legs": [
     {
      "name": "Jadarian Price 15+ rush yds",
@@ -53,15 +59,8 @@
     {
      "name": "Chuba Hubbard 60+ rush yds",
      "mkt": "Rushing yards",
-     "r": "P",
-     "game": "CAR @ TB",
-     "espn": {
-      "event": "401873094",
-      "player": "Chuba Hubbard",
-      "stat": "rushingYards",
-      "cat": "rushing",
-      "target": 60
-     }
+     "r": "W",
+     "game": "CAR @ TB"
     }
    ]
   },
@@ -485,6 +484,104 @@
      "mkt": "Touchdowns",
      "r": "W",
      "game": "GB @ LAR"
+    }
+   ]
+  },
+  {
+   "day": "thu1203",
+   "name": "NO on Matthew Stafford 250+ pass yds",
+   "mkt": "Passing yards",
+   "cost": 99.99,
+   "pays": 139.91,
+   "r": "P",
+   "game": "KC @ LAR",
+   "espn": {
+    "event": "401873096",
+    "player": "Matthew Stafford",
+    "stat": "passingYards",
+    "cat": "passing",
+    "target": 250,
+    "no": true
+   }
+  },
+  {
+   "day": "thu1203",
+   "name": "Travis Kelce 30+ rec yds",
+   "mkt": "Receiving yards",
+   "cost": 99.99,
+   "pays": 136.21,
+   "r": "P",
+   "game": "KC @ LAR",
+   "espn": {
+    "event": "401873096",
+    "player": "Travis Kelce",
+    "stat": "receivingYards",
+    "cat": "receiving",
+    "target": 30
+   }
+  },
+  {
+   "day": "thu1203",
+   "name": "Rashee Rice 25+ rec yds",
+   "mkt": "Receiving yards",
+   "cost": 100,
+   "pays": 134.44,
+   "r": "P",
+   "game": "KC @ LAR",
+   "espn": {
+    "event": "401873096",
+    "player": "Rashee Rice",
+    "stat": "receivingYards",
+    "cat": "receiving",
+    "target": 25
+   }
+  },
+  {
+   "day": "thu1203",
+   "name": "3-pick combo",
+   "cost": 99.99,
+   "pays": 237.58,
+   "r": "P",
+   "legs": [
+    {
+     "name": "NO on Stafford 250+ pass yds",
+     "mkt": "Passing yards",
+     "r": "P",
+     "game": "KC @ LAR",
+     "espn": {
+      "event": "401873096",
+      "player": "Matthew Stafford",
+      "stat": "passingYards",
+      "cat": "passing",
+      "target": 250,
+      "no": true
+     }
+    },
+    {
+     "name": "Rashee Rice 25+ rec yds",
+     "mkt": "Receiving yards",
+     "r": "P",
+     "game": "KC @ LAR",
+     "espn": {
+      "event": "401873096",
+      "player": "Rashee Rice",
+      "stat": "receivingYards",
+      "cat": "receiving",
+      "target": 25
+     }
+    },
+    {
+     "name": "Travis Kelce 25+ rec yds",
+     "mkt": "Receiving yards",
+     "r": "P",
+     "game": "KC @ LAR",
+     "espn": {
+      "event": "401873096",
+      "player": "Travis Kelce",
+      "stat": "receivingYards",
+      "cat": "receiving",
+      "target": 25
+     }
     }
    ]
   }
