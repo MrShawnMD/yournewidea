@@ -71,7 +71,9 @@ h2{font-family:'Bricolage Grotesque',sans-serif;font-size:20px;margin:22px 0 10p
 const GAMES={
   '401873098':{label:'DET @ ATL · 1:00 PM'},
   '401873095':{label:'SF @ NYG · 1:00 PM'},
-  '401873101':{label:'LAC @ TB · 1:00 PM'}
+  '401873101':{label:'LAC @ TB · 1:00 PM'},
+  '401873104':{label:'PHI @ ARI · 4:05 PM'},
+  '401873105':{label:'BUF @ NE · 4:25 PM'}
 };
 // pre = chance shown in the app before kickoff; sd = typical full-game spread for that stat
 const LEGS={
@@ -79,16 +81,24 @@ const LEGS={
   jwill30:  {game:'401873098',player:'Jameson Williams',stat:'recYds', target:30,pre:.77,sd:28,label:'Jameson Williams: 30+ receiving yards'},
   kittle40: {game:'401873095',player:'George Kittle',   stat:'recYds', target:40,pre:.65,sd:25,label:'George Kittle: 40+ receiving yards'},
   kittle30: {game:'401873095',player:'George Kittle',   stat:'recYds', target:30,pre:.76,sd:25,label:'George Kittle: 30+ receiving yards'},
-  irving70: {game:'401873101',player:'Bucky Irving',    stat:'rushYds',target:70,pre:.72,sd:30,label:'Bucky Irving: 70+ rushing yards'}
+  irving70: {game:'401873101',player:'Bucky Irving',    stat:'rushYds',target:70,pre:.72,sd:30,label:'Bucky Irving: 70+ rushing yards'},
+  mcbride40:{game:'401873104',player:'Trey McBride',    stat:'recYds', target:40,pre:.69,sd:28,label:'Trey McBride: 40+ receiving yards'},
+  cook70:   {game:'401873105',player:'James Cook III',  stat:'rushYds',target:70,pre:.71,sd:32,label:'James Cook III: 70+ rushing yards'},
+  cook60:   {game:'401873105',player:'James Cook III',  stat:'rushYds',target:60,pre:.80,sd:32,label:'James Cook III: 60+ rushing yards'},
+  shakir25: {game:'401873105',player:'Khalil Shakir',   stat:'recYds', target:25,pre:.70,sd:22,label:'Khalil Shakir: 25+ receiving yards'}
 };
 const SINGLES=[
   {leg:'gibbs70',cost:100,pays:123.27},
   {leg:'jwill30',cost:100,pays:127.81},
   {leg:'kittle40',cost:99.99,pays:151.35},
-  {leg:'irving70',cost:99.99,pays:136.21}
+  {leg:'irving70',cost:99.99,pays:136.21},
+  {leg:'mcbride40',cost:99.99,pays:141.84},
+  {leg:'cook70',cost:100,pays:138.04},
+  {leg:'shakir25',cost:99.99,pays:139.91}
 ];
 const COMBOS=[
-  {name:'4-pick combo (Williams / Gibbs / Kittle / Irving)',cost:99.98,pays:280.26,legs:['jwill30','gibbs70','kittle30','irving70']}
+  {name:'4-pick combo (Williams / Gibbs / Kittle / Irving)',cost:99.98,pays:280.26,legs:['jwill30','gibbs70','kittle30','irving70']},
+  {name:'3-pick combo (Shakir / Cook / McBride)',cost:99.99,pays:249.62,legs:['shakir25','cook60','mcbride40']}
 ];
 const UNIT={under:'pts',passYds:'pass yds',rec:'catches',rushYds:'rush yds',recYds:'rec yds',rushAtt:'carries',td:'TD'};
 

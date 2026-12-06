@@ -169,6 +169,102 @@
    ]
   },
   {
+   "day": "sun1206",
+   "name": "Trey McBride 40+ rec yds",
+   "mkt": "Receiving yards",
+   "cost": 99.99,
+   "pays": 141.84,
+   "r": "P",
+   "game": "PHI @ ARI",
+   "espn": {
+    "event": "401873104",
+    "player": "Trey McBride",
+    "stat": "receivingYards",
+    "cat": "receiving",
+    "target": 40
+   }
+  },
+  {
+   "day": "sun1206",
+   "name": "James Cook 70+ rush yds",
+   "mkt": "Rushing yards",
+   "cost": 100,
+   "pays": 138.04,
+   "r": "P",
+   "game": "BUF @ NE",
+   "espn": {
+    "event": "401873105",
+    "player": "James Cook",
+    "stat": "rushingYards",
+    "cat": "rushing",
+    "target": 70
+   }
+  },
+  {
+   "day": "sun1206",
+   "name": "Khalil Shakir 25+ rec yds",
+   "mkt": "Receiving yards",
+   "cost": 99.99,
+   "pays": 139.91,
+   "r": "P",
+   "game": "BUF @ NE",
+   "espn": {
+    "event": "401873105",
+    "player": "Khalil Shakir",
+    "stat": "receivingYards",
+    "cat": "receiving",
+    "target": 25
+   }
+  },
+  {
+   "day": "sun1206",
+   "name": "3-pick combo",
+   "cost": 99.99,
+   "pays": 249.62,
+   "r": "P",
+   "legs": [
+    {
+     "name": "Khalil Shakir 25+ rec yds",
+     "mkt": "Receiving yards",
+     "r": "P",
+     "game": "BUF @ NE",
+     "espn": {
+      "event": "401873105",
+      "player": "Khalil Shakir",
+      "stat": "receivingYards",
+      "cat": "receiving",
+      "target": 25
+     }
+    },
+    {
+     "name": "James Cook 60+ rush yds",
+     "mkt": "Rushing yards",
+     "r": "P",
+     "game": "BUF @ NE",
+     "espn": {
+      "event": "401873105",
+      "player": "James Cook",
+      "stat": "rushingYards",
+      "cat": "rushing",
+      "target": 60
+     }
+    },
+    {
+     "name": "Trey McBride 40+ rec yds",
+     "mkt": "Receiving yards",
+     "r": "P",
+     "game": "PHI @ ARI",
+     "espn": {
+      "event": "401873104",
+      "player": "Trey McBride",
+      "stat": "receivingYards",
+      "cat": "receiving",
+      "target": 40
+     }
+    }
+   ]
+  },
+  {
    "day": "mon",
    "name": "3-pick combo",
    "cost": 100,
