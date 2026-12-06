@@ -1,6 +1,12 @@
 {
- "updated": "2026-12-03",
+ "updated": "2026-12-06",
  "days": [
+  {
+   "id": "sun1206",
+   "label": "Sun Dec 6",
+   "sub": "Week 13 Sunday",
+   "link": "/week13-bets/"
+  },
   {
    "id": "thu1203",
    "label": "Thu Dec 3",
@@ -37,6 +43,131 @@
   }
  ],
  "bets": [
+  {
+   "day": "sun1206",
+   "name": "Jahmyr Gibbs 70+ rush yds",
+   "mkt": "Rushing yards",
+   "cost": 100,
+   "pays": 123.27,
+   "r": "P",
+   "game": "DET @ ATL",
+   "espn": {
+    "event": "401873098",
+    "player": "Jahmyr Gibbs",
+    "stat": "rushingYards",
+    "cat": "rushing",
+    "target": 70
+   }
+  },
+  {
+   "day": "sun1206",
+   "name": "Jameson Williams 30+ rec yds",
+   "mkt": "Receiving yards",
+   "cost": 100,
+   "pays": 127.81,
+   "r": "P",
+   "game": "DET @ ATL",
+   "espn": {
+    "event": "401873098",
+    "player": "Jameson Williams",
+    "stat": "receivingYards",
+    "cat": "receiving",
+    "target": 30
+   }
+  },
+  {
+   "day": "sun1206",
+   "name": "George Kittle 40+ rec yds",
+   "mkt": "Receiving yards",
+   "cost": 99.99,
+   "pays": 151.35,
+   "r": "P",
+   "game": "SF @ NYG",
+   "espn": {
+    "event": "401873095",
+    "player": "George Kittle",
+    "stat": "receivingYards",
+    "cat": "receiving",
+    "target": 40
+   }
+  },
+  {
+   "day": "sun1206",
+   "name": "Bucky Irving 70+ rush yds",
+   "mkt": "Rushing yards",
+   "cost": 99.99,
+   "pays": 136.21,
+   "r": "P",
+   "game": "LAC @ TB",
+   "espn": {
+    "event": "401873101",
+    "player": "Bucky Irving",
+    "stat": "rushingYards",
+    "cat": "rushing",
+    "target": 70
+   }
+  },
+  {
+   "day": "sun1206",
+   "name": "4-pick combo",
+   "cost": 99.98,
+   "pays": 280.26,
+   "r": "P",
+   "legs": [
+    {
+     "name": "Jameson Williams 30+ rec yds",
+     "mkt": "Receiving yards",
+     "r": "P",
+     "game": "DET @ ATL",
+     "espn": {
+      "event": "401873098",
+      "player": "Jameson Williams",
+      "stat": "receivingYards",
+      "cat": "receiving",
+      "target": 30
+     }
+    },
+    {
+     "name": "Jahmyr Gibbs 70+ rush yds",
+     "mkt": "Rushing yards",
+     "r": "P",
+     "game": "DET @ ATL",
+     "espn": {
+      "event": "401873098",
+      "player": "Jahmyr Gibbs",
+      "stat": "rushingYards",
+      "cat": "rushing",
+      "target": 70
+     }
+    },
+    {
+     "name": "George Kittle 30+ rec yds",
+     "mkt": "Receiving yards",
+     "r": "P",
+     "game": "SF @ NYG",
+     "espn": {
+      "event": "401873095",
+      "player": "George Kittle",
+      "stat": "receivingYards",
+      "cat": "receiving",
+      "target": 30
+     }
+    },
+    {
+     "name": "Bucky Irving 70+ rush yds",
+     "mkt": "Rushing yards",
+     "r": "P",
+     "game": "LAC @ TB",
+     "espn": {
+      "event": "401873101",
+      "player": "Bucky Irving",
+      "stat": "rushingYards",
+      "cat": "rushing",
+      "target": 70
+     }
+    }
+   ]
+  },
   {
    "day": "mon",
    "name": "3-pick combo",
