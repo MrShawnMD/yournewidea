@@ -3,109 +3,302 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>Santa Cam Facebook Ads: Creative Review Sheet</title>
+<meta name="robots" content="noindex">
+<title>Santa Cam ads: approval dashboard</title>
 <style>
-body{margin:0;background:#f6f3ec;color:#1f140e;font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-main{max-width:980px;margin:0 auto;padding:32px 20px 80px}
-h1{font-size:32px;line-height:1.15;margin:0 0 6px}
-h2{font-size:24px;margin:44px 0 10px;padding-top:20px;border-top:2px solid #d9cdb6}
+:root{--ink:#1d2a22;--soft:#55645a;--paper:#fbf8f2;--card:#fff;--line:#e4ddd0;--pine:#1f4d3a;--red:#b3261e;--gold:#a87a1c;--ok:#1f7a45;--warn:#9a6400;--stop:#b3261e}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--paper)}
+header{background:var(--pine);color:#fff;padding:28px 20px 22px}
+header .in,main{max-width:1180px;margin:0 auto}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:clamp(26px,4vw,38px);margin:0 0 6px;line-height:1.15}
+header p{margin:0;opacity:.9;max-width:70ch}
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap}
+nav a{display:inline-block;padding:12px 14px;color:var(--pine);text-decoration:none;font-weight:600;font-size:14px}
+nav a:hover{background:#f1ede4}
+main{padding:10px 20px 80px}
+section{padding:34px 0 10px;border-bottom:1px solid var(--line)}
+h2{font-family:Georgia,serif;font-size:27px;margin:0 0 6px}
 h3{font-size:18px;margin:26px 0 8px}
-.lead{color:#4a3a30;margin:0 0 20px}
-table{border-collapse:collapse;width:100%;background:#fff;font-size:16px}
-th,td{border:1px solid #e2d5bd;padding:9px 12px;text-align:left;vertical-align:top}
-th{background:#f3ead9;width:220px}
-pre{white-space:pre-wrap;background:#fff;border:1px solid #e2d5bd;padding:14px 16px;font:16px/1.55 inherit;margin:0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;align-items:start}
-figure{margin:0;background:#fff;border:1px solid #e2d5bd;padding:10px}
-figure img,figure video{width:100%;height:auto;display:block}
-figcaption{font-size:14px;color:#4a3a30;margin-top:8px}
-a{color:#0b5cad}
+.lead{color:var(--soft);max-width:75ch;margin:0 0 16px}
+.status{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:18px}
+.stat{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--ok);border-radius:8px;padding:12px 14px}
+.stat.warn{border-left-color:var(--warn)}.stat.stop{border-left-color:var(--stop)}
+.stat.warn,.stat.stop{color:var(--ink);font-weight:400}
+.stat b{display:block;font-weight:700}.stat span{color:var(--soft);font-size:14px}
+.grid{display:grid;gap:16px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px}
+figure img,figure video{width:100%;display:block;border-radius:4px;background:#eee}
+figcaption{font-size:13px;color:var(--soft);margin-top:6px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:#efe9dc;color:var(--ink);margin-right:6px}
+.tag.new{background:#e2f1e7;color:var(--ok)}.tag.old{background:#f6e3e1;color:var(--stop)}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.compare{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden;font-size:15px}
+th,td{overflow-wrap:anywhere;text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#f4efe5;font-size:13px;color:var(--soft)}
+td:first-child{font-weight:600;width:22%}
+.copy td:first-child{width:18%}
+.ok{color:var(--ok);font-weight:700}.warn{color:var(--warn);font-weight:700}.stop{color:var(--stop);font-weight:700}
+.scroll{max-height:640px;overflow:auto;border:1px solid var(--line);border-radius:6px;background:#fff}
+.scroll img{width:100%;display:block}
+.phones{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 18px}
+.box ul,.box ol{margin:6px 0 0;padding-left:20px}
+.box li{margin:4px 0}
+ol.q li{margin:8px 0}
+.note{background:#fff6e0;border:1px solid #ecd9a6;border-radius:8px;padding:12px 16px;margin:14px 0}
+a{color:var(--pine)}
+@media(max-width:600px){th,td{padding:8px 7px;font-size:14px}td:first-child{width:26%}main{padding:10px 12px 60px}}
 </style>
 </head>
 <body>
+<header><div class="in">
+<h1>Santa Cam ads: approval dashboard</h1>
+<p>Today's Trinkets · updated December 5, 2026. Everything here is a draft. No ad is live, no money has been spent, and no live charge has been made.</p>
+</div></header>
+<nav>
+<a href="#status">Status</a><a href="#ads">Ads before / after</a><a href="#copy">Ad copy</a><a href="#c3">Concept 3 video</a><a href="#pages">Landing pages</a><a href="#tracking">Tracking</a><a href="#checkout">Checkout tests</a><a href="#launch">Launch plan</a><a href="#questions">Open questions</a>
+</nav>
 <main>
-<h1>Santa Cam Facebook &amp; Instagram ads: review sheet</h1>
-<p class="lead">Everything in the two ads, in one place, for review. The images and videos below are the exact files in the ads. Each one also has a text description of what it shows.</p>
 
-<h2>The product and the offer</h2>
-<table>
-<tr><th>Product</th><td>"Santa Cam" and "Grumpy Green Cam": fake security-camera-style domes, hand-decorated by the owner's mom ("Grandma") in Sarasota, Florida. Each has a blinking red light. They are Christmas decorations only: not real cameras, they do not record and do not connect to anything.</td></tr>
-<tr><th>The idea</th><td>Parents set it by the tree or on a shelf. Kids see "Santa's camera" blinking and stay on their best behavior.</td></tr>
-<tr><th>Prices</th><td>Santa Cam $29.95. Grumpy Green Cam $29.95. Both Cams bundle $49.95 (saves $9.95). Free US shipping.</td></tr>
-<tr><th>Deadline</th><td>Order by Dec 16 for Christmas delivery.</td></tr>
-<tr><th>Why it matters</th><td>Every order pays Grandma for her handmade work this Christmas.</td></tr>
-<tr><th>Checkout</th><td>Stripe Payment Links (Apple Pay, Google Pay, cards, Klarna, Link). Statement shows TODAYSTRINKETS.COM; checkout shows "Santa Cams".</td></tr>
-<tr><th>Seller / Facebook Page</th><td>Today's Trinkets (todaystrinkets.com)</td></tr>
-</table>
-
-<h2>Campaign setup</h2>
-<table>
-<tr><th>Campaign</th><td>Santa Cam | Sales | Dec (Advantage+ sales campaign). Status: draft, not yet published.</td></tr>
-<tr><th>Objective / goal</th><td>Sales, optimizing for the Purchase event on the Today's Trinkets Meta pixel (fires on the thank-you page after Stripe checkout). The pixel has very little history so far.</td></tr>
-<tr><th>Budget (planned)</th><td>$25/day campaign budget shared by both ads, running until Dec 16 (about $275 total).</td></tr>
-<tr><th>Audience</th><td>United States, ages 18+, Advantage+ audience (broad, Meta finds buyers).</td></tr>
-<tr><th>Placements</th><td>Advantage+ (Facebook &amp; Instagram feeds, Stories, Reels and others).</td></tr>
-<tr><th>AI options</th><td>Meta's AI text variations and AI image/video enhancements are turned OFF so the wording runs exactly as written.</td></tr>
-<tr><th>Tracking note</th><td>Landing pages show a cookie consent notice. The pixel only loads if the visitor taps "Okay", so some visits and sales are not reported to Meta.</td></tr>
-</table>
-
-<h2>Ad 1: "Santa's always watching"</h2>
-<table>
-<tr><th>Angle</th><td>Parents / kids' behavior hook, with a clear "not a real camera" disclaimer.</td></tr>
-<tr><th>Landing page</th><td><a href="https://todaystrinkets.com/santacam/watching/">https://todaystrinkets.com/santacam/watching/</a></td></tr>
-<tr><th>Button</th><td>Shop now</td></tr>
-<tr><th>Headline</th><td>Santa's Always Watching 👀</td></tr>
-<tr><th>Description</th><td>Not a real camera · $29.95, free shipping</td></tr>
-</table>
-<h3>Primary text</h3>
-<pre>Santa's always watching. 🎅 When that red light blinks, the kids stay on their best behavior.
-
-The Santa Cam is a handmade "North Pole camera" for your tree or shelf. It's NOT a real camera. Nothing records, nothing connects. The light just blinks, and the magic does the rest.
-
-Handmade by Grandma in Sarasota, FL. $29.95 with free shipping. Order by Dec 16 for Christmas delivery.</pre>
-<h3>Creative</h3>
-<div class="grid">
-<figure><video src="ad1-video.mp4" controls muted playsinline poster="ad1-frame-1.5.jpg"></video>
-<figcaption><b>Video, 9 seconds, 1080×1920 (Reels/Stories), no sound.</b> <a href="ad1-video.mp4">ad1-video.mp4</a>. 0–3s: close-up photo of the Santa Cam dome in snow, red light blinking on and off; headline "Santa's always watching." and "Best behavior, all year long." 3.5–6s: big text "Not a real camera." with a crossed-out camera icon, and "Nothing records. The red light just blinks." 6–9s: cream end card with a real product photo of the Santa Cam, "Best behavior, all year.", "Handmade by Grandma in Sarasota, Florida", red button-style label "Santa Cam $29.95 · Free shipping", "No real camera. Order by Dec 16 for Christmas."</figcaption></figure>
-<figure><img src="ad1-always-1080x1080.jpg" alt="Square ad: Santa Cam dome in snow with headline Santa's always watching">
-<figcaption><b>Square image, 1080×1080 (feeds).</b> Headline "Santa's always watching." / "Keep the kids on their best behavior, all year long." Photo of the Santa Cam (black dome, red SANTA CAM letters, red band reading THE NORTH POLE, glowing red light) in snow. Bottom: "Handmade Santa Cam · $29.95 · Free shipping" and a boxed line with a crossed-out camera icon: "Not a real camera. Nothing records. It just blinks."</figcaption></figure>
-<figure><img src="ad1-always-1080x1920.jpg" alt="Vertical ad: Santa Cam with headline Santa's always watching">
-<figcaption><b>Vertical image, 1080×1920 (Stories).</b> Same message as the square version, stacked vertically, plus "Order by Dec 16 for Christmas delivery".</figcaption></figure>
+<section id="status">
+<h2>Where things stand</h2>
+<p class="lead">Ready to review. Two items need Shawn before launch: approve the ads, and paste the two secret keys that turn on server-side purchase tracking.</p>
+<div class="status">
+<div class="stat"><b>Landing pages: live</b><span>Rebuilt for both concepts. Buy buttons above the fold on phone and desktop.</span></div>
+<div class="stat"><b>Ads: drafted in Ads Manager</b><span>2 ads, 3 sizes each plus vertical video. Not published.</span></div>
+<div class="stat"><b>Browser tracking: verified</b><span>Pixel events tested, with consent respected.</span></div>
+<div class="stat warn"><b>Server tracking: waiting on Shawn</b><span>Stripe signing secret and Meta CAPI token still need to be pasted.</span></div>
+<div class="stat warn"><b>Concept 3: needs real footage</b><span>Storyboard and shot list below. Nothing has been faked.</span></div>
+<div class="stat stop"><b>Publish: needs your "go"</b><span>$25/day, ends Dec 16, about $275 total.</span></div>
 </div>
-<p>Video frames: <a href="ad1-frame-1.5.jpg">at 1.5s</a> · <a href="ad1-frame-5.jpg">at 5s</a> · <a href="ad1-frame-8.jpg">at 8s</a></p>
+</section>
 
-<h2>Ad 2: "Hand-decorated by Grandma"</h2>
-<table>
-<tr><th>Angle</th><td>Handmade gift story / helping Grandma; pushes the $49.95 two-cam bundle.</td></tr>
-<tr><th>Landing page</th><td><a href="https://todaystrinkets.com/santacam/grandma/">https://todaystrinkets.com/santacam/grandma/</a></td></tr>
-<tr><th>Button</th><td>Shop now</td></tr>
-<tr><th>Headline</th><td>Hand-decorated by Grandma · 2 for $49.95</td></tr>
-<tr><th>Description</th><td>Handmade · Free shipping · Not a real camera</td></tr>
-</table>
-<h3>Primary text</h3>
-<pre>Hand-decorated by Grandma. 🎄 Every order helps Grandma this Christmas.
+<section id="ads">
+<h2>Ads before and after</h2>
+<p class="lead">What changed: the "Santa's always watching / behave all year" claims are gone, along with the off-product news photo. Each ad now says plainly that it's a novelty decoration with no camera and no recording, shows the starting price and free shipping, and is built around one idea: Christmas magic, or Grandma's story.</p>
 
-My mom started making these for her grandkids. The first time that red light blinked, they were angels. 😇 Now she's making Santa Cams and Grumpy Green Cams for other families, one at a time, in Sarasota, FL. (Not real cameras. Nothing records. The red lights just blink.)
-
-$29.95 each, or both for $49.95. Free shipping. Order by Dec 16 for Christmas delivery.</pre>
-<h3>Creative</h3>
-<div class="grid">
-<figure><video src="ad2-video.mp4" controls muted playsinline poster="ad2-frame-1.5.jpg"></video>
-<figcaption><b>Video, 9 seconds, 1080×1920 (Reels/Stories), no sound.</b> <a href="ad2-video.mp4">ad2-video.mp4</a>. Top band (dark green): big white "Hand-decorated by Grandma" with a gold banner "Every order helps Grandma this Christmas". Middle: photo of the Santa Cam and the green, tinsel-wrapped Grumpy Green Cam side by side in snow with Christmas decor; both red lights blink. Bottom changes: 0–3s "Both cams $49.95 · Free shipping"; 3.7–6s big "Not real cameras." / "Nothing records. The red lights just blink."; 6.5–9s "Both cams $49.95 · Free shipping" and "$29.95 each · Order by Dec 16 for Christmas".</figcaption></figure>
-<figure><img src="ad2-duo-1080x1080.jpg" alt="Square ad: Santa Cam and Grumpy Green Cam with headline Hand-decorated by Grandma">
-<figcaption><b>Square image, 1080×1080 (feeds).</b> "Hand-decorated by Grandma" with a gold "Every order helps Grandma this Christmas" banner, the both-cams photo, a red "Both cams $49.95 · Free shipping" label, and "Not real cameras. Nothing records. The red lights just blink. $29.95 each."</figcaption></figure>
-<figure><img src="ad2-duo-1080x1920.jpg" alt="Vertical ad: both cams with headline Hand-decorated by Grandma">
-<figcaption><b>Vertical image, 1080×1920 (Stories).</b> Same as the square version, stacked vertically.</figcaption></figure>
+<h3><span class="tag old">Before</span> Original ads</h3>
+<div class="grid g3">
+<figure><img src="ad1-always-1080x1080.jpg" alt="Original ad 1 square" loading="lazy"><figcaption>Ad 1 "always watching", 1080×1080</figcaption></figure>
+<figure><img src="ad1-always-1080x1920.jpg" alt="Original ad 1 vertical" loading="lazy"><figcaption>Ad 1, 1080×1920</figcaption></figure>
+<figure><img src="ad2-duo-1080x1080.jpg" alt="Original ad 2 square" loading="lazy"><figcaption>Ad 2 "both cams", 1080×1080</figcaption></figure>
+<figure><img src="ad2-duo-1080x1920.jpg" alt="Original ad 2 vertical" loading="lazy"><figcaption>Ad 2, 1080×1920</figcaption></figure>
 </div>
-<p>Video frames: <a href="ad2-frame-1.5.jpg">at 1.5s</a> · <a href="ad2-frame-5.jpg">at 5s</a> · <a href="ad2-frame-8.jpg">at 8s</a></p>
 
-<h2>Landing pages</h2>
-<table>
-<tr><th>Ad 1 page</th><td><a href="https://todaystrinkets.com/santacam/watching/">todaystrinkets.com/santacam/watching/</a>: headline "Santa's always watching. Best behavior, all year long.", bold "It is not a real camera.", price $29.95 with buy button, "Where families put theirs" section, a playful "North Pole Report" screen, product choices (Santa Cam, Both Cams, Green Cam), Grandma's story, FAQ, sticky buy bar on phones.</td></tr>
-<tr><th>Ad 2 page</th><td><a href="https://todaystrinkets.com/santacam/grandma/">todaystrinkets.com/santacam/grandma/</a>: headline "Hand-decorated by Grandma." with gold badge "Every order helps Grandma this Christmas", both-cams photo, $49.95 "Get Both Cams" button first, then Grandma's story, product choices, FAQ.</td></tr>
-<tr><th>Main page</th><td><a href="https://todaystrinkets.com/santacam/">todaystrinkets.com/santacam/</a></td></tr>
+<h3><span class="tag new">After</span> Concept 1, Christmas Magic: "A Little Christmas Magic, Made by Grandma"</h3>
+<div class="grid g3">
+<figure><img src="v2/c1-magic-1080x1080.jpg" alt="Concept 1 square" loading="lazy"><figcaption>1080×1080 (feed)</figcaption></figure>
+<figure><img src="v2/c1-magic-1080x1350.jpg" alt="Concept 1 portrait" loading="lazy"><figcaption>1080×1350 (feed, best on phones)</figcaption></figure>
+<figure><img src="v2/c1-magic-1080x1920.jpg" alt="Concept 1 vertical" loading="lazy"><figcaption>1080×1920 (Stories / Reels)</figcaption></figure>
+<figure><video src="v2/c1-video-1080x1920.mp4" controls muted playsinline preload="metadata"></video><figcaption>Video, about 11s, 1080×1920: blinking light, then the message, then the product chooser</figcaption></figure>
+</div>
+
+<h3><span class="tag new">After</span> Concept 2, Grandma's Story: "From Grandma's Hands to Your Family's Home"</h3>
+<div class="grid g3">
+<figure><img src="v2/c2-story-1080x1080.jpg" alt="Concept 2 square" loading="lazy"><figcaption>1080×1080</figcaption></figure>
+<figure><img src="v2/c2-story-1080x1350.jpg" alt="Concept 2 portrait" loading="lazy"><figcaption>1080×1350</figcaption></figure>
+<figure><img src="v2/c2-story-1080x1920.jpg" alt="Concept 2 vertical" loading="lazy"><figcaption>1080×1920</figcaption></figure>
+<figure><img src="v2/c2-story-ALT-1080x1350.jpg" alt="Concept 2 alternate headline" loading="lazy"><figcaption>A/B headline version, "She started decorating these for her grandkids" (use only if accurate)</figcaption></figure>
+<figure><video src="v2/c2-video-1080x1920.mp4" controls muted playsinline preload="metadata"></video><figcaption>Video, 10.4s, 1080×1920</figcaption></figure>
+</div>
+
+<h3>End card (shared, also used to close the Concept 3 video)</h3>
+<div class="grid g3">
+<figure><img src="v2/c3-endcard-1080x1350.jpg" alt="End card portrait" loading="lazy"><figcaption>1080×1350</figcaption></figure>
+<figure><img src="v2/c3-endcard-1080x1920.jpg" alt="End card vertical" loading="lazy"><figcaption>1080×1920</figcaption></figure>
+</div>
+</section>
+
+<section id="copy">
+<h2>Ad copy</h2>
+<p class="lead">The "A" copy is what's loaded in the Ads Manager drafts now. Meta's AI text rewriting and its automatic creative "enhancements" are off, so Meta shows exactly this wording.</p>
+
+<h3>Concept 1, Christmas Magic → todaystrinkets.com/santacam/watching/</h3>
+<table class="copy">
+<tr><th>Field</th><th>A (in draft now)</th><th>B (test variant)</th></tr>
+<tr><td>Primary text</td><td>Bring a little North Pole magic home this Christmas. 🎄<br><br>The Santa Cam is a little "North Pole camera" with a blinking red light, hand-decorated by Grandma in Sarasota, Florida. Set it by the tree or on the mantel and watch the kids' faces when they spot it.<br><br>It's a novelty decoration: no camera, no recording, no Wi-Fi.<br><br>Starting at $29.95 with FREE shipping. Every order supports Grandma's handmade work.</td><td>Set it by the tree. Wait for the kids to spot the blinking red light. 🎅<br><br>Each Santa Cam is hand-decorated by Grandma in Sarasota, Florida. Pick Santa Cam, Grumpy Green Cam, or get both and save $9.95.<br><br>A novelty decoration: no camera, no recording, no Wi-Fi. Starting at $29.95, FREE shipping.</td></tr>
+<tr><td>Short version</td><td colspan="2">A little North Pole magic, hand-decorated by Grandma. Blinking red light; no camera, no recording. From $29.95, free shipping.</td></tr>
+<tr><td>Headline</td><td>A Little Christmas Magic, Made by Grandma</td><td>Bring the North Pole Home This Christmas</td></tr>
+<tr><td>Description</td><td>Starting at $29.95 · FREE shipping</td><td>Hand-decorated · FREE US shipping</td></tr>
+<tr><td>Button</td><td colspan="2">Shop now</td></tr>
 </table>
+
+<h3>Concept 2, Grandma's Story → todaystrinkets.com/santacam/grandma/</h3>
+<table class="copy">
+<tr><th>Field</th><th>A (in draft now)</th><th>B (test variant)</th></tr>
+<tr><td>Primary text</td><td>My mom started decorating these Santa Cams for her grandkids, my kids. Now she's making them for other families, one at a time, at home in Sarasota, Florida.<br><br>She lives on a fixed income, and every order gives her a little extra this Christmas. Each one is hand-decorated, so no two are exactly alike.<br><br>Santa Cam or Grumpy Green Cam, starting at $29.95 with FREE shipping. (A novelty decoration: no camera, no recording.)<br><br>- Shawn</td><td>Every Santa Cam is hand-decorated by my mom at home in Sarasota. No factory, no two exactly alike.<br><br>Every order gives her a little extra income this Christmas, and puts a little magic on your mantel.<br><br>From $29.95, FREE shipping. Get both and save $9.95. (Novelty decoration: no camera, no recording.)<br><br>- Shawn</td></tr>
+<tr><td>Short version</td><td colspan="2">My mom hand-decorates every Santa Cam at home in Sarasota, and every order gives her a little extra this Christmas. From $29.95, free shipping. - Shawn</td></tr>
+<tr><td>Headline</td><td>From Grandma's Hands to Your Family's Home</td><td>She Started Making Them for Her Grandkids. Now She's Making Them for Yours.</td></tr>
+<tr><td>Description</td><td>Hand-decorated in Sarasota, FL · FREE shipping</td><td>Starting at $29.95 · FREE shipping</td></tr>
+<tr><td>Button</td><td colspan="2">Shop now</td></tr>
+</table>
+<div class="note"><b>Confirm before launch:</b> Concept 2 says your mom started making these for her grandkids and lives on a fixed income. If any of that isn't exactly right, tell me and I'll change the wording. I won't publish facts about her that you haven't confirmed.</div>
+
+<h3>Concept 3, Behind the scenes (after real footage exists)</h3>
+<table class="copy">
+<tr><th>Field</th><th>Copy</th></tr>
+<tr><td>Primary text</td><td>This is my mom, making Santa Cams at home in Sarasota. She decorates every one by hand, and every order gives her a little extra this Christmas. Santa Cam or Grumpy Green Cam from $29.95, FREE shipping. (Novelty decoration: no camera, no recording.) - Shawn</td></tr>
+<tr><td>Short version</td><td>Real footage of Grandma making Santa Cams. From $29.95, free shipping.</td></tr>
+<tr><td>Headline A / B</td><td>Made by Grandma, One at a Time / Watch Grandma Make Your Santa Cam</td></tr>
+<tr><td>Description</td><td>Hand-decorated in Sarasota, FL · FREE shipping</td></tr>
+<tr><td>Button</td><td>Shop now</td></tr>
+</table>
+</section>
+
+<section id="c3">
+<h2>Concept 3: real iPhone footage of Grandma</h2>
+<p class="lead">This ad only works if it's real, so it waits until we have real footage. Film it on an iPhone in about 20 minutes, send me the clips, and I'll cut a 15 to 25 second vertical video with captions, using the end card above as the close. Get your mom's OK to appear in an ad first. Only show the kids if you're comfortable with that; hands or backs of heads work just as well.</p>
+<h3>Storyboard (about 20 seconds)</h3>
+<table>
+<tr><th>Time</th><th>What we see</th><th>On-screen text</th></tr>
+<tr><td>0–3s</td><td>Close-up: Grandma's hands set a finished Santa Cam on the table and switch it on. Red light blinks.</td><td>My mom makes these by hand.</td></tr>
+<tr><td>3–7s</td><td>Close-up of decorating: brush, glitter, trim, or the Santa label going on.</td><td>One at a time, at home in Sarasota.</td></tr>
+<tr><td>7–11s</td><td>Medium shot: Grandma at her table with a few finished cams. Face optional, with her permission.</td><td>Every one's a little different.</td></tr>
+<tr><td>11–15s</td><td>The cam on a tree or mantel at home, light blinking. Optional: a kid noticing it, from behind.</td><td>A little North Pole magic.</td></tr>
+<tr><td>15–19s</td><td>Santa Cam and Grumpy Green Cam side by side.</td><td>From $29.95 · FREE shipping<br>No camera, no recording</td></tr>
+<tr><td>19–22s</td><td>End card (already made).</td><td>todaystrinkets.com/santacam</td></tr>
+</table>
+<h3>Shot list for the iPhone</h3>
+<div class="box"><ol>
+<li>Hold the phone vertical. Camera settings: 4K at 30 fps. Wipe the lens first.</li>
+<li>Film by a window in daylight with the overhead lights off. Lock focus and exposure by pressing and holding on the subject.</li>
+<li>Record 5 to 10 seconds per shot and hold the phone still, propped on something if you can. Take 2 or 3 tries of each.</li>
+<li>Shots to get:<ol type="a">
+<li>Hands switching a cam on (light blinking).</li>
+<li>Decorating close-up.</li>
+<li>Grandma at the table with several cams.</li>
+<li>A cam on the tree.</li>
+<li>A cam on the mantel.</li>
+<li>Both cams side by side.</li>
+<li>Optional: your mom saying one sentence in her own words, like why she likes making them.</li>
+</ol></li>
+<li>Don't add music. I'll add licensed music when I edit.</li>
+<li>Send the originals (AirDrop to your Mac, or drop them in a shared folder). Don't send screen recordings.</li>
+</ol></div>
+</section>
+
+<section id="pages">
+<h2>Landing pages before and after</h2>
+<p class="lead">Each ad sends people to a page that matches it. Within about 3 seconds a visitor sees what the product is, who makes it, why it matters, the price, and how to buy, with buy buttons in the first screen.</p>
+<div class="box"><b>What changed</b><ul>
+<li>New headline on each page that matches its ad. The "Santa's always watching" lead is gone.</li>
+<li>A product chooser right in the first screen: Santa $29.95, Green $29.95, Both $49.95. The bundle reads "you save $9.95" but isn't what the page leads with.</li>
+<li>A plain "What the Santa Cam is" box: novelty decoration; no camera, no recording, no audio, no Wi-Fi.</li>
+<li>Grandma's story, signed by Shawn, with an empty slot ready for a real photo of her and behind-the-scenes pictures. Nothing shows until you supply a real photo.</li>
+<li>A trust section:<ul>
+<li>free US shipping</li>
+<li>a recommended order-by date of Dec 16 (not a guarantee)</li>
+<li>secure Stripe checkout</li>
+<li>card statement name TODAYSTRINKETS.COM</li>
+<li>support email</li>
+<li>"Sold by Today's Trinkets, Sarasota, Florida"</li>
+</ul></li>
+<li>No fake reviews, ratings, or "only 3 left." The reviews section stays hidden until real reviews are added.</li>
+<li>Thank-you page fixed: it used to show "O.E. Alloys" as the card statement name; it now shows TODAYSTRINKETS.COM.</li>
+<li>On phones: a sticky "Starting at $29.95 · Choose yours" bar and a smaller cookie banner.</li>
+</ul></div>
+
+<h3>First screen on a phone (after)</h3>
+<div class="phones">
+<figure><img src="shots/after-magic-phone-fold.jpg" alt="Magic page phone first screen"><figcaption>/santacam/watching/ (Concept 1)</figcaption></figure>
+<figure><img src="shots/after-story-phone-fold.jpg" alt="Story page phone first screen"><figcaption>/santacam/grandma/ (Concept 2)</figcaption></figure>
+</div>
+<h3>First screen on desktop (after)</h3>
+<div class="grid g2">
+<figure><img src="shots/after-magic-desktop-fold.jpg" alt="Magic page desktop first screen" loading="lazy"><figcaption>Concept 1 page</figcaption></figure>
+<figure><img src="shots/after-story-desktop-fold.jpg" alt="Story page desktop first screen" loading="lazy"><figcaption>Concept 2 page</figcaption></figure>
+</div>
+
+<h3>Full page on a phone, before and after (scroll inside each)</h3>
+<div class="phones">
+<figure><div class="scroll"><img src="shots/before-watching-phone.jpg" alt="Before watching page phone" loading="lazy"></div><figcaption><span class="tag old">Before</span>/watching/</figcaption></figure>
+<figure><div class="scroll"><img src="shots/after-magic-phone.jpg" alt="After magic page phone" loading="lazy"></div><figcaption><span class="tag new">After</span>/watching/ (Concept 1)</figcaption></figure>
+<figure><div class="scroll"><img src="shots/before-grandma-phone.jpg" alt="Before grandma page phone" loading="lazy"></div><figcaption><span class="tag old">Before</span>/grandma/</figcaption></figure>
+<figure><div class="scroll"><img src="shots/after-story-phone.jpg" alt="After story page phone" loading="lazy"></div><figcaption><span class="tag new">After</span>/grandma/ (Concept 2)</figcaption></figure>
+</div>
+<h3>Full page on desktop, before and after</h3>
+<div class="compare">
+<figure><div class="scroll"><img src="shots/before-watching-desktop.jpg" alt="Before desktop" loading="lazy"></div><figcaption><span class="tag old">Before</span>/watching/</figcaption></figure>
+<figure><div class="scroll"><img src="shots/after-magic-desktop.jpg" alt="After desktop" loading="lazy"></div><figcaption><span class="tag new">After</span>/watching/</figcaption></figure>
+<figure><div class="scroll"><img src="shots/before-grandma-desktop.jpg" alt="Before grandma desktop" loading="lazy"></div><figcaption><span class="tag old">Before</span>/grandma/</figcaption></figure>
+<figure><div class="scroll"><img src="shots/after-story-desktop.jpg" alt="After story desktop" loading="lazy"></div><figcaption><span class="tag new">After</span>/grandma/</figcaption></figure>
+</div>
+<p>Live pages: <a href="https://todaystrinkets.com/santacam/">/santacam/</a> · <a href="https://todaystrinkets.com/santacam/watching/">/santacam/watching/</a> · <a href="https://todaystrinkets.com/santacam/grandma/">/santacam/grandma/</a>. A backup of the old pages and old ads was saved before any change.</p>
+</section>
+
+<section id="tracking">
+<h2>Tracking audit</h2>
+<table>
+<tr><th>Item</th><th>Status</th><th>Details</th></tr>
+<tr><td>Meta Pixel (1097747813259358)</td><td class="ok">Working</td><td>Loads only after the visitor accepts cookies. Tested events: PageView, ViewContent, AddToCart and InitiateCheckout on the buy click, and Purchase on the thank-you page with the correct dollar value.</td></tr>
+<tr><td>No double Purchase on reload</td><td class="ok">Working</td><td>The thank-you page sends Purchase once per order, even if the visitor reloads it.</td></tr>
+<tr><td>Cookie consent</td><td class="ok">Working</td><td>If the visitor declines, no pixel loads, and the order is tagged "no consent" so the server doesn't send it to Meta either.</td></tr>
+<tr><td>UTM tags</td><td class="ok">Working</td><td>Ad 1 uses utm_content=always and Ad 2 uses utm_content=grandma. The tags pass through to the Stripe order.</td></tr>
+<tr><td>Server-side purchases (Conversions API)</td><td class="warn">Built, not on</td><td>The WordPress plugin is live. It checks each Stripe message's signature, sends only paid Santa Cam orders, and hashes customer details before sending. It needs the Meta access token pasted in.</td></tr>
+<tr><td>Stripe webhook</td><td class="warn">Built, needs secret</td><td>Endpoint "santa-cam-purchases" is set up in Stripe for checkout.session.completed. Unsigned test calls are correctly rejected. It needs the signing secret pasted in.</td></tr>
+<tr><td>Deduplication</td><td class="ok">Set up</td><td>Browser and server both use the Stripe order ID as the event ID, so Meta counts each sale once. Confirm in Events Manager after the first order.</td></tr>
+<tr><td>Google Analytics 4</td><td class="warn">Not set</td><td>No GA4 ID. Optional; Meta tracking doesn't need it.</td></tr>
+</table>
+<div class="note"><b>Shawn, 5-minute task.</b> I can't paste secret keys for you.
+<ol>
+<li>In Stripe, go to Workbench → Webhooks → santa-cam-purchases and click "Reveal" on the signing secret.</li>
+<li>In Meta Events Manager, select the Today's Trinkets Pixel, then Settings → Conversions API → "Generate access token".</li>
+<li>Paste both into WordPress → Settings → Santa Cam tracking, then Save.</li>
+</ol>
+I'll then send a test event and confirm Meta receives it.</div>
+</section>
+
+<section id="checkout">
+<h2>Checkout tests</h2>
+<table>
+<tr><th>Test</th><th>Result</th><th>Notes</th></tr>
+<tr><td>All 7 buy buttons on the 3 pages</td><td class="ok">Pass</td><td>Each one opens the right Stripe checkout: Santa, Green, or Both.</td></tr>
+<tr><td>Stripe accepts our tracking reference</td><td class="ok">Pass</td><td>All three checkouts load ("Pay Santa Cams") with the tracking ID attached.</td></tr>
+<tr><td>Thank-you page</td><td class="ok">Pass</td><td>Correct product, amount, statement name, and support email (tested with a fake test order ID).</td></tr>
+<tr><td>Server purchase handler</td><td class="ok">Pass (simulated)</td><td>A 2-pack order came out as $99.90. A bad signature was rejected, and non-Santa Cam payment links were ignored.</td></tr>
+<tr><td>Real end-to-end order</td><td class="warn">Not run</td><td>No live charge without your OK. Suggest: once the keys are pasted, you buy one Santa Cam and refund it in Stripe. That tests the whole chain, Stripe → WordPress → Meta.</td></tr>
+<tr><td>Broken images / layout</td><td class="ok">Pass</td><td>No broken images, and nothing overflows sideways on a phone.</td></tr>
+</table>
+</section>
+
+<section id="launch">
+<h2>Launch plan</h2>
+<div class="box"><ul>
+<li><b>Campaign:</b> "Santa Cam | Sales | Dec", a sales campaign optimized for purchases. Draft only.</li>
+<li><b>Budget:</b> $25/day for the whole campaign, ending Dec 16: about $275 total. No increase without your approval.</li>
+<li><b>Audience:</b> US, ages 18+. Meta finds buyers; no narrow interest targeting.</li>
+<li><b>Ads:</b> Ad 1 (Christmas Magic) and Ad 2 (Grandma's Story), each with its 1080×1080 and 1080×1350 images and its vertical video. Meta picks the best size for each placement.</li>
+<li><b>First 3–4 days:</b> leave it alone so Meta can learn. Then compare cost per purchase by ad and shift budget toward the winner.</li>
+<li><b>Concept 3:</b> add it as a third ad as soon as real footage is edited. It will probably be the strongest, because it's real.</li>
+<li><b>A/B copy:</b> once one ad clearly wins, swap in its "B" headline to test.</li>
+<li><b>Stop date:</b> Dec 16, the recommended order-by date. Change it once your shipping cutoff is confirmed.</li>
+</ul></div>
+<div class="note"><b>To launch:</b> tell me "go". I'll publish the campaign and confirm here. Nothing publishes before that.</div>
+</section>
+
+<section id="questions">
+<h2>Open questions for Shawn</h2>
+<p class="lead">One list, so you can answer everything in one message. Items 1–4 are needed before launch.</p>
+<ol class="q">
+<li><b>Approve the ads and budget:</b> say "go" for $25/day through Dec 16 (about $275).</li>
+<li><b>Paste the 2 keys</b> (Stripe signing secret and Meta CAPI token). Steps are under Tracking.</li>
+<li><b>Confirm Grandma facts:</b> she started making them for her grandkids; she's on a fixed income; she works from home in Sarasota. Are these all accurate? What's her first name, and may we use it?</li>
+<li><b>Christmas cutoff:</b> which carrier, how many days to ship, and the real last order date for Christmas delivery? The site says "Dec 16 recommended", not a guarantee.</li>
+<li><b>Product details:</b> size (inches), battery type and whether batteries are included, whether there's an on/off switch, and whether the light blinks steadily or randomly.</li>
+<li><b>Return policy:</b> how many days, and who pays return shipping?</li>
+<li><b>Alaska and Hawaii:</b> ship there free, or limit to the lower 48? Stripe currently allows all US addresses.</li>
+<li><b>Photos:</b> a real photo of your mom (with her OK) for the page and Concept 3. Also, is the Grumpy Green Cam photo of the real product?</li>
+<li><b>Support phone:</b> show a phone number on the page, or email only?</li>
+<li><b>Cookie banner:</b> keep it as is (tracking only after "Accept"), or track every visitor? Keeping it is the safer choice.</li>
+<li><b>Real test order:</b> OK to buy one Santa Cam and refund it, to test the full chain?</li>
+<li><b>Cleanup:</b> 4 old duplicate Santa Cam products are still in Stripe. Archive them?</li>
+</ol>
+</section>
+
 </main>
 </body>
 </html>
