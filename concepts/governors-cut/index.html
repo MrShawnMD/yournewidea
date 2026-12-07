@@ -19,11 +19,10 @@ a{color:#161616}a:hover{color:#5C5C5C}
 .lab{font:500 11px/1 Jost,sans-serif;letter-spacing:.26em;text-transform:uppercase}
 .txt{margin:0;font:300 19px/1.7 Jost,sans-serif;color:#3D3D3D}
 .pill{display:inline-flex;align-items:center;justify-content:space-between;gap:28px;min-height:46px;box-sizing:border-box;padding:0 22px;border:1px solid currentColor;text-decoration:none;font:500 11px/1 Jost,sans-serif;letter-spacing:.24em;text-transform:uppercase;background:none;cursor:pointer;white-space:nowrap}
-.root{timeline-scope:--c2,--c3}
-.pg{position:sticky;top:0;height:min(100vh,1000px);overflow:hidden}
+.pg{position:relative;height:min(100vh,1000px);overflow:hidden}
 .pgi{position:relative;width:100%;height:100%;overflow:hidden}
 .frame{position:relative;overflow:hidden}
-.pimg{position:absolute;left:0;top:-5%;width:100%;height:110%;object-fit:cover;display:block}
+.pimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.55) 100%)}
 .full{height:min(100vh,1000px)}
 .full .t{position:absolute;left:72px;bottom:76px;right:72px;color:#FFFFFF;text-shadow:0 2px 28px rgba(0,0,0,.35)}
@@ -36,20 +35,13 @@ a{color:#161616}a:hover{color:#5C5C5C}
 .am li{font:300 17px/1.45 Jost,sans-serif;color:#3D3D3D}
 .row{display:flex;justify-content:space-between;gap:20px;padding:20px 0;border-bottom:1px solid #E2E2E2;font:300 17px/1.4 Jost,sans-serif;color:#3D3D3D}
 .row b{font-family:'Bodoni Moda',Didot,serif;font-weight:400;font-size:24px;color:#161616}
-.hero-img{animation:kb 9s cubic-bezier(.22,1,.36,1) both}
+.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 72px 24px;scrollbar-width:thin}
+.gal img{height:560px;width:auto;aspect-ratio:4/3;object-fit:cover;flex:none;scroll-snap-align:start;display:block}
+.hero-img{animation:kb 10s cubic-bezier(.22,1,.36,1) both}
 @keyframes kb{from{transform:scale(1.08)}to{transform:scale(1)}}
-@keyframes recede{to{transform:scale(.97);filter:brightness(.55)}}
-@keyframes fadeaway{to{opacity:0;filter:blur(8px)}}
-@keyframes clipin{from{clip-path:inset(10% 4% 0 4%)}to{clip-path:inset(0 0 0 0)}}
-@keyframes par{from{transform:translateY(-4%)}to{transform:translateY(4%)}}
-@keyframes fu{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+@keyframes settle{from{transform:scale(1.1)}to{transform:scale(1)}}
 @supports (animation-timeline: view()){@media (max-height:1600px) and (prefers-reduced-motion:no-preference){
-#p2{view-timeline-name:--c2}#s-arrival{view-timeline-name:--c3}
-#p1 .pgi{animation:recede linear both;animation-timeline:--c2;animation-range:entry 0% entry 100%}
-#p2 .pgi{animation:fadeaway linear both;animation-timeline:--c3;animation-range:entry 0% entry 80%}
-.frame{animation:clipin linear both;animation-timeline:view();animation-range:entry 0% cover 40%}
-.pimg{animation:par linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
-.fu{animation:fu linear both;animation-timeline:view();animation-range:entry 5% cover 28%}
+.pimg{animation:settle linear both;animation-timeline:view();animation-range:entry 0% cover 55%}
 }}
 @media (prefers-reduced-motion: reduce){.hero-img{animation:none}}
 input,select,textarea{font:300 17px Jost,sans-serif;color:#FFFFFF;background:transparent;border:0;border-bottom:1px solid #5C5C5C;padding:12px 0;width:100%;box-sizing:border-box;outline:none}
@@ -86,6 +78,11 @@ section[style*="padding:0 72px 160px"] > div,.duo{grid-template-columns:1fr!impo
 .duo > div{margin-top:0!important}.duo .frame{height:380px!important}
 .pierwrap{display:none}
 #secnav{display:none!important}
+#p1 [style*="padding:0 72px 72px"]{padding:0 24px 40px!important}
+#p1 [style*="padding:0 72px 72px"] > div:last-child{align-items:flex-start!important}
+.gal{padding:0 24px 16px!important}.gal img{height:300px!important}
+#gallery h2{font-size:52px!important}
+#gallery > div:first-child{padding:0 24px!important}
 form{grid-template-columns:1fr!important}form > *{grid-column:auto!important}
 #inquire img{width:96px!important;height:120px!important}
 }
@@ -94,27 +91,25 @@ form{grid-template-columns:1fr!important}form > *{grid-column:auto!important}
 <body>
 <div class="root" style="font-family:Jost,sans-serif;color:#161616;background:#FFFFFF">
 
-<nav id="secnav" aria-label="Sections" style="position:fixed;right:32px;top:50%;transform:translateY(-50%);z-index:50;mix-blend-mode:difference;display:flex;flex-direction:column;align-items:flex-end;gap:16px">
-<a href="#s-arrival" class="lab navlink" style="color:#FFFFFF;text-decoration:none;display:flex;gap:14px;align-items:center;opacity:0;transition:opacity .8s ease"><span class="nm" style="opacity:0;transition:opacity .8s ease">The Arrival</span><span style="display:block;width:22px;height:1px;background:#FFFFFF"></span></a><a href="#s-inside" class="lab navlink" style="color:#FFFFFF;text-decoration:none;display:flex;gap:14px;align-items:center;opacity:0;transition:opacity .8s ease"><span class="nm" style="opacity:0;transition:opacity .8s ease">Interiors</span><span style="display:block;width:22px;height:1px;background:#FFFFFF"></span></a><a href="#s-retreat" class="lab navlink" style="color:#FFFFFF;text-decoration:none;display:flex;gap:14px;align-items:center;opacity:0;transition:opacity .8s ease"><span class="nm" style="opacity:0;transition:opacity .8s ease">The Retreat</span><span style="display:block;width:22px;height:1px;background:#FFFFFF"></span></a><a href="#s-outdoors" class="lab navlink" style="color:#FFFFFF;text-decoration:none;display:flex;gap:14px;align-items:center;opacity:0;transition:opacity .8s ease"><span class="nm" style="opacity:0;transition:opacity .8s ease">Outdoors</span><span style="display:block;width:22px;height:1px;background:#FFFFFF"></span></a><a href="#s-amenities" class="lab navlink" style="color:#FFFFFF;text-decoration:none;display:flex;gap:14px;align-items:center;opacity:0;transition:opacity .8s ease"><span class="nm" style="opacity:0;transition:opacity .8s ease">Amenities</span><span style="display:block;width:22px;height:1px;background:#FFFFFF"></span></a><a href="#s-water" class="lab navlink" style="color:#FFFFFF;text-decoration:none;display:flex;gap:14px;align-items:center;opacity:0;transition:opacity .8s ease"><span class="nm" style="opacity:0;transition:opacity .8s ease">The Water</span><span style="display:block;width:22px;height:1px;background:#FFFFFF"></span></a>
-</nav>
 
 <div>
 <section id="p1" class="pg" style="z-index:1">
 <div class="pgi" style="background:#161616">
 <img class="hero-img" src="img/o-pierpool.jpg" alt="Pool and lighted pier on the Manatee River at sunset" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
-<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.4) 0%,rgba(0,0,0,.12) 30%,rgba(0,0,0,.12) 62%,rgba(0,0,0,.42) 100%)"></div>
+<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 52%,rgba(0,0,0,.6) 100%)"></div>
 <div style="position:absolute;top:0;left:0;right:0;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:30px 48px;color:#FFFFFF">
 <button id="menubtn" class="pill" style="border:0;padding:0;color:#FFFFFF;gap:14px" aria-label="Open menu"><svg width="22" height="10" viewBox="0 0 22 10" aria-hidden="true"><path d="M0 1h22M0 9h22" stroke="currentColor" stroke-width="1.2"/></svg>Menu</button>
 <a href="#inquire" class="pill" style="color:#FFFFFF;width:180px">Inquire <span>+</span></a>
 </div>
-<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 40px;color:#FFFFFF;text-shadow:0 2px 34px rgba(0,0,0,.45),0 1px 3px rgba(0,0,0,.3)">
-<h1 class="sr" style="margin:0;font-size:132px;line-height:.9;letter-spacing:-.02em">Governors Cut</h1>
-<p class="it" style="margin:24px 0 0;font-size:34px;line-height:1.2">A Quiet Landmark on the Manatee River</p>
-<div style="width:64px;height:1px;background:#FFFFFF;margin:34px 0 26px;opacity:.8"></div>
-<p class="lab" style="margin:0;letter-spacing:.34em">6118 Riverview Boulevard · Bradenton, Florida</p>
-<div style="display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:28px;margin-top:56px">
-<span class="sr" style="font-size:28px">$6,299,000</span>
-<a href="https://www.youtube.com/watch?v=CWXLUyv1j4Q" target="_blank" rel="noopener" data-video="yt" class="pill" style="color:#FFFFFF;width:210px;text-shadow:none">Watch the film <span>▶</span></a>
+<div style="position:absolute;left:0;right:0;bottom:0;padding:0 72px 72px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:32px;color:#FFFFFF;text-shadow:0 2px 24px rgba(0,0,0,.35)">
+<div>
+<h1 class="sr" style="margin:0;font-size:104px;line-height:.9;letter-spacing:-.02em">Governors Cut</h1>
+<p class="it" style="margin:18px 0 0;font-size:28px;line-height:1.2">A Quiet Landmark on the Manatee River</p>
+<p class="lab" style="margin:22px 0 0;letter-spacing:.3em">6118 Riverview Boulevard · Bradenton, Florida</p>
+</div>
+<div style="display:flex;flex-direction:column;align-items:flex-end;gap:18px">
+<span class="sr" style="font-size:30px">$6,299,000</span>
+<a href="https://www.youtube.com/watch?v=CWXLUyv1j4Q" target="_blank" rel="noopener" data-video="yt" class="pill" style="color:#FFFFFF;width:210px;text-shadow:none;background:rgba(0,0,0,.18)">Watch the film <span>▶</span></a>
 </div>
 </div>
 </div>
@@ -137,12 +132,12 @@ form{grid-template-columns:1fr!important}form > *{grid-column:auto!important}
 <div style="position:relative;z-index:3;background:#FFFFFF">
 
 <section id="s-arrival" data-chap="0" class="frame full"><img class="pimg" src="img/v-drive.jpg" alt="Circular brick drive beneath the oaks, leading to the columned rotunda at dusk"><div class="shade"></div>
-<div class="t fu"><p class="lab" style="margin:0 0 20px">01 — The Arrival</p><h2 class="sr" style="margin:0;font-size:96px;line-height:.92;letter-spacing:-.02em">Beneath the oaks</h2><p class="it" style="margin:18px 0 0;font-size:26px">A circular drive, and a rotunda of white columns.</p></div>
+<div class="t"><p class="lab" style="margin:0 0 20px">01 — The Arrival</p><h2 class="sr" style="margin:0;font-size:96px;line-height:.92;letter-spacing:-.02em">Beneath the oaks</h2><p class="it" style="margin:18px 0 0;font-size:26px">A circular drive, and a rotunda of white columns.</p></div>
 </section>
 
 <section class="split">
 <div class="frame"><img class="pimg" src="img/v-rotunda.jpg" alt="The columned rotunda entry at dusk"></div>
-<div class="t fu">
+<div class="t">
 <p class="lab" style="margin:0;color:#5C5C5C">The Entry</p>
 <h2 class="sr" style="margin:0;font-size:60px;line-height:1;letter-spacing:-.015em">Two stories of arched glass</h2>
 <p class="txt">Corinthian columns ring the rotunda, and through its glass the river is already in view. Guests arrive to their own parking court; the garage keeps quietly to one side.</p>
@@ -152,7 +147,7 @@ form{grid-template-columns:1fr!important}form > *{grid-column:auto!important}
 
 <section id="s-inside" data-chap="1" class="split" style="flex-direction:row-reverse">
 <div class="frame"><img class="pimg" src="img/v-stair.jpg" alt="Curved staircase rising from the marble foyer"></div>
-<div class="t fu">
+<div class="t">
 <p class="lab" style="margin:0;color:#5C5C5C">02 — The Foyer</p>
 <h2 class="sr" style="margin:0;font-size:60px;line-height:1;letter-spacing:-.015em">A staircase that curves into light</h2>
 <p class="txt">Eighteen-inch marble underfoot, crystal overhead, and a curved stair rising to a gallery, a study and a mezzanine loft above.</p>
@@ -161,12 +156,12 @@ form{grid-template-columns:1fr!important}form > *{grid-column:auto!important}
 </section>
 
 <section class="frame full"><img class="pimg" src="img/v-greatroom.jpg" alt="The Great Room facing three arched windows at sunset"><div class="shade"></div>
-<div class="t fu"><p class="lab" style="margin:0 0 20px">03 — The Great Room</p><h2 class="sr" style="margin:0;font-size:96px;line-height:.92;letter-spacing:-.02em">Nineteen hundred feet of sunset</h2><p class="it" style="margin:18px 0 0;font-size:26px">Arched windows, French doors, and the river beyond.</p></div>
+<div class="t"><p class="lab" style="margin:0 0 20px">03 — The Great Room</p><h2 class="sr" style="margin:0;font-size:96px;line-height:.92;letter-spacing:-.02em">Nineteen hundred feet of sunset</h2><p class="it" style="margin:18px 0 0;font-size:26px">Arched windows, French doors, and the river beyond.</p></div>
 </section>
 
 <section class="split">
 <div class="frame"><img class="pimg" src="img/v-bar.jpg" alt="Wet bar beneath crystal pendants and an arched window"></div>
-<div class="t fu">
+<div class="t">
 <p class="lab" style="margin:0;color:#5C5C5C">04 — Entertaining</p>
 <h2 class="sr" style="margin:0;font-size:60px;line-height:1;letter-spacing:-.015em">Made for long evenings</h2>
 <p class="txt">A wet bar and wine refrigerator anchor the gathering rooms. Out of sight, a chef's kitchen and a butler's kitchen keep the evening running.</p>
@@ -175,12 +170,12 @@ form{grid-template-columns:1fr!important}form > *{grid-column:auto!important}
 </section>
 
 <section id="s-retreat" data-chap="2" class="frame full"><img class="pimg" src="img/v-bath.jpg" alt="Spa bath with clawfoot tub beneath a gilded chandelier, facing the river at dusk"><div class="shade"></div>
-<div class="t fu"><p class="lab" style="margin:0 0 20px">05 — The Owner's Retreat</p><h2 class="sr" style="margin:0;font-size:96px;line-height:.92;letter-spacing:-.02em">A bath with a view of the Gulf</h2><p class="it" style="margin:18px 0 0;font-size:26px">1,100 sq ft suite · 1,000 sq ft spa bath · on the ground floor.</p></div>
+<div class="t"><p class="lab" style="margin:0 0 20px">05 — The Owner's Retreat</p><h2 class="sr" style="margin:0;font-size:96px;line-height:.92;letter-spacing:-.02em">A bath with a view of the Gulf</h2><p class="it" style="margin:18px 0 0;font-size:26px">1,100 sq ft suite · 1,000 sq ft spa bath · on the ground floor.</p></div>
 </section>
 
 <section class="split" style="flex-direction:row-reverse">
 <div class="frame"><img class="pimg" src="img/v-hall.jpg" alt="Upstairs hall with a window onto the river at sunset"></div>
-<div class="t fu">
+<div class="t">
 <p class="lab" style="margin:0;color:#5C5C5C">06 — Upstairs</p>
 <h2 class="sr" style="margin:0;font-size:60px;line-height:1;letter-spacing:-.015em">Every suite, its own view of the water</h2>
 <p class="txt">A second luxury suite with a whirlpool spa bath, a 400 sq ft bonus room, a mezzanine loft, and two more suites — each with a private bath and a view across the river.</p>
@@ -189,12 +184,12 @@ form{grid-template-columns:1fr!important}form > *{grid-column:auto!important}
 </section>
 
 <section id="s-outdoors" data-chap="3" class="frame full"><img class="pimg" src="img/o-rear.jpg" alt="Rear of the house with covered porches and the pool at dusk"><div class="shade"></div>
-<div class="t fu"><p class="lab" style="margin:0 0 20px">07 — Outdoor Living</p><h2 class="sr" style="margin:0;font-size:96px;line-height:.92;letter-spacing:-.02em">Made for the evening air</h2><p class="it" style="margin:18px 0 0;font-size:26px">Covered porches, a heated pool and spa, and a fire pit by the water.</p></div>
+<div class="t"><p class="lab" style="margin:0 0 20px">07 — Outdoor Living</p><h2 class="sr" style="margin:0;font-size:96px;line-height:.92;letter-spacing:-.02em">Made for the evening air</h2><p class="it" style="margin:18px 0 0;font-size:26px">Covered porches, a heated pool and spa, and a fire pit by the water.</p></div>
 </section>
 
 <section class="split" style="flex-direction:row-reverse">
 <div class="frame"><img class="pimg" src="img/o-portico.jpg" alt="Dining table beneath the columned portico, facing the river and pier at sunset"></div>
-<div class="t fu">
+<div class="t">
 <p class="lab" style="margin:0;color:#5C5C5C">The Portico</p>
 <h2 class="sr" style="margin:0;font-size:60px;line-height:1;letter-spacing:-.015em">Dinner under the columns</h2>
 <p class="txt">A columned portico frames the river and the pier at sunset — a table set for six, the palms moving overhead, the pool a few steps away.</p>
@@ -204,13 +199,13 @@ form{grid-template-columns:1fr!important}form > *{grid-column:auto!important}
 
 <section style="padding:120px 72px 150px">
 <div style="max-width:1296px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px" class="duo">
-<div><div class="frame" style="height:620px"><img class="pimg" src="img/o-firepit.jpg" alt="Fire pit ringed by chairs on a circle of brick beside the pool"></div><p class="txt fu" style="margin-top:20px;font-size:16px;color:#5C5C5C">The fire pit, set on a circle of brick between the pool and the river.</p></div>
-<div style="margin-top:120px"><div class="frame" style="height:620px"><img class="pimg" src="img/o-lanai.jpg" alt="Screened porch overlooking the pool and river at sunset"></div><p class="txt fu" style="margin-top:20px;font-size:16px;color:#5C5C5C">The screened porch — the whole sunset, none of the bugs.</p></div>
+<div><div class="frame" style="height:620px"><img class="pimg" src="img/o-firepit.jpg" alt="Fire pit ringed by chairs on a circle of brick beside the pool"></div><p class="txt" style="margin-top:20px;font-size:16px;color:#5C5C5C">The fire pit, set on a circle of brick between the pool and the river.</p></div>
+<div style="margin-top:120px"><div class="frame" style="height:620px"><img class="pimg" src="img/o-lanai.jpg" alt="Screened porch overlooking the pool and river at sunset"></div><p class="txt" style="margin-top:20px;font-size:16px;color:#5C5C5C">The screened porch — the whole sunset, none of the bugs.</p></div>
 </div>
 </section>
 
 <section id="s-amenities" data-chap="4" style="padding:160px 72px 170px">
-<div class="fu" style="max-width:1296px;margin:0 auto">
+<div style="max-width:1296px;margin:0 auto">
 <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:88px">
 <div><p class="lab" style="margin:0 0 22px;color:#5C5C5C">08 — Amenities</p><h2 class="sr" style="margin:0;font-size:84px;line-height:.95;letter-spacing:-.02em">Everything,<br><span class="it">considered</span></h2></div>
 <p class="txt" style="max-width:420px">From the deep-water pier to the hurricane-ready shell, the estate is finished for the way waterfront life is actually lived.</p>
@@ -225,11 +220,11 @@ form{grid-template-columns:1fr!important}form > *{grid-column:auto!important}
 </section>
 
 <section id="s-water" data-chap="5" class="frame full"><img class="pimg" src="img/v-pool.jpg" alt="Heated pool and spa facing the channel at dusk" style="object-position:50% 60%"><div class="shade"></div>
-<div class="t fu"><p class="lab" style="margin:0 0 20px">09 — The Water</p><h2 class="sr" style="margin:0;font-size:96px;line-height:.92;letter-spacing:-.02em">A private bridge to open water</h2><p class="it" style="margin:18px 0 0;font-size:26px">Step out the back door, walk four hundred feet, and board.</p></div>
+<div class="t"><p class="lab" style="margin:0 0 20px">09 — The Water</p><h2 class="sr" style="margin:0;font-size:96px;line-height:.92;letter-spacing:-.02em">A private bridge to open water</h2><p class="it" style="margin:18px 0 0;font-size:26px">Step out the back door, walk four hundred feet, and board.</p></div>
 </section>
 
 <section class="pierwrap" style="background:#161616;color:#FFFFFF;padding:150px 72px 160px">
-<div class="fu" style="max-width:1296px;margin:0 auto">
+<div style="max-width:1296px;margin:0 auto">
 <div style="position:relative;height:250px">
 <div style="position:absolute;left:0;right:0;top:124px;height:1px;background:#FFFFFF"></div>
 <div style="position:absolute;left:0;top:94px;width:2px;height:62px;background:#FFFFFF"></div>
@@ -243,8 +238,13 @@ form{grid-template-columns:1fr!important}form > *{grid-column:auto!important}
 </div>
 </section>
 
+<section id="gallery" style="padding:150px 0 140px;background:#FFFFFF">
+<div style="max-width:1296px;margin:0 auto 56px;padding:0 72px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px"><div><p class="lab" style="margin:0 0 22px;color:#5C5C5C">The Gallery</p><h2 class="sr" style="margin:0;font-size:84px;line-height:.95;letter-spacing:-.02em">Sixteen views</h2></div><p class="lab" style="margin:0;color:#5C5C5C">Swipe or scroll →</p></div>
+<div class="gal"><img src="img/o-pierpool.jpg" alt="Governors Cut, photograph 1 of 16" loading="lazy"><img src="img/v-drive.jpg" alt="Governors Cut, photograph 2 of 16" loading="lazy"><img src="img/v-rotunda.jpg" alt="Governors Cut, photograph 3 of 16" loading="lazy"><img src="img/v-stair.jpg" alt="Governors Cut, photograph 4 of 16" loading="lazy"><img src="img/v-gallery.jpg" alt="Governors Cut, photograph 5 of 16" loading="lazy"><img src="img/v-greatroom.jpg" alt="Governors Cut, photograph 6 of 16" loading="lazy"><img src="img/v-bar.jpg" alt="Governors Cut, photograph 7 of 16" loading="lazy"><img src="img/v-bath.jpg" alt="Governors Cut, photograph 8 of 16" loading="lazy"><img src="img/v-bathwide.jpg" alt="Governors Cut, photograph 9 of 16" loading="lazy"><img src="img/v-hall.jpg" alt="Governors Cut, photograph 10 of 16" loading="lazy"><img src="img/v-study.jpg" alt="Governors Cut, photograph 11 of 16" loading="lazy"><img src="img/o-rear.jpg" alt="Governors Cut, photograph 12 of 16" loading="lazy"><img src="img/o-portico.jpg" alt="Governors Cut, photograph 13 of 16" loading="lazy"><img src="img/o-firepit.jpg" alt="Governors Cut, photograph 14 of 16" loading="lazy"><img src="img/o-lanai.jpg" alt="Governors Cut, photograph 15 of 16" loading="lazy"><img src="img/v-pool.jpg" alt="Governors Cut, photograph 16 of 16" loading="lazy"></div>
+</section>
+
 <section id="particulars" style="padding:160px 72px 150px">
-<div class="fu" style="max-width:1296px;margin:0 auto;display:flex;flex-wrap:wrap;gap:80px">
+<div style="max-width:1296px;margin:0 auto;display:flex;flex-wrap:wrap;gap:80px">
 <div style="flex:1 1 320px"><p class="lab" style="margin:0 0 22px;color:#5C5C5C">At a glance</p><h2 class="sr" style="margin:0;font-size:84px;line-height:.95;letter-spacing:-.02em">The Particulars</h2><p class="sr" style="margin:40px 0 0;font-size:48px">$6,299,000</p><a href="#inquire" class="pill" style="margin-top:32px;width:260px;background:#161616;color:#FFFFFF;border-color:#161616">Request a viewing <span>+</span></a></div>
 <div style="flex:1.6 1 520px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:56px;border-top:1px solid #E2E2E2">
 <div class="row"><span>Suites</span><b>4</b></div><div class="row"><span>Baths</span><b>5 full · 2 half</b></div>
@@ -257,7 +257,7 @@ form{grid-template-columns:1fr!important}form > *{grid-column:auto!important}
 </section>
 
 <section style="padding:0 72px 160px">
-<div class="fu" style="max-width:1296px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px">
+<div style="max-width:1296px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px">
 <a href="https://my.matterport.com/show/?m=nCJGMUMc3Ge&amp;play=1" target="_blank" rel="noopener" data-video="mp" style="text-decoration:none;display:flex;flex-direction:column;gap:18px"><img src="img/v-bathwide.jpg" alt="" style="width:100%;height:420px;object-fit:cover;display:block"><span class="lab">3D Walkthrough →</span></a>
 <a href="https://www.youtube.com/watch?v=CWXLUyv1j4Q" target="_blank" rel="noopener" data-video="yt" style="text-decoration:none;display:flex;flex-direction:column;gap:18px"><img src="img/v-greatroom.jpg" alt="" style="width:100%;height:420px;object-fit:cover;display:block"><span class="lab">The Estate Film →</span></a>
 <a href="https://www.google.com/maps/search/?api=1&amp;query=6118+Riverview+Blvd,+Bradenton,+FL+34209" target="_blank" rel="noopener" style="text-decoration:none;display:flex;flex-direction:column;gap:18px"><img src="img/v-rotunda.jpg" alt="" style="width:100%;height:420px;object-fit:cover;display:block"><span class="lab">On the Map →</span></a>
@@ -265,7 +265,7 @@ form{grid-template-columns:1fr!important}form > *{grid-column:auto!important}
 </section>
 
 <section id="inquire" style="background:#161616;color:#FFFFFF;padding:160px 72px">
-<div class="fu" style="max-width:1296px;margin:0 auto;display:flex;flex-wrap:wrap;gap:96px">
+<div style="max-width:1296px;margin:0 auto;display:flex;flex-wrap:wrap;gap:96px">
 <div style="flex:1 1 380px;display:flex;flex-direction:column;gap:24px">
 <p class="lab" style="margin:0;color:#A3A3A3">Private Viewing</p>
 <h2 class="sr" style="margin:0;font-size:72px;line-height:1;letter-spacing:-.015em">By appointment,<br><span class="it">by land or by water</span></h2>
