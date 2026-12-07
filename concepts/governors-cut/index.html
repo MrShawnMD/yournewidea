@@ -77,6 +77,8 @@ a{color:#161616}a:hover{color:#5C5C5C}
 .spec{display:flex;flex-direction:column;gap:10px;padding-left:20px;border-left:1px solid #D8D8D8}
 .spec b{font:400 34px/1 'Bodoni Moda',Didot,serif;color:#161616;letter-spacing:-.01em}
 .spec span{font:400 12px/1.3 Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#5C5C5C}
+.pin{position:relative;height:calc(min(100vh,1000px) * 2.4)}
+.pin-in{position:sticky;top:0;height:min(100vh,1000px)}
 .hero-img{animation:kb 10s cubic-bezier(.22,1,.36,1) both}
 @keyframes kb{from{transform:scale(1.08)}to{transform:scale(1)}}
 .rv .frame{transition:clip-path 1.7s cubic-bezier(.77,0,.18,1)}
@@ -134,6 +136,9 @@ label{font:500 11px/1 Jost,sans-serif;letter-spacing:.2em;text-transform:upperca
 #p1 [style*="padding:0 72px 72px"]{padding:0 24px 36px!important;gap:22px!important}
 #p1 [style*="padding:0 72px 72px"] > div:last-child{align-items:flex-start!important;flex-direction:row!important;gap:18px!important;align-items:center!important}
 #p1 [style*="padding:30px 48px"]{padding:20px 20px!important}
+#p1 .pinB{left:24px!important;right:24px!important;bottom:40px!important}
+#p1 .pinB h2{font-size:42px!important}
+#p1 .pinB .it{font-size:19px!important}
 #p2 .pgi{height:auto!important;padding:96px 24px!important}
 #p2{height:auto!important}
 #p2 .sr{font-size:34px!important}
@@ -195,15 +200,16 @@ footer{padding:36px 24px!important;font-size:12px!important}
 
 
 <div>
-<section id="p1" class="pg rv" style="z-index:1">
-<div class="pgi" style="background:#161616">
+<section id="p1" class="rv pin" style="z-index:1">
+<div class="pgi pin-in" style="background:#161616">
 <img class="hero-img" src="img/v-drive.jpg" alt="The columned rotunda and circular brick drive at dusk" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:58% 50%">
+<img class="back-img" src="img/o-pierpool.jpg" alt="Pool, fire pit and lighted pier on the river at sunset" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);will-change:opacity,transform">
 <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 52%,rgba(0,0,0,.6) 100%)"></div>
 <div style="position:absolute;top:0;left:0;right:0;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:30px 48px;color:#FFFFFF">
 <button id="menubtn" class="pill" style="border:0;padding:0;color:#FFFFFF;gap:14px" aria-label="Open menu"><svg width="22" height="10" viewBox="0 0 22 10" aria-hidden="true"><path d="M0 1h22M0 9h22" stroke="currentColor" stroke-width="1.2"/></svg>Menu</button>
 <a href="#inquire" class="pill" style="color:#FFFFFF;width:180px">Inquire <span>+</span></a>
 </div>
-<div class="tx" style="position:absolute;left:0;right:0;bottom:0;padding:0 72px 72px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:32px;color:#FFFFFF;text-shadow:0 2px 24px rgba(0,0,0,.35)">
+<div class="tx pinA" style="position:absolute;left:0;right:0;bottom:0;padding:0 72px 72px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:32px;color:#FFFFFF;text-shadow:0 2px 24px rgba(0,0,0,.35)">
 <div>
 <h1 class="sr" style="margin:0;font-size:104px;line-height:.9;letter-spacing:-.02em">Governors Cut</h1>
 <p class="it" style="margin:18px 0 0;font-size:28px;line-height:1.2">A Quiet Landmark on the Manatee River</p>
@@ -214,11 +220,12 @@ footer{padding:36px 24px!important;font-size:12px!important}
 <a href="https://www.youtube.com/watch?v=CWXLUyv1j4Q" target="_blank" rel="noopener" data-video="yt" class="pill" style="color:#FFFFFF;width:210px;text-shadow:none;background:rgba(0,0,0,.18)">Watch the film <span>▶</span></a>
 </div>
 </div>
+<div class="pinB" style="position:absolute;left:72px;right:72px;bottom:72px;color:#FFFFFF;opacity:0;transform:translateY(30px);text-shadow:0 2px 28px rgba(0,0,0,.35);pointer-events:none">
+<p class="lab" style="margin:0 0 20px">The view from the back</p>
+<h2 class="sr" style="margin:0;font-size:96px;line-height:.92;letter-spacing:-.02em">And behind it, the river</h2>
+<p class="it" style="margin:18px 0 0;font-size:26px">Every evening, from the pool to the end of the pier.</p>
 </div>
-</section>
-
-<section id="s-back" class="frame full rv rv-center"><img class="pimg" src="img/o-pierpool.jpg" alt="Pool, fire pit and lighted pier on the river at sunset"><div class="shade"></div>
-<div class="t tx"><p class="lab" style="margin:0 0 20px">The view from the back</p><h2 class="sr" style="margin:0;font-size:96px;line-height:.92;letter-spacing:-.02em">And behind it, the river</h2><p class="it" style="margin:18px 0 0;font-size:26px">Every evening, from the pool to the end of the pier.</p></div>
+</div>
 </section>
 
 <section id="p2" class="pg rv" style="z-index:2">
@@ -413,6 +420,15 @@ footer{padding:36px 24px!important;font-size:12px!important}
 <div id="vmodal" role="dialog" aria-modal="true" aria-label="Video"><div class="box"><button class="x" type="button" aria-label="Close">Close ✕</button><iframe allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen title="Governors Cut"></iframe></div></div>
 <div id="menu" role="dialog" aria-modal="true" aria-label="Menu"><button class="x" type="button">Close ✕</button>
 <a href="#s-arrival">The Arrival</a><a href="#s-inside">Interiors</a><a href="#s-retreat">The Owner's Retreat</a><a href="#s-outdoors">Outdoor Living</a><a href="#s-amenities">Amenities</a><a href="#s-water">The Water</a><a href="#particulars">The Particulars</a><a href="#inquire">Private Viewing</a></div>
+<script>
+(function(){var w=document.getElementById('p1');if(!w)return;var back=w.querySelector('.back-img'),A=w.querySelector('.pinA'),B=w.querySelector('.pinB');
+function cl(x){return Math.max(0,Math.min(1,x));}function ease(x){return x*x*(3-2*x);}
+var tick=false;function run(){tick=false;var r=w.getBoundingClientRect(),tot=w.offsetHeight-w.firstElementChild.offsetHeight,pr=tot>0?cl(-r.top/tot):0;
+var f=ease(cl((pr-0.12)/0.5));back.style.opacity=f;back.style.transform='scale('+(1.08-0.08*f)+')';
+var a=cl(pr/0.28);A.style.transition=pr>0.002?'none':'';A.style.opacity=1-ease(a);A.style.transform='translateY('+(-30*a)+'px)';
+var b2=ease(cl((pr-0.5)/0.28));B.style.opacity=b2;B.style.transform='translateY('+(30-30*b2)+'px)';}
+window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(run);}},{passive:true});window.addEventListener('resize',run);run();})();
+</script>
 <script>
 (function(){var els=[].slice.call(document.querySelectorAll('.rv'));if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:0.2});els.forEach(function(e){io.observe(e);});})();
 </script>
