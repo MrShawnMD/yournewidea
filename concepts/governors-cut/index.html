@@ -46,18 +46,37 @@ a{color:#161616}a:hover{color:#5C5C5C}
 .crow span{font:500 11px/1.6 Jost,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#A3A3A3}
 .crow b{font:300 17px/1.4 Jost,sans-serif;color:#FFFFFF}
 .crow:hover b{color:#BDBDBD}
-.book{background:#1D1D1D;padding:56px;box-sizing:border-box}
-.step{margin:40px 0 16px;font:500 11px/1 Jost,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#FFFFFF}
-.days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
-.opts{display:flex;flex-wrap:wrap;gap:8px}
-.opt{background:none;border:1px solid #3A3A3A;color:#FFFFFF;min-height:46px;padding:0 18px;font:400 14px/1 Jost,sans-serif;cursor:pointer;transition:background .25s ease,color .25s ease,border-color .25s ease}
+.book{background:#1D1D1D;padding:52px 52px 48px;box-sizing:border-box}
+.step{display:flex;align-items:center;gap:12px;margin:36px 0 14px;font:500 11px/1 Jost,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#FFFFFF}
+.step i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border:1px solid #5C5C5C;border-radius:50%;font-size:10px;letter-spacing:0}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.opt{background:none;border:1px solid #3A3A3A;color:#FFFFFF;min-height:48px;padding:0 16px;font:400 14px/1 Jost,sans-serif;cursor:pointer;transition:background .25s ease,color .25s ease,border-color .25s ease}
 .opt:hover{border-color:#8A8A8A}
 .opt.on{background:#FFFFFF;color:#161616;border-color:#FFFFFF}
 .day{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 0}
-.day .dw,.day .dm{font:500 10px/1 Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase;opacity:.7}
+.day .dw,.day .dm{font:500 10px/1 Jost,sans-serif;letter-spacing:.18em;text-transform:uppercase;opacity:.75}
 .day .dn{font:400 26px/1 'Bodoni Moda',Didot,serif}
+.slot{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;padding:14px 16px;text-align:left}
+.slot b{font:400 15px/1 Jost,sans-serif}
+.slot span{font:300 12px/1 Jost,sans-serif;opacity:.7}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:40px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.seg .opt + .opt{border-left:0}
+.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.fld{display:flex;flex-direction:column;gap:8px;font:500 10px/1 Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#A3A3A3}
+.fld input{border:1px solid #3A3A3A;background:#161616;color:#FFFFFF;padding:15px 14px;font:300 15px/1.2 Jost,sans-serif;letter-spacing:0;text-transform:none;outline:none;width:100%;box-sizing:border-box}
+.fld input:focus{border-color:#FFFFFF}
+.fld input::placeholder{color:#6E6E6E}
+.summary{margin:28px 0 14px;padding:16px 18px;border:1px solid #333;font:300 16px/1.4 Jost,sans-serif;color:#C7C7C7}
+.summary b{font-weight:400;color:#FFFFFF}
+.sgroup{display:grid;grid-template-columns:200px 1fr;gap:32px;padding:34px 0;border-top:1px solid #161616}
+.sgroup:last-child{border-bottom:1px solid #161616}
+.sglab{margin:6px 0 0;font:500 11px/1.4 Jost,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#161616}
+.sgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.spec{display:flex;flex-direction:column;gap:10px;padding-left:20px;border-left:1px solid #D8D8D8}
+.spec b{font:400 34px/1 'Bodoni Moda',Didot,serif;color:#161616;letter-spacing:-.01em}
+.spec span{font:400 12px/1.3 Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#5C5C5C}
 .hero-img{animation:kb 10s cubic-bezier(.22,1,.36,1) both}
 @keyframes kb{from{transform:scale(1.08)}to{transform:scale(1)}}
 .rv .frame{transition:clip-path 1.7s cubic-bezier(.77,0,.18,1)}
@@ -140,9 +159,6 @@ section[style*="padding:120px 72px 150px"]{padding:28px 24px 72px!important}
 #s-amenities,#particulars,#inquire{padding:88px 24px!important}
 #s-amenities h2,#particulars h2,#inquire h2{font-size:44px!important}
 #s-amenities .tx > div:first-child{margin-bottom:48px!important}
-#particulars [style*="grid-template-columns:repeat(2"]{grid-template-columns:1fr!important}
-#particulars .row b{font-size:20px!important}
-#particulars .tx{gap:40px!important}
 section[style*="padding:0 72px 160px"]{padding:0 24px 88px!important}
 section[style*="padding:0 72px 160px"] > div{grid-template-columns:1fr!important;gap:22px!important}
 section[style*="padding:0 72px 160px"] img{height:auto!important;aspect-ratio:16/10}
@@ -157,10 +173,17 @@ section[style*="padding:0 72px 160px"] img{height:auto!important;aspect-ratio:16
 .agent h3{font-size:40px!important}
 .book{padding:32px 20px!important}
 .book h2{font-size:36px!important}
-.two,.fields{grid-template-columns:1fr!important;gap:8px!important}
-.fields{gap:22px!important}
-.day{padding:10px 0!important}.day .dn{font-size:22px!important}
-.opt{padding:0 14px!important;font-size:13px!important}
+.fields{grid-template-columns:1fr!important;gap:14px!important}
+.two{gap:16px!important}
+.bk > *{min-width:0}
+.days{grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:4px!important}
+.day{padding:10px 0!important;gap:4px!important}.day .dn{font-size:19px!important}.day .dw,.day .dm{font-size:8.5px!important;letter-spacing:.08em!important}
+.slots{grid-template-columns:1fr 1fr!important}
+.book h2{font-size:38px!important}
+.sgroup{grid-template-columns:1fr!important;gap:18px!important;padding:28px 0!important}
+.sgrid{grid-template-columns:1fr 1fr!important;gap:26px 16px!important}
+.spec{padding-left:14px!important}.spec b{font-size:26px!important}.spec span{font-size:10.5px!important}
+#particulars .tx > div:first-child{margin-bottom:40px!important}
 footer{padding:36px 24px!important;font-size:12px!important}
 #menu a{font-size:32px!important}
 }
@@ -322,16 +345,13 @@ footer{padding:36px 24px!important;font-size:12px!important}
 <div class="gal"><div class="gal-track"><img src="img/o-pierpool.jpg" alt="Governors Cut, photograph 1 of 16" loading="lazy"><img src="img/v-drive.jpg" alt="Governors Cut, photograph 2 of 16" loading="lazy"><img src="img/v-rotunda.jpg" alt="Governors Cut, photograph 3 of 16" loading="lazy"><img src="img/v-stair.jpg" alt="Governors Cut, photograph 4 of 16" loading="lazy"><img src="img/v-gallery.jpg" alt="Governors Cut, photograph 5 of 16" loading="lazy"><img src="img/v-greatroom.jpg" alt="Governors Cut, photograph 6 of 16" loading="lazy"><img src="img/v-bar.jpg" alt="Governors Cut, photograph 7 of 16" loading="lazy"><img src="img/v-bath.jpg" alt="Governors Cut, photograph 8 of 16" loading="lazy"><img src="img/v-bathwide.jpg" alt="Governors Cut, photograph 9 of 16" loading="lazy"><img src="img/v-hall.jpg" alt="Governors Cut, photograph 10 of 16" loading="lazy"><img src="img/v-study.jpg" alt="Governors Cut, photograph 11 of 16" loading="lazy"><img src="img/o-rear.jpg" alt="Governors Cut, photograph 12 of 16" loading="lazy"><img src="img/o-portico.jpg" alt="Governors Cut, photograph 13 of 16" loading="lazy"><img src="img/o-firepit.jpg" alt="Governors Cut, photograph 14 of 16" loading="lazy"><img src="img/o-lanai.jpg" alt="Governors Cut, photograph 15 of 16" loading="lazy"><img src="img/v-pool.jpg" alt="Governors Cut, photograph 16 of 16" loading="lazy"><img src="img/o-pierpool.jpg" aria-hidden="true" alt="Governors Cut, photograph 1 of 16" loading="lazy"><img src="img/v-drive.jpg" aria-hidden="true" alt="Governors Cut, photograph 2 of 16" loading="lazy"><img src="img/v-rotunda.jpg" aria-hidden="true" alt="Governors Cut, photograph 3 of 16" loading="lazy"><img src="img/v-stair.jpg" aria-hidden="true" alt="Governors Cut, photograph 4 of 16" loading="lazy"><img src="img/v-gallery.jpg" aria-hidden="true" alt="Governors Cut, photograph 5 of 16" loading="lazy"><img src="img/v-greatroom.jpg" aria-hidden="true" alt="Governors Cut, photograph 6 of 16" loading="lazy"><img src="img/v-bar.jpg" aria-hidden="true" alt="Governors Cut, photograph 7 of 16" loading="lazy"><img src="img/v-bath.jpg" aria-hidden="true" alt="Governors Cut, photograph 8 of 16" loading="lazy"><img src="img/v-bathwide.jpg" aria-hidden="true" alt="Governors Cut, photograph 9 of 16" loading="lazy"><img src="img/v-hall.jpg" aria-hidden="true" alt="Governors Cut, photograph 10 of 16" loading="lazy"><img src="img/v-study.jpg" aria-hidden="true" alt="Governors Cut, photograph 11 of 16" loading="lazy"><img src="img/o-rear.jpg" aria-hidden="true" alt="Governors Cut, photograph 12 of 16" loading="lazy"><img src="img/o-portico.jpg" aria-hidden="true" alt="Governors Cut, photograph 13 of 16" loading="lazy"><img src="img/o-firepit.jpg" aria-hidden="true" alt="Governors Cut, photograph 14 of 16" loading="lazy"><img src="img/o-lanai.jpg" aria-hidden="true" alt="Governors Cut, photograph 15 of 16" loading="lazy"><img src="img/v-pool.jpg" aria-hidden="true" alt="Governors Cut, photograph 16 of 16" loading="lazy"></div></div>
 </section>
 
-<section id="particulars" class="rv" style="padding:160px 72px 150px">
-<div class="tx" style="max-width:1296px;margin:0 auto;display:flex;flex-wrap:wrap;gap:80px">
-<div style="flex:1 1 320px"><p class="lab" style="margin:0 0 22px;color:#5C5C5C">At a glance</p><h2 class="sr" style="margin:0;font-size:84px;line-height:.95;letter-spacing:-.02em">The Particulars</h2><p class="sr" style="margin:40px 0 0;font-size:48px">$6,299,000</p><a href="#inquire" class="pill" style="margin-top:32px;width:260px;background:#161616;color:#FFFFFF;border-color:#161616">Request a viewing <span>+</span></a></div>
-<div style="flex:1.6 1 520px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:56px;border-top:1px solid #E2E2E2">
-<div class="row"><span>Suites</span><b>4</b></div><div class="row"><span>Baths</span><b>5 full · 2 half</b></div>
-<div class="row"><span>Living area</span><b>11,911 sq ft</b></div><div class="row"><span>Lot</span><b>0.72 acre</b></div>
-<div class="row"><span>Waterfront</span><b>202 ft</b></div><div class="row"><span>Pier</span><b>400 ft · 2025</b></div>
-<div class="row"><span>Roof</span><b>New, 2025</b></div><div class="row"><span>Built · renovated</span><b>1973 · 2009</b></div>
-<div class="row"><span>Annual taxes</span><b>$26,365</b></div><div class="row"><span>MLS</span><b>A4698309</b></div>
+<section id="particulars" class="rv" style="padding:150px 72px 150px;background:#F6F5F2">
+<div class="tx" style="max-width:1296px;margin:0 auto">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:72px">
+<div><p class="lab" style="margin:0 0 22px;color:#5C5C5C">At a glance</p><h2 class="sr" style="margin:0;font-size:84px;line-height:.95;letter-spacing:-.02em">The Particulars</h2></div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:28px"><span class="sr" style="font-size:44px">$6,299,000</span><a href="#inquire" class="pill" style="width:260px;background:#161616;color:#FFFFFF;border-color:#161616">Request a viewing <span>+</span></a></div>
 </div>
+<div class="sgroup"><p class="sglab">The Home</p><div class="sgrid"><div class="spec"><b>4</b><span>Private suites</span></div><div class="spec"><b>5 + 2</b><span>Full + half baths</span></div><div class="spec"><b>11,911</b><span>Sq ft living</span></div><div class="spec"><b>1973 · 2009</b><span>Built · renovated</span></div></div></div><div class="sgroup"><p class="sglab">Land &amp; Water</p><div class="sgrid"><div class="spec"><b>0.72</b><span>Acre lot</span></div><div class="spec"><b>202 ft</b><span>On the river</span></div><div class="spec"><b>400 ft</b><span>Private pier, 2025</span></div><div class="spec"><b>70 ft</b><span>Max vessel length</span></div></div></div><div class="sgroup"><p class="sglab">The Details</p><div class="sgrid"><div class="spec"><b>2025</b><span>New roof</span></div><div class="spec"><b>3-car</b><span>Garage</span></div><div class="spec"><b>$26,365</b><span>Annual taxes</span></div><div class="spec"><b>A4698309</b><span>MLS number</span></div></div></div>
 </div>
 </section>
 
@@ -358,24 +378,26 @@ footer{padding:36px 24px!important;font-size:12px!important}
 </div>
 </div>
 <form id="viewform" class="book">
-<p class="lab" style="margin:0 0 18px;color:#A3A3A3">Private Viewing</p>
-<h2 class="sr" style="margin:0;font-size:56px;line-height:1;letter-spacing:-.015em">By appointment, <span class="it">by land or by water</span></h2>
-<p class="txt" style="color:#C7C7C7;margin:20px 0 0;font-size:17px">Choose a day and time. Steven will confirm with you personally.</p>
-<p class="step">1 — Choose a day</p>
-<div class="days"><button type="button" class="opt day" data-group="day" data-i="0"><span class="dw">—</span><span class="dn">—</span><span class="dm">—</span></button><button type="button" class="opt day" data-group="day" data-i="1"><span class="dw">—</span><span class="dn">—</span><span class="dm">—</span></button><button type="button" class="opt day" data-group="day" data-i="2"><span class="dw">—</span><span class="dn">—</span><span class="dm">—</span></button><button type="button" class="opt day" data-group="day" data-i="3"><span class="dw">—</span><span class="dn">—</span><span class="dm">—</span></button><button type="button" class="opt day" data-group="day" data-i="4"><span class="dw">—</span><span class="dn">—</span><span class="dm">—</span></button><button type="button" class="opt day" data-group="day" data-i="5"><span class="dw">—</span><span class="dn">—</span><span class="dm">—</span></button><button type="button" class="opt day" data-group="day" data-i="6"><span class="dw">—</span><span class="dn">—</span><span class="dm">—</span></button><button type="button" class="opt day" data-group="day" data-i="7"><span class="dw">—</span><span class="dn">—</span><span class="dm">—</span></button><button type="button" class="opt day" data-group="day" data-i="8"><span class="dw">—</span><span class="dn">—</span><span class="dm">—</span></button><button type="button" class="opt day" data-group="day" data-i="9"><span class="dw">—</span><span class="dn">—</span><span class="dm">—</span></button></div>
-<p class="step">2 — Choose a time</p>
-<div class="opts"><button type="button" class="opt" data-group="time" data-v="10:00 AM">10:00 AM</button><button type="button" class="opt" data-group="time" data-v="11:30 AM">11:30 AM</button><button type="button" class="opt" data-group="time" data-v="1:00 PM">1:00 PM</button><button type="button" class="opt" data-group="time" data-v="2:30 PM">2:30 PM</button><button type="button" class="opt" data-group="time" data-v="4:00 PM">4:00 PM</button><button type="button" class="opt" data-group="time" data-v="Sunset">Sunset</button></div>
+<p class="lab" style="margin:0 0 16px;color:#A3A3A3">Private Viewing</p>
+<h2 class="sr" style="margin:0;font-size:48px;line-height:1.02;letter-spacing:-.015em">Schedule a visit</h2>
+<p class="txt" style="color:#C7C7C7;margin:14px 0 0;font-size:16px">By land or by water. Steven will confirm your time personally.</p>
+<p class="step"><i>1</i>Pick a day</p>
+<div class="days"><button type="button" class="opt day" data-group="day" data-i="0"><span class="dw">—</span><span class="dn">—</span><span class="dm">—</span></button><button type="button" class="opt day" data-group="day" data-i="1"><span class="dw">—</span><span class="dn">—</span><span class="dm">—</span></button><button type="button" class="opt day" data-group="day" data-i="2"><span class="dw">—</span><span class="dn">—</span><span class="dm">—</span></button><button type="button" class="opt day" data-group="day" data-i="3"><span class="dw">—</span><span class="dn">—</span><span class="dm">—</span></button><button type="button" class="opt day" data-group="day" data-i="4"><span class="dw">—</span><span class="dn">—</span><span class="dm">—</span></button><button type="button" class="opt day" data-group="day" data-i="5"><span class="dw">—</span><span class="dn">—</span><span class="dm">—</span></button><button type="button" class="opt day" data-group="day" data-i="6"><span class="dw">—</span><span class="dn">—</span><span class="dm">—</span></button></div>
+<p class="step"><i>2</i>Pick a time</p>
+<div class="slots"><button type="button" class="opt slot" data-group="time" data-v="Morning"><b>Morning</b><span>9 – 11 am</span></button><button type="button" class="opt slot" data-group="time" data-v="Midday"><b>Midday</b><span>11 am – 1 pm</span></button><button type="button" class="opt slot" data-group="time" data-v="Afternoon"><b>Afternoon</b><span>1 – 4 pm</span></button><button type="button" class="opt slot" data-group="time" data-v="Sunset"><b>Sunset</b><span>Golden hour</span></button></div>
 <div class="two">
-<div><p class="step">3 — Arriving by</p><div class="opts"><button type="button" class="opt on" data-group="arrival" data-v="Car">Car</button><button type="button" class="opt" data-group="arrival" data-v="Boat (the pier)">Boat — to the pier</button></div></div>
-<div><p class="step">4 — Represented by an agent?</p><div class="opts"><button type="button" class="opt on" data-group="agent" data-v="No">No</button><button type="button" class="opt" data-group="agent" data-v="Yes">Yes</button></div></div>
+<div><p class="step"><i>3</i>Arriving by</p><div class="seg"><button type="button" class="opt on" data-group="arrival" data-v="Car">Car</button><button type="button" class="opt" data-group="arrival" data-v="Boat">Boat</button></div></div>
+<div><p class="step"><i>4</i>Working with an agent?</p><div class="seg"><button type="button" class="opt on" data-group="agent" data-v="No">No</button><button type="button" class="opt" data-group="agent" data-v="Yes">Yes</button></div></div>
 </div>
 <input type="hidden" name="day"><input type="hidden" name="time"><input type="hidden" name="arrival" value="Car"><input type="hidden" name="agent" value="No">
+<p class="step"><i>5</i>Your details</p>
 <div class="fields">
-<label>Name<input name="name" type="text" autocomplete="name"></label>
-<label>Phone<input name="phone" type="tel" autocomplete="tel"></label>
-<label>Email<input name="email" type="email" autocomplete="email"></label>
+<label class="fld"><span>Name</span><input name="name" type="text" autocomplete="name" placeholder="Full name"></label>
+<label class="fld"><span>Phone</span><input name="phone" type="tel" autocomplete="tel" placeholder="(000) 000-0000"></label>
+<label class="fld"><span>Email</span><input name="email" type="email" autocomplete="email" placeholder="you@email.com"></label>
 </div>
-<button type="submit" class="pill" style="margin-top:40px;width:100%;max-width:340px;background:#FFFFFF;color:#161616;border-color:#FFFFFF">Request a viewing <span>+</span></button>
+<p class="summary" id="bsum">Choose a day and a time above.</p>
+<button type="submit" class="pill" style="width:100%;min-height:58px;justify-content:center;gap:16px;background:#FFFFFF;color:#161616;border-color:#FFFFFF;font-size:12px">Request a viewing <span>→</span></button>
 </form>
 </div>
 </section>
@@ -429,8 +451,9 @@ footer{padding:36px 24px!important;font-size:12px!important}
   var form=document.getElementById('viewform');
   if(form){
     var D=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],t0=new Date();
-    [].forEach.call(form.querySelectorAll('.day'),function(b){var d=new Date(t0.getFullYear(),t0.getMonth(),t0.getDate()+1+(+b.getAttribute('data-i')));b.querySelector('.dw').textContent=D[d.getDay()];b.querySelector('.dn').textContent=d.getDate();b.querySelector('.dm').textContent=M[d.getMonth()];b.setAttribute('data-v',D[d.getDay()]+', '+M[d.getMonth()]+' '+d.getDate());});
-    [].forEach.call(form.querySelectorAll('.opt'),function(b){b.addEventListener('click',function(){var g=b.getAttribute('data-group');[].forEach.call(form.querySelectorAll('.opt[data-group="'+g+'"]'),function(x){x.classList.remove('on');});b.classList.add('on');form.querySelector('input[name="'+g+'"]').value=b.getAttribute('data-v');});});
+    [].forEach.call(form.querySelectorAll('.day'),function(b){var d=new Date(t0.getFullYear(),t0.getMonth(),t0.getDate()+1+(+b.getAttribute('data-i')));b.querySelector('.dw').textContent=D[d.getDay()];b.querySelector('.dn').textContent=d.getDate();b.querySelector('.dm').textContent=M[d.getMonth()];b.setAttribute('data-v',['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][d.getDay()]+', '+M[d.getMonth()]+' '+d.getDate());});
+    [].forEach.call(form.querySelectorAll('.opt'),function(b){b.addEventListener('click',function(){var g=b.getAttribute('data-group');[].forEach.call(form.querySelectorAll('.opt[data-group="'+g+'"]'),function(x){x.classList.remove('on');});b.classList.add('on');form.querySelector('input[name="'+g+'"]').value=b.getAttribute('data-v');sum();});});
+    function sum(){var v=function(n){return form.querySelector('input[name="'+n+'"]').value;};var el=document.getElementById('bsum');if(!v('day')||!v('time')){el.textContent='Choose a day and a time above.';return;}el.innerHTML='<b>'+v('day')+' · '+v('time')+'</b> · Arriving by '+v('arrival').toLowerCase()+(v('agent')==='Yes'?' · with my agent':'');}
     var note=document.createElement('p');note.id='formnote';note.style.cssText='margin:20px 0 0;font:300 15px/1.5 Jost,sans-serif;color:#C7C7C7';form.appendChild(note);
     form.addEventListener('submit',function(e){e.preventDefault();var d=new FormData(form);
       if(!d.get('day')||!d.get('time')){note.textContent='Please choose a day and a time.';return;}
