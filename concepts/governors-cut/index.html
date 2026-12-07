@@ -35,8 +35,29 @@ a{color:#161616}a:hover{color:#5C5C5C}
 .am li{font:300 17px/1.45 Jost,sans-serif;color:#3D3D3D}
 .row{display:flex;justify-content:space-between;gap:20px;padding:20px 0;border-bottom:1px solid #E2E2E2;font:300 17px/1.4 Jost,sans-serif;color:#3D3D3D}
 .row b{font-family:'Bodoni Moda',Didot,serif;font-weight:400;font-size:24px;color:#161616}
-.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 72px 24px;scrollbar-width:thin}
-.gal img{height:560px;width:auto;aspect-ratio:4/3;object-fit:cover;flex:none;scroll-snap-align:start;display:block}
+.gal{overflow:hidden;padding:0 0 8px}
+.gal-track{display:flex;gap:16px;width:max-content;animation:drift 90s linear infinite}
+.gal:hover .gal-track{animation-play-state:paused}
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(calc(-50% - 8px))}}
+.gal img{height:520px;width:auto;aspect-ratio:4/3;object-fit:cover;flex:none;display:block;cursor:zoom-in}
+@media (prefers-reduced-motion: reduce){.gal-track{animation:none}.gal{overflow-x:auto}}
+.crow{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-top:1px solid #333;text-decoration:none;color:#FFFFFF}
+.crow:last-child{border-bottom:1px solid #333}
+.crow span{font:500 11px/1.6 Jost,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#A3A3A3}
+.crow b{font:300 17px/1.4 Jost,sans-serif;color:#FFFFFF}
+.crow:hover b{color:#BDBDBD}
+.book{background:#1D1D1D;padding:56px;box-sizing:border-box}
+.step{margin:40px 0 16px;font:500 11px/1 Jost,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#FFFFFF}
+.days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{background:none;border:1px solid #3A3A3A;color:#FFFFFF;min-height:46px;padding:0 18px;font:400 14px/1 Jost,sans-serif;cursor:pointer;transition:background .25s ease,color .25s ease,border-color .25s ease}
+.opt:hover{border-color:#8A8A8A}
+.opt.on{background:#FFFFFF;color:#161616;border-color:#FFFFFF}
+.day{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 0}
+.day .dw,.day .dm{font:500 10px/1 Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase;opacity:.7}
+.day .dn{font:400 26px/1 'Bodoni Moda',Didot,serif}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:40px}
 .hero-img{animation:kb 10s cubic-bezier(.22,1,.36,1) both}
 @keyframes kb{from{transform:scale(1.08)}to{transform:scale(1)}}
 .rv .frame{transition:clip-path 1.7s cubic-bezier(.77,0,.18,1)}
@@ -47,6 +68,7 @@ a{color:#161616}a:hover{color:#5C5C5C}
 .duo-rv .duo > div:first-child .frame{clip-path:inset(0 100% 0 0)}
 .duo-rv .duo > div:last-child .frame{clip-path:inset(0 0 0 100%);transition-delay:.3s}
 .rv.in .frame{clip-path:inset(0 0 0 0)}
+.duo-rv.in .duo > div:first-child .frame,.duo-rv.in .duo > div:last-child .frame{clip-path:inset(0 0 0 0)}
 .rv .pimg{transform:scale(1.14);transition:transform 2.8s cubic-bezier(.22,1,.36,1)}
 .rv.in .pimg{transform:none}
 .rv .tx{opacity:0;transform:translateY(34px);transition:opacity 1.1s ease .75s,transform 1.4s cubic-bezier(.22,1,.36,1) .75s}
@@ -57,14 +79,22 @@ a{color:#161616}a:hover{color:#5C5C5C}
 .ln > span{display:block;transform:translateY(110%);transition:transform 1.3s cubic-bezier(.22,1,.36,1)}
 .ln + .ln > span{transition-delay:.2s}
 .rv.in .ln > span{transform:none}
-.rv .gal img{opacity:0;transform:translateX(70px);transition:opacity 1s ease,transform 1.4s cubic-bezier(.22,1,.36,1)}
-.rv .gal img:nth-child(2){transition-delay:.12s}.rv .gal img:nth-child(3){transition-delay:.24s}.rv .gal img:nth-child(n+4){transition-delay:.36s}
-.rv.in .gal img{opacity:1;transform:none}
-@media (prefers-reduced-motion: reduce){.rv .frame,.rv-center .pimg,.rv-center .shade{clip-path:none!important;transition:none}.rv .pimg,.rv .tx,.ln>span,.rv .gal img{opacity:1!important;transform:none!important;transition:none}}
+.rv .gal{opacity:0;transform:translateX(80px);transition:opacity 1.2s ease .3s,transform 1.6s cubic-bezier(.22,1,.36,1) .3s}
+.rv.in .gal{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){.rv .frame,.rv-center .pimg,.rv-center .shade{clip-path:none!important;transition:none}.rv .pimg,.rv .tx,.ln>span,.rv .gal{opacity:1!important;transform:none!important;transition:none}}
 @media (prefers-reduced-motion: reduce){.hero-img{animation:none}}
 input,select,textarea{font:300 17px Jost,sans-serif;color:#FFFFFF;background:transparent;border:0;border-bottom:1px solid #5C5C5C;padding:12px 0;width:100%;box-sizing:border-box;outline:none}
 option{color:#161616}
 label{font:500 11px/1 Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#A3A3A3;display:flex;flex-direction:column;gap:6px}
+
+#lb{position:fixed;inset:0;z-index:110;background:rgba(10,10,10,.96);display:none;align-items:center;justify-content:center}
+#lb.on{display:flex}
+#lb img{max-width:92vw;max-height:84vh;object-fit:contain;display:block}
+#lb button{position:absolute;background:none;border:0;color:#FFFFFF;cursor:pointer;min-width:44px;min-height:44px}
+#lb .lbx{top:22px;right:28px;font:500 11px/1 Jost,sans-serif;letter-spacing:.26em;text-transform:uppercase}
+#lb .lbp,#lb .lbn{top:50%;transform:translateY(-50%);font:300 64px/1 'Bodoni Moda',serif;padding:0 18px}
+#lb .lbp{left:8px}#lb .lbn{right:8px}
+#lb .lbc{position:absolute;bottom:22px;left:0;right:0;text-align:center;margin:0;font:500 10px/1 Jost,sans-serif;letter-spacing:.26em;text-transform:uppercase;color:#A3A3A3}
 
 #vmodal{position:fixed;inset:0;z-index:100;background:rgba(10,10,10,.92);display:none;align-items:center;justify-content:center;padding:48px}
 #vmodal.on{display:flex}
@@ -76,36 +106,66 @@ label{font:500 11px/1 Jost,sans-serif;letter-spacing:.2em;text-transform:upperca
 #menu .x{top:30px;right:48px}
 #menu a{display:block;color:#FFFFFF;text-decoration:none;font-family:'Bodoni Moda',Didot,serif;font-size:52px;line-height:1.25}
 #menu a:hover{color:#BDBDBD}
-#formnote{grid-column:span 2;font:300 15px/1.5 Jost,sans-serif;color:#C7C7C7;margin:0;display:none}
 @media (max-width:760px){#menu a{font-size:34px}#menu{padding:0 28px}#vmodal{padding:60px 12px}}
 
 @media (max-width:760px){
-h1.sr{font-size:62px!important}
-.full .t{left:24px!important;right:24px!important;bottom:40px!important}
-.full .t h2{font-size:46px!important}
-.split .t{padding:56px 24px!important}
-.split .t h2{font-size:40px!important}
-.split .frame{flex-basis:100%!important;min-height:420px!important}
-#p2 .sr{font-size:36px!important}
-.am{grid-template-columns:1fr!important}
-#s-amenities,#particulars,#inquire{padding-left:24px!important;padding-right:24px!important}
-#s-amenities h2,#particulars h2,#inquire h2{font-size:52px!important}
+#p1 h1.sr{font-size:54px!important;line-height:.95!important}
+#p1 .it{font-size:21px!important}
+#p1 .lab{font-size:9.5px!important;letter-spacing:.16em!important;line-height:1.6!important}
+#p1 [style*="padding:0 72px 72px"]{padding:0 24px 36px!important;gap:22px!important}
+#p1 [style*="padding:0 72px 72px"] > div:last-child{align-items:flex-start!important;flex-direction:row!important;gap:18px!important;align-items:center!important}
+#p1 [style*="padding:30px 48px"]{padding:20px 20px!important}
+#p2 .pgi{height:auto!important;padding:96px 24px!important}
+#p2{height:auto!important}
+#p2 .sr{font-size:34px!important}
+#p2 .txt{font-size:17px!important}
+#p2 .tx[style*="gap:80px"]{display:grid!important;grid-template-columns:1fr 1fr;gap:32px 24px!important;margin-top:48px!important}
+#p2 .tx[style*="gap:80px"] .sr{font-size:38px!important}
+.full{height:74vh!important;min-height:520px}
+.full .t{left:22px!important;right:22px!important;bottom:30px!important}
+.full .t h2{font-size:40px!important}
+.full .t .it{font-size:18px!important;line-height:1.35}
+.full .t .lab{margin-bottom:12px!important}
+.split{min-height:0!important}
+.split .frame{flex-basis:100%!important;min-height:0!important;aspect-ratio:4/3}
+.split .t{padding:44px 24px 64px!important;gap:18px!important}
+.split .t h2{font-size:36px!important}
+.txt{font-size:17px!important}
+.facts{gap:10px 18px!important}
+.duo{grid-template-columns:1fr!important;gap:28px!important}
+.duo > div{margin-top:0!important}
+.duo .frame{height:auto!important;aspect-ratio:4/3}
+section[style*="padding:120px 72px 150px"]{padding:28px 24px 72px!important}
+.am{grid-template-columns:1fr!important;gap:44px!important}
+#s-amenities,#particulars,#inquire{padding:88px 24px!important}
+#s-amenities h2,#particulars h2,#inquire h2{font-size:44px!important}
+#s-amenities .tx > div:first-child{margin-bottom:48px!important}
 #particulars [style*="grid-template-columns:repeat(2"]{grid-template-columns:1fr!important}
-section[style*="padding:0 72px 160px"],section[style*="padding:120px 72px 150px"]{padding:60px 24px 100px!important}
-section[style*="padding:0 72px 160px"] > div,.duo{grid-template-columns:1fr!important}
-.duo > div{margin-top:0!important}.duo .frame{height:380px!important}
+#particulars .row b{font-size:20px!important}
+#particulars .tx{gap:40px!important}
+section[style*="padding:0 72px 160px"]{padding:0 24px 88px!important}
+section[style*="padding:0 72px 160px"] > div{grid-template-columns:1fr!important;gap:22px!important}
+section[style*="padding:0 72px 160px"] img{height:auto!important;aspect-ratio:16/10}
+#gallery{padding:88px 0 80px!important}
+#gallery > div:first-child{padding:0 24px!important;margin-bottom:32px!important}
+#gallery h2{font-size:44px!important}
+.gal img{height:260px!important}
+.gal-track{animation-duration:70s!important}
 .pierwrap{display:none}
-#secnav{display:none!important}
-#p1 [style*="padding:0 72px 72px"]{padding:0 24px 40px!important}
-#p1 [style*="padding:0 72px 72px"] > div:last-child{align-items:flex-start!important}
-.gal{padding:0 24px 16px!important}.gal img{height:300px!important}
-#gallery h2{font-size:52px!important}
-#gallery > div:first-child{padding:0 24px!important}
-form{grid-template-columns:1fr!important}form > *{grid-column:auto!important}
-#inquire img{width:96px!important;height:120px!important}
+.bk{grid-template-columns:1fr!important;gap:48px!important}
+.agent img{max-width:300px!important}
+.agent h3{font-size:40px!important}
+.book{padding:32px 20px!important}
+.book h2{font-size:36px!important}
+.two,.fields{grid-template-columns:1fr!important;gap:8px!important}
+.fields{gap:22px!important}
+.day{padding:10px 0!important}.day .dn{font-size:22px!important}
+.opt{padding:0 14px!important;font-size:13px!important}
+footer{padding:36px 24px!important;font-size:12px!important}
+#menu a{font-size:32px!important}
 }
 </style>
-<noscript><style>.rv .frame,.rv-center .pimg,.rv-center .shade{clip-path:none!important}.rv .tx,.ln>span,.rv .gal img,.rv .pimg{opacity:1!important;transform:none!important}</style></noscript>
+<noscript><style>.rv .frame,.rv-center .pimg,.rv-center .shade{clip-path:none!important}.rv .tx,.ln>span,.rv .gal,.rv .pimg{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
 <div class="root" style="font-family:Jost,sans-serif;color:#161616;background:#FFFFFF">
@@ -239,7 +299,7 @@ form{grid-template-columns:1fr!important}form > *{grid-column:auto!important}
 </section>
 
 <section id="s-water" data-chap="5" class="frame full rv rv-center"><img class="pimg" src="img/v-pool.jpg" alt="Heated pool and spa facing the channel at dusk" style="object-position:50% 60%"><div class="shade"></div>
-<div class="t tx"><p class="lab" style="margin:0 0 20px">09 — The Water</p><h2 class="sr" style="margin:0;font-size:96px;line-height:.92;letter-spacing:-.02em">A private bridge to open water</h2><p class="it" style="margin:18px 0 0;font-size:26px">Step out the back door, walk four hundred feet, and board.</p></div>
+<div class="t tx"><p class="lab" style="margin:0 0 20px">09 — The Water</p><h2 class="sr" style="margin:0;font-size:96px;line-height:.92;letter-spacing:-.02em">A private bridge to open water</h2><p class="it" style="margin:18px 0 0;font-size:26px">Four hundred feet of new pier, deep water, and the open bay beyond.</p></div>
 </section>
 
 <section class="rv pierwrap" style="background:#161616;color:#FFFFFF;padding:150px 72px 160px">
@@ -258,8 +318,8 @@ form{grid-template-columns:1fr!important}form > *{grid-column:auto!important}
 </section>
 
 <section id="gallery" class="rv" style="padding:150px 0 140px;background:#FFFFFF">
-<div class="tx" style="max-width:1296px;margin:0 auto 56px;padding:0 72px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px"><div><p class="lab" style="margin:0 0 22px;color:#5C5C5C">The Gallery</p><h2 class="sr" style="margin:0;font-size:84px;line-height:.95;letter-spacing:-.02em">Sixteen views</h2></div><p class="lab" style="margin:0;color:#5C5C5C">Swipe or scroll →</p></div>
-<div class="gal"><img src="img/o-pierpool.jpg" alt="Governors Cut, photograph 1 of 16" loading="lazy"><img src="img/v-drive.jpg" alt="Governors Cut, photograph 2 of 16" loading="lazy"><img src="img/v-rotunda.jpg" alt="Governors Cut, photograph 3 of 16" loading="lazy"><img src="img/v-stair.jpg" alt="Governors Cut, photograph 4 of 16" loading="lazy"><img src="img/v-gallery.jpg" alt="Governors Cut, photograph 5 of 16" loading="lazy"><img src="img/v-greatroom.jpg" alt="Governors Cut, photograph 6 of 16" loading="lazy"><img src="img/v-bar.jpg" alt="Governors Cut, photograph 7 of 16" loading="lazy"><img src="img/v-bath.jpg" alt="Governors Cut, photograph 8 of 16" loading="lazy"><img src="img/v-bathwide.jpg" alt="Governors Cut, photograph 9 of 16" loading="lazy"><img src="img/v-hall.jpg" alt="Governors Cut, photograph 10 of 16" loading="lazy"><img src="img/v-study.jpg" alt="Governors Cut, photograph 11 of 16" loading="lazy"><img src="img/o-rear.jpg" alt="Governors Cut, photograph 12 of 16" loading="lazy"><img src="img/o-portico.jpg" alt="Governors Cut, photograph 13 of 16" loading="lazy"><img src="img/o-firepit.jpg" alt="Governors Cut, photograph 14 of 16" loading="lazy"><img src="img/o-lanai.jpg" alt="Governors Cut, photograph 15 of 16" loading="lazy"><img src="img/v-pool.jpg" alt="Governors Cut, photograph 16 of 16" loading="lazy"></div>
+<div class="tx" style="max-width:1296px;margin:0 auto 56px;padding:0 72px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px"><div><p class="lab" style="margin:0 0 22px;color:#5C5C5C">The Gallery</p><h2 class="sr" style="margin:0;font-size:84px;line-height:.95;letter-spacing:-.02em">Sixteen views</h2></div><p class="lab" style="margin:0;color:#5C5C5C">Select any photograph to enlarge</p></div>
+<div class="gal"><div class="gal-track"><img src="img/o-pierpool.jpg" alt="Governors Cut, photograph 1 of 16" loading="lazy"><img src="img/v-drive.jpg" alt="Governors Cut, photograph 2 of 16" loading="lazy"><img src="img/v-rotunda.jpg" alt="Governors Cut, photograph 3 of 16" loading="lazy"><img src="img/v-stair.jpg" alt="Governors Cut, photograph 4 of 16" loading="lazy"><img src="img/v-gallery.jpg" alt="Governors Cut, photograph 5 of 16" loading="lazy"><img src="img/v-greatroom.jpg" alt="Governors Cut, photograph 6 of 16" loading="lazy"><img src="img/v-bar.jpg" alt="Governors Cut, photograph 7 of 16" loading="lazy"><img src="img/v-bath.jpg" alt="Governors Cut, photograph 8 of 16" loading="lazy"><img src="img/v-bathwide.jpg" alt="Governors Cut, photograph 9 of 16" loading="lazy"><img src="img/v-hall.jpg" alt="Governors Cut, photograph 10 of 16" loading="lazy"><img src="img/v-study.jpg" alt="Governors Cut, photograph 11 of 16" loading="lazy"><img src="img/o-rear.jpg" alt="Governors Cut, photograph 12 of 16" loading="lazy"><img src="img/o-portico.jpg" alt="Governors Cut, photograph 13 of 16" loading="lazy"><img src="img/o-firepit.jpg" alt="Governors Cut, photograph 14 of 16" loading="lazy"><img src="img/o-lanai.jpg" alt="Governors Cut, photograph 15 of 16" loading="lazy"><img src="img/v-pool.jpg" alt="Governors Cut, photograph 16 of 16" loading="lazy"><img src="img/o-pierpool.jpg" aria-hidden="true" alt="Governors Cut, photograph 1 of 16" loading="lazy"><img src="img/v-drive.jpg" aria-hidden="true" alt="Governors Cut, photograph 2 of 16" loading="lazy"><img src="img/v-rotunda.jpg" aria-hidden="true" alt="Governors Cut, photograph 3 of 16" loading="lazy"><img src="img/v-stair.jpg" aria-hidden="true" alt="Governors Cut, photograph 4 of 16" loading="lazy"><img src="img/v-gallery.jpg" aria-hidden="true" alt="Governors Cut, photograph 5 of 16" loading="lazy"><img src="img/v-greatroom.jpg" aria-hidden="true" alt="Governors Cut, photograph 6 of 16" loading="lazy"><img src="img/v-bar.jpg" aria-hidden="true" alt="Governors Cut, photograph 7 of 16" loading="lazy"><img src="img/v-bath.jpg" aria-hidden="true" alt="Governors Cut, photograph 8 of 16" loading="lazy"><img src="img/v-bathwide.jpg" aria-hidden="true" alt="Governors Cut, photograph 9 of 16" loading="lazy"><img src="img/v-hall.jpg" aria-hidden="true" alt="Governors Cut, photograph 10 of 16" loading="lazy"><img src="img/v-study.jpg" aria-hidden="true" alt="Governors Cut, photograph 11 of 16" loading="lazy"><img src="img/o-rear.jpg" aria-hidden="true" alt="Governors Cut, photograph 12 of 16" loading="lazy"><img src="img/o-portico.jpg" aria-hidden="true" alt="Governors Cut, photograph 13 of 16" loading="lazy"><img src="img/o-firepit.jpg" aria-hidden="true" alt="Governors Cut, photograph 14 of 16" loading="lazy"><img src="img/o-lanai.jpg" aria-hidden="true" alt="Governors Cut, photograph 15 of 16" loading="lazy"><img src="img/v-pool.jpg" aria-hidden="true" alt="Governors Cut, photograph 16 of 16" loading="lazy"></div></div>
 </section>
 
 <section id="particulars" class="rv" style="padding:160px 72px 150px">
@@ -283,22 +343,39 @@ form{grid-template-columns:1fr!important}form > *{grid-column:auto!important}
 </div>
 </section>
 
-<section id="inquire" class="rv" style="background:#161616;color:#FFFFFF;padding:160px 72px">
-<div class="tx" style="max-width:1296px;margin:0 auto;display:flex;flex-wrap:wrap;gap:96px">
-<div style="flex:1 1 380px;display:flex;flex-direction:column;gap:24px">
-<p class="lab" style="margin:0;color:#A3A3A3">Private Viewing</p>
-<h2 class="sr" style="margin:0;font-size:72px;line-height:1;letter-spacing:-.015em">By appointment,<br><span class="it">by land or by water</span></h2>
-<p class="txt" style="color:#C7C7C7">Viewings are arranged privately — by car beneath the oaks, or by boat to the end of the pier.</p>
-<div style="margin-top:28px;padding-top:32px;border-top:1px solid #3A3A3A;display:flex;align-items:center;gap:28px"><img src="img/agent.jpg" alt="Steven Sanchez, listing agent" style="width:132px;height:165px;object-fit:cover;object-position:50% 20%;display:block;flex:none"><div><p class="lab" style="margin:0 0 12px;color:#A3A3A3">Listing Agent</p><div class="sr" style="font-size:32px;line-height:1.05">Steven Sanchez</div><div style="font-size:14px;color:#C7C7C7;margin-top:10px"><a href="https://thesuncoastglobalrealty.com/" target="_blank" rel="noopener" style="color:#C7C7C7">Suncoast Global Realty</a></div><div style="font-size:14px;color:#A3A3A3;margin-top:8px;line-height:1.8">Mobile <a href="tel:+19415399791" style="color:#FFFFFF">941-539-9791</a> · Office <a href="tel:+19413132203" style="color:#FFFFFF">941-313-2203</a><br><a href="mailto:sbssrq@yahoo.com?subject=Governors%20Cut%20%E2%80%94%206118%20Riverview%20Blvd" style="color:#FFFFFF">Email Steven</a> · <a href="https://www.instagram.com/stevensanchezre" target="_blank" rel="noopener" style="color:#FFFFFF">Instagram</a></div></div></div>
+<section id="inquire" class="rv" style="background:#161616;color:#FFFFFF;padding:150px 72px">
+<div class="tx bk" style="max-width:1296px;margin:0 auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:72px;align-items:start">
+<div class="agent">
+<p class="lab" style="margin:0 0 28px;color:#A3A3A3">Presented by</p>
+<img src="img/agent.jpg" alt="Steven Sanchez, listing agent" style="width:100%;max-width:400px;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;display:block">
+<h3 class="sr" style="margin:32px 0 0;font-size:52px;line-height:1;letter-spacing:-.015em">Steven Sanchez</h3>
+<p class="lab" style="margin:16px 0 0;color:#A3A3A3">Listing Agent · <a href="https://thesuncoastglobalrealty.com/" target="_blank" rel="noopener" style="color:#A3A3A3">Suncoast Global Realty</a></p>
+<div style="margin-top:32px;max-width:400px">
+<a class="crow" href="tel:+19415399791"><span>Mobile</span><b>941-539-9791</b></a>
+<a class="crow" href="tel:+19413132203"><span>Office</span><b>941-313-2203</b></a>
+<a class="crow" href="mailto:sbssrq@yahoo.com?subject=Governors%20Cut%20%E2%80%94%206118%20Riverview%20Blvd"><span>Email</span><b>Write to Steven</b></a>
+<a class="crow" href="https://www.instagram.com/stevensanchezre" target="_blank" rel="noopener"><span>Instagram</span><b>@stevensanchezre</b></a>
 </div>
-<form id="viewform" style="flex:1.3 1 480px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 32px">
-<label>Name<input name="name" type="text"></label>
-<label>Phone<input name="phone" type="tel"></label>
-<label style="grid-column:span 2">Email<input name="email" type="email"></label>
-<label>Preferred day<input name="day" type="text"></label>
-<label>Arriving by<select name="arrival"><option>Car</option><option>Boat — the pier</option></select></label>
-<label style="grid-column:span 2">Represented by an agent?<select name="agent"><option>No</option><option>Yes</option></select></label>
-<button type="submit" class="pill" style="grid-column:span 2;justify-self:start;width:280px;background:#FFFFFF;color:#161616;border-color:#FFFFFF">Request a viewing <span>+</span></button>
+</div>
+<form id="viewform" class="book">
+<p class="lab" style="margin:0 0 18px;color:#A3A3A3">Private Viewing</p>
+<h2 class="sr" style="margin:0;font-size:56px;line-height:1;letter-spacing:-.015em">By appointment, <span class="it">by land or by water</span></h2>
+<p class="txt" style="color:#C7C7C7;margin:20px 0 0;font-size:17px">Choose a day and time. Steven will confirm with you personally.</p>
+<p class="step">1 — Choose a day</p>
+<div class="days"><button type="button" class="opt day" data-group="day" data-i="0"><span class="dw">—</span><span class="dn">—</span><span class="dm">—</span></button><button type="button" class="opt day" data-group="day" data-i="1"><span class="dw">—</span><span class="dn">—</span><span class="dm">—</span></button><button type="button" class="opt day" data-group="day" data-i="2"><span class="dw">—</span><span class="dn">—</span><span class="dm">—</span></button><button type="button" class="opt day" data-group="day" data-i="3"><span class="dw">—</span><span class="dn">—</span><span class="dm">—</span></button><button type="button" class="opt day" data-group="day" data-i="4"><span class="dw">—</span><span class="dn">—</span><span class="dm">—</span></button><button type="button" class="opt day" data-group="day" data-i="5"><span class="dw">—</span><span class="dn">—</span><span class="dm">—</span></button><button type="button" class="opt day" data-group="day" data-i="6"><span class="dw">—</span><span class="dn">—</span><span class="dm">—</span></button><button type="button" class="opt day" data-group="day" data-i="7"><span class="dw">—</span><span class="dn">—</span><span class="dm">—</span></button><button type="button" class="opt day" data-group="day" data-i="8"><span class="dw">—</span><span class="dn">—</span><span class="dm">—</span></button><button type="button" class="opt day" data-group="day" data-i="9"><span class="dw">—</span><span class="dn">—</span><span class="dm">—</span></button></div>
+<p class="step">2 — Choose a time</p>
+<div class="opts"><button type="button" class="opt" data-group="time" data-v="10:00 AM">10:00 AM</button><button type="button" class="opt" data-group="time" data-v="11:30 AM">11:30 AM</button><button type="button" class="opt" data-group="time" data-v="1:00 PM">1:00 PM</button><button type="button" class="opt" data-group="time" data-v="2:30 PM">2:30 PM</button><button type="button" class="opt" data-group="time" data-v="4:00 PM">4:00 PM</button><button type="button" class="opt" data-group="time" data-v="Sunset">Sunset</button></div>
+<div class="two">
+<div><p class="step">3 — Arriving by</p><div class="opts"><button type="button" class="opt on" data-group="arrival" data-v="Car">Car</button><button type="button" class="opt" data-group="arrival" data-v="Boat (the pier)">Boat — to the pier</button></div></div>
+<div><p class="step">4 — Represented by an agent?</p><div class="opts"><button type="button" class="opt on" data-group="agent" data-v="No">No</button><button type="button" class="opt" data-group="agent" data-v="Yes">Yes</button></div></div>
+</div>
+<input type="hidden" name="day"><input type="hidden" name="time"><input type="hidden" name="arrival" value="Car"><input type="hidden" name="agent" value="No">
+<div class="fields">
+<label>Name<input name="name" type="text" autocomplete="name"></label>
+<label>Phone<input name="phone" type="tel" autocomplete="tel"></label>
+<label>Email<input name="email" type="email" autocomplete="email"></label>
+</div>
+<button type="submit" class="pill" style="margin-top:40px;width:100%;max-width:340px;background:#FFFFFF;color:#161616;border-color:#FFFFFF">Request a viewing <span>+</span></button>
 </form>
 </div>
 </section>
@@ -310,6 +387,7 @@ form{grid-template-columns:1fr!important}form > *{grid-column:auto!important}
 </footer>
 </div>
 </div>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer"><button class="lbx" type="button">Close ✕</button><button class="lbp" type="button" aria-label="Previous photo">‹</button><img alt=""><button class="lbn" type="button" aria-label="Next photo">›</button><p class="lbc"></p></div>
 <div id="vmodal" role="dialog" aria-modal="true" aria-label="Video"><div class="box"><button class="x" type="button" aria-label="Close">Close ✕</button><iframe allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen title="Governors Cut"></iframe></div></div>
 <div id="menu" role="dialog" aria-modal="true" aria-label="Menu"><button class="x" type="button">Close ✕</button>
 <a href="#s-arrival">The Arrival</a><a href="#s-inside">Interiors</a><a href="#s-retreat">The Owner's Retreat</a><a href="#s-outdoors">Outdoor Living</a><a href="#s-amenities">Amenities</a><a href="#s-water">The Water</a><a href="#particulars">The Particulars</a><a href="#inquire">Private Viewing</a></div>
@@ -326,6 +404,19 @@ form{grid-template-columns:1fr!important}form > *{grid-column:auto!important}
 })();
 </script><script>
 (function(){
+  var lb=document.getElementById('lb'),im=lb.querySelector('img'),cap=lb.querySelector('.lbc');
+  var all=[].slice.call(document.querySelectorAll('.gal img')),n=all.length/2,i=0;
+  function show(k){i=(k+n)%n;im.src=all[i].getAttribute('src');cap.textContent=(i+1)+' / '+n;lb.classList.add('on');}
+  all.forEach(function(el,k){el.addEventListener('click',function(){show(k%n);});});
+  lb.querySelector('.lbp').addEventListener('click',function(e){e.stopPropagation();show(i-1);});
+  lb.querySelector('.lbn').addEventListener('click',function(e){e.stopPropagation();show(i+1);});
+  lb.addEventListener('click',function(e){if(e.target===lb||e.target.classList.contains('lbx'))lb.classList.remove('on');});
+  document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;if(e.key==='Escape')lb.classList.remove('on');if(e.key==='ArrowLeft')show(i-1);if(e.key==='ArrowRight')show(i+1);});
+  var x0=null;lb.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});
+  lb.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)show(dx<0?i+1:i-1);x0=null;});
+})();
+</script><script>
+(function(){
   var V={yt:'https://www.youtube-nocookie.com/embed/CWXLUyv1j4Q?autoplay=1&rel=0&modestbranding=1&playsinline=1',mp:'https://my.matterport.com/show/?m=nCJGMUMc3Ge&play=1&qs=1'};
   var m=document.getElementById('vmodal'),f=m.querySelector('iframe');
   function close(){m.classList.remove('on');f.src='about:blank';}
@@ -336,11 +427,18 @@ form{grid-template-columns:1fr!important}form > *{grid-column:auto!important}
   menu.addEventListener('click',function(e){if(e.target.tagName==='A'||e.target.classList.contains('x'))menu.classList.remove('on');});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();menu.classList.remove('on');}});
   var form=document.getElementById('viewform');
-  if(form){var note=document.createElement('p');note.id='formnote';form.appendChild(note);
-  form.addEventListener('submit',function(e){e.preventDefault();var d=new FormData(form);
-    var body='Name: '+(d.get('name')||'')+'\nPhone: '+(d.get('phone')||'')+'\nEmail: '+(d.get('email')||'')+'\nPreferred day: '+(d.get('day')||'')+'\nArriving by: '+(d.get('arrival')||'')+'\nRepresented by an agent: '+(d.get('agent')||'')+'\n\nI would like to arrange a private viewing of Governors Cut, 6118 Riverview Blvd.';
-    window.location.href='mailto:sbssrq@yahoo.com?subject='+encodeURIComponent('Private viewing request — Governors Cut')+'&body='+encodeURIComponent(body);
-    note.textContent='Your email app should open with the request ready to send. If it does not, call or text Steven at 941-539-9791.';note.style.display='block';});}
+  if(form){
+    var D=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],t0=new Date();
+    [].forEach.call(form.querySelectorAll('.day'),function(b){var d=new Date(t0.getFullYear(),t0.getMonth(),t0.getDate()+1+(+b.getAttribute('data-i')));b.querySelector('.dw').textContent=D[d.getDay()];b.querySelector('.dn').textContent=d.getDate();b.querySelector('.dm').textContent=M[d.getMonth()];b.setAttribute('data-v',D[d.getDay()]+', '+M[d.getMonth()]+' '+d.getDate());});
+    [].forEach.call(form.querySelectorAll('.opt'),function(b){b.addEventListener('click',function(){var g=b.getAttribute('data-group');[].forEach.call(form.querySelectorAll('.opt[data-group="'+g+'"]'),function(x){x.classList.remove('on');});b.classList.add('on');form.querySelector('input[name="'+g+'"]').value=b.getAttribute('data-v');});});
+    var note=document.createElement('p');note.id='formnote';note.style.cssText='margin:20px 0 0;font:300 15px/1.5 Jost,sans-serif;color:#C7C7C7';form.appendChild(note);
+    form.addEventListener('submit',function(e){e.preventDefault();var d=new FormData(form);
+      if(!d.get('day')||!d.get('time')){note.textContent='Please choose a day and a time.';return;}
+      if(!d.get('name')||!(d.get('phone')||d.get('email'))){note.textContent='Please add your name and a phone number or email.';return;}
+      var body='Requested viewing: '+d.get('day')+' at '+d.get('time')+'\nArriving by: '+d.get('arrival')+'\nRepresented by an agent: '+d.get('agent')+'\n\nName: '+d.get('name')+'\nPhone: '+(d.get('phone')||'')+'\nEmail: '+(d.get('email')||'')+'\n\nGovernors Cut — 6118 Riverview Blvd, Bradenton';
+      window.location.href='mailto:sbssrq@yahoo.com?subject='+encodeURIComponent('Private viewing request — '+d.get('day')+', '+d.get('time'))+'&body='+encodeURIComponent(body);
+      note.textContent='Your email app should open with the request ready to send. If not, call or text Steven at 941-539-9791.';});
+  }
 })();
 </script>
 </body>
