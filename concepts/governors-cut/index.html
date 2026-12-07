@@ -60,6 +60,11 @@ a{color:#161616}a:hover{color:#5C5C5C}
 .slot{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;padding:14px 16px;text-align:left}
 .slot b{font:400 15px/1 Jost,sans-serif}
 .slot span{font:300 12px/1 Jost,sans-serif;opacity:.7}
+.exact{margin-top:12px;padding:16px;border:1px dashed #333;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.exact.on{border-style:solid;border-color:#4A4A4A}
+.exlab{margin:0 8px 0 0;font:300 14px/1.4 Jost,sans-serif;color:#8A8A8A;flex-basis:100%}
+.exact.on .exlab{color:#C7C7C7;margin-bottom:4px}
+.exact .opt{min-height:42px;padding:0 14px;font-size:14px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:0}
 .seg .opt + .opt{border-left:0}
@@ -70,13 +75,27 @@ a{color:#161616}a:hover{color:#5C5C5C}
 .fld input::placeholder{color:#6E6E6E}
 .summary{margin:28px 0 14px;padding:16px 18px;border:1px solid #333;font:300 16px/1.4 Jost,sans-serif;color:#C7C7C7}
 .summary b{font-weight:400;color:#FFFFFF}
-.sgroup{display:grid;grid-template-columns:200px 1fr;gap:32px;padding:34px 0;border-top:1px solid #161616}
+.sgroup{display:grid;grid-template-columns:220px 1fr;gap:32px;padding:40px 0;border-top:1px solid #161616}
 .sgroup:last-child{border-bottom:1px solid #161616}
-.sglab{margin:6px 0 0;font:500 11px/1.4 Jost,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#161616}
-.sgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
-.spec{display:flex;flex-direction:column;gap:10px;padding-left:20px;border-left:1px solid #D8D8D8}
-.spec b{font:400 34px/1 'Bodoni Moda',Didot,serif;color:#161616;letter-spacing:-.01em}
-.spec span{font:400 12px/1.3 Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#5C5C5C}
+.sglab{margin:0;font:400 28px/1.1 'Bodoni Moda',Didot,serif;color:#161616}
+.sgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.spec{display:flex;flex-direction:column;gap:8px;padding-top:16px;border-top:1px solid #D6D6D6}
+.spec b{font:300 30px/1.15 Jost,sans-serif;color:#161616;letter-spacing:-.01em}
+.spec span{font:400 15px/1.4 Jost,sans-serif;color:#5C5C5C}
+#topnav{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:28px;padding:26px 44px;color:#FFFFFF;text-shadow:0 1px 14px rgba(0,0,0,.3);transition:background .45s ease,color .45s ease,padding .45s ease,box-shadow .45s ease}
+#topnav.solid{background:rgba(255,255,255,.97);color:#161616;padding:16px 44px;box-shadow:0 1px 0 rgba(0,0,0,.08);text-shadow:none}
+#topnav .brand{font-size:23px;letter-spacing:.01em;color:inherit;text-decoration:none;white-space:nowrap}
+#topnav .links{display:flex;gap:30px}
+#topnav .links a{position:relative;color:inherit;text-decoration:none;font:500 10.5px/1 Jost,sans-serif;letter-spacing:.22em;text-transform:uppercase;padding:8px 0;opacity:.9}
+#topnav .links a:after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .4s ease}
+#topnav .links a:hover:after,#topnav .links a.cur:after{transform:scaleX(1)}
+#topnav .navr{display:flex;align-items:center;gap:18px}
+#topnav .navcta{display:inline-flex;align-items:center;min-height:40px;padding:0 20px;border:1px solid currentColor;color:inherit;text-decoration:none;font:500 10.5px/1 Jost,sans-serif;letter-spacing:.22em;text-transform:uppercase;white-space:nowrap;transition:background .3s ease,color .3s ease}
+#topnav.solid .navcta{background:#161616;color:#FFFFFF;border-color:#161616}
+#topnav .navmenu{display:none;width:44px;height:44px;background:none;border:0;cursor:pointer;color:inherit;position:relative}
+#topnav .navmenu span{position:absolute;left:10px;right:10px;height:1px;background:currentColor;box-shadow:0 0 6px rgba(0,0,0,.2)}
+#topnav .navmenu span:first-child{top:18px}#topnav .navmenu span:last-child{top:26px}
+@media (max-width:1100px){#topnav .links{display:none}#topnav .navmenu{display:block}}
 .pin{position:relative;height:calc(min(100vh,1000px) * 2.4)}
 .pin-in{position:sticky;top:0;height:min(100vh,1000px)}
 .hero-img{animation:kb 10s cubic-bezier(.22,1,.36,1) both}
@@ -108,6 +127,24 @@ input,select,textarea{font:300 17px Jost,sans-serif;color:#FFFFFF;background:tra
 option{color:#161616}
 label{font:500 11px/1 Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#A3A3A3;display:flex;flex-direction:column;gap:6px}
 
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+
+#menu{position:fixed;inset:0;z-index:90;background:#FFFFFF;color:#161616;display:flex;flex-direction:column;padding:22px 44px 40px;box-sizing:border-box;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s linear .45s;overflow-y:auto}
+#menu.on{opacity:1;visibility:visible;transition:opacity .45s ease}
+#menu .mtop{display:flex;justify-content:space-between;align-items:center;padding-bottom:20px;border-bottom:1px solid #E2E2E2}
+#menu .mtop .sr{font-size:22px}
+#menu .x{background:none;border:0;color:#161616;font:500 10.5px/1 Jost,sans-serif;letter-spacing:.24em;text-transform:uppercase;cursor:pointer;min-height:44px;padding:0}
+#menu ol{list-style:none;margin:auto 0;padding:32px 0;display:flex;flex-direction:column}
+#menu li{border-bottom:1px solid #EFEFEF;opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .6s cubic-bezier(.22,1,.36,1)}
+#menu.on li{opacity:1;transform:none}
+#menu li:nth-child(2){transition-delay:.04s}#menu li:nth-child(3){transition-delay:.08s}#menu li:nth-child(4){transition-delay:.12s}#menu li:nth-child(5){transition-delay:.16s}#menu li:nth-child(6){transition-delay:.2s}#menu li:nth-child(7){transition-delay:.24s}#menu li:nth-child(8){transition-delay:.28s}
+#menu li a{display:flex;align-items:baseline;gap:18px;padding:14px 0;color:#161616;text-decoration:none;font:400 34px/1.1 'Bodoni Moda',Didot,serif}
+#menu li a i{font:500 10px/1 Jost,sans-serif;font-style:normal;letter-spacing:.2em;color:#8A8A8A;width:22px}
+#menu .mfoot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding-top:20px;border-top:1px solid #E2E2E2}
+#menu .mfoot p{margin:0;font:300 15px/1.5 Jost,sans-serif;color:#3D3D3D}
+#menu .mfoot a.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;background:#161616;color:#FFFFFF;text-decoration:none;font:500 10.5px/1 Jost,sans-serif;letter-spacing:.22em;text-transform:uppercase}
+@media (max-width:760px){#menu{padding:16px 22px 28px}#menu li a{font-size:28px;padding:12px 0}#menu .mfoot a.btn{width:100%;justify-content:center}}
+
 #lb{position:fixed;inset:0;z-index:110;background:rgba(10,10,10,.96);display:none;align-items:center;justify-content:center}
 #lb.on{display:flex}
 #lb img{max-width:92vw;max-height:84vh;object-fit:contain;display:block}
@@ -121,13 +158,8 @@ label{font:500 11px/1 Jost,sans-serif;letter-spacing:.2em;text-transform:upperca
 #vmodal.on{display:flex}
 #vmodal .box{position:relative;width:min(1200px,100%);aspect-ratio:16/9;background:#000}
 #vmodal iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-#vmodal .x,#menu .x{position:absolute;top:-52px;right:0;background:none;border:0;color:#FFFFFF;font:500 11px/1 Jost,sans-serif;letter-spacing:.26em;text-transform:uppercase;cursor:pointer;min-height:44px}
-#menu{position:fixed;inset:0;z-index:90;background:#161616;color:#FFFFFF;display:none;flex-direction:column;justify-content:center;padding:0 72px}
-#menu.on{display:flex}
-#menu .x{top:30px;right:48px}
-#menu a{display:block;color:#FFFFFF;text-decoration:none;font-family:'Bodoni Moda',Didot,serif;font-size:52px;line-height:1.25}
-#menu a:hover{color:#BDBDBD}
-@media (max-width:760px){#menu a{font-size:34px}#menu{padding:0 28px}#vmodal{padding:60px 12px}}
+#vmodal .x{position:absolute;top:-52px;right:0;background:none;border:0;color:#FFFFFF;font:500 11px/1 Jost,sans-serif;letter-spacing:.26em;text-transform:uppercase;cursor:pointer;min-height:44px}
+@media (max-width:760px){#vmodal{padding:60px 12px}}
 
 @media (max-width:760px){
 #p1 h1.sr{font-size:54px!important;line-height:.95!important}
@@ -135,7 +167,9 @@ label{font:500 11px/1 Jost,sans-serif;letter-spacing:.2em;text-transform:upperca
 #p1 .lab{font-size:9.5px!important;letter-spacing:.16em!important;line-height:1.6!important}
 #p1 [style*="padding:0 72px 72px"]{padding:0 24px 36px!important;gap:22px!important}
 #p1 [style*="padding:0 72px 72px"] > div:last-child{align-items:flex-start!important;flex-direction:row!important;gap:18px!important;align-items:center!important}
-#p1 [style*="padding:30px 48px"]{padding:20px 20px!important}
+#topnav{padding:16px 20px!important}#topnav.solid{padding:10px 20px!important}
+#topnav .brand{font-size:20px!important}
+#topnav .navcta{display:none!important}
 #p1 .pinB{left:24px!important;right:24px!important;bottom:40px!important}
 #p1 .pinB h2{font-size:42px!important}
 #p1 .pinB .it{font-size:19px!important}
@@ -187,28 +221,30 @@ section[style*="padding:0 72px 160px"] img{height:auto!important;aspect-ratio:16
 .book h2{font-size:38px!important}
 .sgroup{grid-template-columns:1fr!important;gap:18px!important;padding:28px 0!important}
 .sgrid{grid-template-columns:1fr 1fr!important;gap:26px 16px!important}
-.spec{padding-left:14px!important}.spec b{font-size:26px!important}.spec span{font-size:10.5px!important}
+.spec b{font-size:23px!important}.spec span{font-size:13px!important}
+.sglab{font-size:24px!important}
+.exact .opt{padding:0 10px!important;font-size:13px!important}
 #particulars .tx > div:first-child{margin-bottom:40px!important}
 footer{padding:36px 24px!important;font-size:12px!important}
-#menu a{font-size:32px!important}
 }
 </style>
 <noscript><style>.rv .frame,.rv-center .pimg,.rv-center .shade{clip-path:none!important}.rv .tx,.ln>span,.rv .gal,.rv .pimg{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
 <div class="root" style="font-family:Jost,sans-serif;color:#161616;background:#FFFFFF">
+<header id="topnav">
+<a href="#p1" class="brand sr">Governors Cut</a>
+<nav class="links" aria-label="Sections"><a href="#s-arrival" data-sec="s-arrival">The Arrival</a><a href="#s-inside" data-sec="s-inside">Interiors</a><a href="#s-retreat" data-sec="s-retreat">The Retreat</a><a href="#s-outdoors" data-sec="s-outdoors">Outdoors</a><a href="#s-amenities" data-sec="s-amenities">Amenities</a><a href="#gallery" data-sec="gallery">Gallery</a><a href="#particulars" data-sec="particulars">Particulars</a></nav>
+<div class="navr"><a href="#inquire" class="navcta">Schedule a visit</a><button id="menubtn" class="navmenu" type="button" aria-label="Open menu"><span></span><span></span></button></div>
+</header>
 
 
 <div>
 <section id="p1" class="rv pin" style="z-index:1">
 <div class="pgi pin-in" style="background:#161616">
-<img class="hero-img" src="img/v-drive.jpg" alt="The columned rotunda and circular brick drive at dusk" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:58% 50%">
+<img class="hero-img" src="img/v-drive.jpg" alt="The columned rotunda and circular brick drive at dusk" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:58% 28%">
 <img class="back-img" src="img/o-pierpool.jpg" alt="Pool, fire pit and lighted pier on the river at sunset" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);will-change:opacity,transform">
 <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 52%,rgba(0,0,0,.6) 100%)"></div>
-<div style="position:absolute;top:0;left:0;right:0;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:30px 48px;color:#FFFFFF">
-<button id="menubtn" class="pill" style="border:0;padding:0;color:#FFFFFF;gap:14px" aria-label="Open menu"><svg width="22" height="10" viewBox="0 0 22 10" aria-hidden="true"><path d="M0 1h22M0 9h22" stroke="currentColor" stroke-width="1.2"/></svg>Menu</button>
-<a href="#inquire" class="pill" style="color:#FFFFFF;width:180px">Inquire <span>+</span></a>
-</div>
 <div class="tx pinA" style="position:absolute;left:0;right:0;bottom:0;padding:0 72px 72px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:32px;color:#FFFFFF;text-shadow:0 2px 24px rgba(0,0,0,.35)">
 <div>
 <h1 class="sr" style="margin:0;font-size:104px;line-height:.9;letter-spacing:-.02em">Governors Cut</h1>
@@ -358,7 +394,7 @@ footer{padding:36px 24px!important;font-size:12px!important}
 <div><p class="lab" style="margin:0 0 22px;color:#5C5C5C">At a glance</p><h2 class="sr" style="margin:0;font-size:84px;line-height:.95;letter-spacing:-.02em">The Particulars</h2></div>
 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:28px"><span class="sr" style="font-size:44px">$6,299,000</span><a href="#inquire" class="pill" style="width:260px;background:#161616;color:#FFFFFF;border-color:#161616">Request a viewing <span>+</span></a></div>
 </div>
-<div class="sgroup"><p class="sglab">The Home</p><div class="sgrid"><div class="spec"><b>4</b><span>Private suites</span></div><div class="spec"><b>5 + 2</b><span>Full + half baths</span></div><div class="spec"><b>11,911</b><span>Sq ft living</span></div><div class="spec"><b>1973 · 2009</b><span>Built · renovated</span></div></div></div><div class="sgroup"><p class="sglab">Land &amp; Water</p><div class="sgrid"><div class="spec"><b>0.72</b><span>Acre lot</span></div><div class="spec"><b>202 ft</b><span>On the river</span></div><div class="spec"><b>400 ft</b><span>Private pier, 2025</span></div><div class="spec"><b>70 ft</b><span>Max vessel length</span></div></div></div><div class="sgroup"><p class="sglab">The Details</p><div class="sgrid"><div class="spec"><b>2025</b><span>New roof</span></div><div class="spec"><b>3-car</b><span>Garage</span></div><div class="spec"><b>$26,365</b><span>Annual taxes</span></div><div class="spec"><b>A4698309</b><span>MLS number</span></div></div></div>
+<div class="sgroup"><p class="sglab">The Home</p><div class="sgrid"><div class="spec"><b>4</b><span>Bedroom suites</span></div><div class="spec"><b>5 full, 2 half</b><span>Baths</span></div><div class="spec"><b>11,911</b><span>Square feet of living space</span></div><div class="spec"><b>1973 / 2009</b><span>Built, then renovated</span></div></div></div><div class="sgroup"><p class="sglab">Land &amp; Water</p><div class="sgrid"><div class="spec"><b>0.72</b><span>Acres</span></div><div class="spec"><b>202 ft</b><span>Of river frontage</span></div><div class="spec"><b>400 ft</b><span>Private pier, built 2025</span></div><div class="spec"><b>70 ft</b><span>Largest yacht the dock takes</span></div></div></div><div class="sgroup"><p class="sglab">The Details</p><div class="sgrid"><div class="spec"><b>2025</b><span>New roof</span></div><div class="spec"><b>3-car</b><span>Garage</span></div><div class="spec"><b>$26,365</b><span>Annual property taxes</span></div><div class="spec"><b>A4698309</b><span>MLS listing number</span></div></div></div>
 </div>
 </section>
 
@@ -391,12 +427,13 @@ footer{padding:36px 24px!important;font-size:12px!important}
 <p class="step"><i>1</i>Pick a day</p>
 <div class="days"><button type="button" class="opt day" data-group="day" data-i="0"><span class="dw">—</span><span class="dn">—</span><span class="dm">—</span></button><button type="button" class="opt day" data-group="day" data-i="1"><span class="dw">—</span><span class="dn">—</span><span class="dm">—</span></button><button type="button" class="opt day" data-group="day" data-i="2"><span class="dw">—</span><span class="dn">—</span><span class="dm">—</span></button><button type="button" class="opt day" data-group="day" data-i="3"><span class="dw">—</span><span class="dn">—</span><span class="dm">—</span></button><button type="button" class="opt day" data-group="day" data-i="4"><span class="dw">—</span><span class="dn">—</span><span class="dm">—</span></button><button type="button" class="opt day" data-group="day" data-i="5"><span class="dw">—</span><span class="dn">—</span><span class="dm">—</span></button><button type="button" class="opt day" data-group="day" data-i="6"><span class="dw">—</span><span class="dn">—</span><span class="dm">—</span></button></div>
 <p class="step"><i>2</i>Pick a time</p>
-<div class="slots"><button type="button" class="opt slot" data-group="time" data-v="Morning"><b>Morning</b><span>9 – 11 am</span></button><button type="button" class="opt slot" data-group="time" data-v="Midday"><b>Midday</b><span>11 am – 1 pm</span></button><button type="button" class="opt slot" data-group="time" data-v="Afternoon"><b>Afternoon</b><span>1 – 4 pm</span></button><button type="button" class="opt slot" data-group="time" data-v="Sunset"><b>Sunset</b><span>Golden hour</span></button></div>
+<div class="slots"><button type="button" class="opt slot" data-group="slot" data-v="Morning"><b>Morning</b><span>9 – 11 am</span></button><button type="button" class="opt slot" data-group="slot" data-v="Midday"><b>Midday</b><span>11 am – 1 pm</span></button><button type="button" class="opt slot" data-group="slot" data-v="Afternoon"><b>Afternoon</b><span>1 – 4 pm</span></button><button type="button" class="opt slot" data-group="slot" data-v="Sunset"><b>Sunset</b><span>Golden hour</span></button></div>
+<div class="exact" id="exact"><p class="exlab">Choose a time window above to see exact times.</p></div>
 <div class="two">
 <div><p class="step"><i>3</i>Arriving by</p><div class="seg"><button type="button" class="opt on" data-group="arrival" data-v="Car">Car</button><button type="button" class="opt" data-group="arrival" data-v="Boat">Boat</button></div></div>
 <div><p class="step"><i>4</i>Working with an agent?</p><div class="seg"><button type="button" class="opt on" data-group="agent" data-v="No">No</button><button type="button" class="opt" data-group="agent" data-v="Yes">Yes</button></div></div>
 </div>
-<input type="hidden" name="day"><input type="hidden" name="time"><input type="hidden" name="arrival" value="Car"><input type="hidden" name="agent" value="No">
+<input type="hidden" name="day"><input type="hidden" name="slot"><input type="hidden" name="time"><input type="hidden" name="arrival" value="Car"><input type="hidden" name="agent" value="No">
 <p class="step"><i>5</i>Your details</p>
 <div class="fields">
 <label class="fld"><span>Name</span><input name="name" type="text" autocomplete="name" placeholder="Full name"></label>
@@ -418,9 +455,16 @@ footer{padding:36px 24px!important;font-size:12px!important}
 </div>
 <div id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer"><button class="lbx" type="button">Close ✕</button><button class="lbp" type="button" aria-label="Previous photo">‹</button><img alt=""><button class="lbn" type="button" aria-label="Next photo">›</button><p class="lbc"></p></div>
 <div id="vmodal" role="dialog" aria-modal="true" aria-label="Video"><div class="box"><button class="x" type="button" aria-label="Close">Close ✕</button><iframe allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen title="Governors Cut"></iframe></div></div>
-<div id="menu" role="dialog" aria-modal="true" aria-label="Menu"><button class="x" type="button">Close ✕</button>
-<a href="#s-arrival">The Arrival</a><a href="#s-inside">Interiors</a><a href="#s-retreat">The Owner's Retreat</a><a href="#s-outdoors">Outdoor Living</a><a href="#s-amenities">Amenities</a><a href="#s-water">The Water</a><a href="#particulars">The Particulars</a><a href="#inquire">Private Viewing</a></div>
+<div id="menu" role="dialog" aria-modal="true" aria-label="Menu"><div class="mtop"><span class="sr">Governors Cut</span><button class="x" type="button">Close ✕</button></div><ol><li><a href="#s-arrival"><i>01</i>The Arrival</a></li><li><a href="#s-inside"><i>02</i>Interiors</a></li><li><a href="#s-retreat"><i>03</i>The Owner's Retreat</a></li><li><a href="#s-outdoors"><i>04</i>Outdoor Living</a></li><li><a href="#s-amenities"><i>05</i>Amenities</a></li><li><a href="#gallery"><i>06</i>The Gallery</a></li><li><a href="#particulars"><i>07</i>The Particulars</a></li><li><a href="#inquire"><i>08</i>Private Viewing</a></li></ol><div class="mfoot"><p>Steven Sanchez · <a href="tel:+19415399791" style="color:#161616">941-539-9791</a></p><a class="btn" href="#inquire">Schedule a visit</a></div></div>
 <script>
+(function(){var n=document.getElementById('topnav'),hero=document.getElementById('p1');if(!n)return;
+function solid(){n.classList.toggle('solid',hero.getBoundingClientRect().bottom<80);}window.addEventListener('scroll',solid,{passive:true});solid();
+var links=[].slice.call(n.querySelectorAll('.links a'));if(!('IntersectionObserver' in window))return;
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)links.forEach(function(l){l.classList.toggle('cur',l.getAttribute('data-sec')===e.target.id);});});},{rootMargin:'-45% 0px -50% 0px'});
+links.forEach(function(l){var t=document.getElementById(l.getAttribute('data-sec'));if(t)io.observe(t);});})();
+</script>
+<script>
+if('scrollRestoration' in history){history.scrollRestoration='manual';}if(!location.hash){window.scrollTo(0,0);window.addEventListener('load',function(){window.scrollTo(0,0);});}
 (function(){var w=document.getElementById('p1');if(!w)return;var back=w.querySelector('.back-img'),A=w.querySelector('.pinA'),B=w.querySelector('.pinB');
 function cl(x){return Math.max(0,Math.min(1,x));}function ease(x){return x*x*(3-2*x);}
 var tick=false;function run(){tick=false;var r=w.getBoundingClientRect(),tot=w.offsetHeight-w.firstElementChild.offsetHeight,pr=tot>0?cl(-r.top/tot):0;
@@ -462,20 +506,24 @@ window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimation
   m.addEventListener('click',function(e){if(e.target===m||e.target.classList.contains('x'))close();});
   var menu=document.getElementById('menu');
   document.getElementById('menubtn').addEventListener('click',function(){menu.classList.add('on');});
-  menu.addEventListener('click',function(e){if(e.target.tagName==='A'||e.target.classList.contains('x'))menu.classList.remove('on');});
+  menu.addEventListener('click',function(e){if(e.target.closest('a')||e.target.classList.contains('x'))menu.classList.remove('on');});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();menu.classList.remove('on');}});
   var form=document.getElementById('viewform');
   if(form){
-    var D=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],t0=new Date();
-    [].forEach.call(form.querySelectorAll('.day'),function(b){var d=new Date(t0.getFullYear(),t0.getMonth(),t0.getDate()+1+(+b.getAttribute('data-i')));b.querySelector('.dw').textContent=D[d.getDay()];b.querySelector('.dn').textContent=d.getDate();b.querySelector('.dm').textContent=M[d.getMonth()];b.setAttribute('data-v',['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][d.getDay()]+', '+M[d.getMonth()]+' '+d.getDate());});
-    [].forEach.call(form.querySelectorAll('.opt'),function(b){b.addEventListener('click',function(){var g=b.getAttribute('data-group');[].forEach.call(form.querySelectorAll('.opt[data-group="'+g+'"]'),function(x){x.classList.remove('on');});b.classList.add('on');form.querySelector('input[name="'+g+'"]').value=b.getAttribute('data-v');sum();});});
-    function sum(){var v=function(n){return form.querySelector('input[name="'+n+'"]').value;};var el=document.getElementById('bsum');if(!v('day')||!v('time')){el.textContent='Choose a day and a time above.';return;}el.innerHTML='<b>'+v('day')+' · '+v('time')+'</b> · Arriving by '+v('arrival').toLowerCase()+(v('agent')==='Yes'?' · with my agent':'');}
+    var D=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],DL=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],t0=new Date();
+    var T={Morning:['9:00 AM','9:30 AM','10:00 AM','10:30 AM'],Midday:['11:00 AM','11:30 AM','12:00 PM','12:30 PM'],Afternoon:['1:00 PM','1:30 PM','2:00 PM','2:30 PM','3:00 PM','3:30 PM'],Sunset:['4:30 PM','5:00 PM','5:30 PM']};
+    [].forEach.call(form.querySelectorAll('.day'),function(b){var d=new Date(t0.getFullYear(),t0.getMonth(),t0.getDate()+1+(+b.getAttribute('data-i')));b.querySelector('.dw').textContent=D[d.getDay()];b.querySelector('.dn').textContent=d.getDate();b.querySelector('.dm').textContent=M[d.getMonth()];b.setAttribute('data-v',DL[d.getDay()]+', '+M[d.getMonth()]+' '+d.getDate());});
+    function inp(n){return form.querySelector('input[name="'+n+'"]');}
+    function sum(){var el=document.getElementById('bsum');if(!inp('day').value||!inp('time').value){el.textContent=!inp('day').value?'Choose a day and a time above.':(!inp('slot').value?'Choose a time above.':'Now choose an exact time.');return;}el.innerHTML='<b>'+inp('day').value+' at '+inp('time').value+'</b> · Arriving by '+inp('arrival').value.toLowerCase()+(inp('agent').value==='Yes'?' · with my agent':'');}
+    form.addEventListener('click',function(e){var b=e.target.closest('.opt');if(!b)return;var g=b.getAttribute('data-group');[].forEach.call(form.querySelectorAll('.opt[data-group="'+g+'"]'),function(x){x.classList.remove('on');});b.classList.add('on');inp(g).value=b.getAttribute('data-v');
+      if(g==='slot'){inp('time').value='';var ex=document.getElementById('exact');ex.classList.add('on');ex.innerHTML='<p class="exlab">'+b.getAttribute('data-v')+' — choose an exact time</p>'+T[b.getAttribute('data-v')].map(function(t){return '<button type="button" class="opt" data-group="time" data-v="'+t+'">'+t+'</button>';}).join('');}
+      sum();});
     var note=document.createElement('p');note.id='formnote';note.style.cssText='margin:20px 0 0;font:300 15px/1.5 Jost,sans-serif;color:#C7C7C7';form.appendChild(note);
     form.addEventListener('submit',function(e){e.preventDefault();var d=new FormData(form);
-      if(!d.get('day')||!d.get('time')){note.textContent='Please choose a day and a time.';return;}
+      if(!d.get('day')||!d.get('time')){note.textContent='Please choose a day and an exact time.';return;}
       if(!d.get('name')||!(d.get('phone')||d.get('email'))){note.textContent='Please add your name and a phone number or email.';return;}
-      var body='Requested viewing: '+d.get('day')+' at '+d.get('time')+'\nArriving by: '+d.get('arrival')+'\nRepresented by an agent: '+d.get('agent')+'\n\nName: '+d.get('name')+'\nPhone: '+(d.get('phone')||'')+'\nEmail: '+(d.get('email')||'')+'\n\nGovernors Cut — 6118 Riverview Blvd, Bradenton';
-      window.location.href='mailto:sbssrq@yahoo.com?subject='+encodeURIComponent('Private viewing request — '+d.get('day')+', '+d.get('time'))+'&body='+encodeURIComponent(body);
+      var body='Requested viewing: '+d.get('day')+' at '+d.get('time')+' ('+d.get('slot')+')\nArriving by: '+d.get('arrival')+'\nRepresented by an agent: '+d.get('agent')+'\n\nName: '+d.get('name')+'\nPhone: '+(d.get('phone')||'')+'\nEmail: '+(d.get('email')||'')+'\n\nGovernors Cut — 6118 Riverview Blvd, Bradenton';
+      window.location.href='mailto:sbssrq@yahoo.com?subject='+encodeURIComponent('Private viewing request — '+d.get('day')+' at '+d.get('time'))+'&body='+encodeURIComponent(body);
       note.textContent='Your email app should open with the request ready to send. If not, call or text Steven at 941-539-9791.';});
   }
 })();
