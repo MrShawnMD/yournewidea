@@ -265,6 +265,131 @@
    ]
   },
   {
+   "day": "sun1206",
+   "name": "Nico Collins 40+ rec yds",
+   "mkt": "Receiving yards",
+   "cost": 99.99,
+   "pays": 141.84,
+   "r": "P",
+   "game": "HOU @ PIT",
+   "espn": {
+    "event": "401873107",
+    "player": "Nico Collins",
+    "stat": "receivingYards",
+    "cat": "receiving",
+    "target": 40
+   }
+  },
+  {
+   "day": "sun1206",
+   "name": "Tank Dell 20+ rec yds",
+   "mkt": "Receiving yards",
+   "cost": 100,
+   "pays": 150.16,
+   "r": "P",
+   "game": "HOU @ PIT",
+   "espn": {
+    "event": "401873107",
+    "player": "Tank Dell",
+    "stat": "receivingYards",
+    "cat": "receiving",
+    "target": 20
+   }
+  },
+  {
+   "day": "sun1206",
+   "name": "Woody Marks 10+ rec yds",
+   "mkt": "Receiving yards",
+   "cost": 99.99,
+   "pays": 182.66,
+   "r": "P",
+   "game": "HOU @ PIT",
+   "espn": {
+    "event": "401873107",
+    "player": "Woody Marks",
+    "stat": "receivingYards",
+    "cat": "receiving",
+    "target": 10
+   }
+  },
+  {
+   "day": "sun1206",
+   "name": "Dalton Schultz 15+ rec yds",
+   "mkt": "Receiving yards",
+   "cost": 100,
+   "pays": 147.99,
+   "r": "P",
+   "game": "HOU @ PIT",
+   "espn": {
+    "event": "401873107",
+    "player": "Dalton Schultz",
+    "stat": "receivingYards",
+    "cat": "receiving",
+    "target": 15
+   }
+  },
+  {
+   "day": "sun1206",
+   "name": "4-pick combo",
+   "cost": 100,
+   "pays": 412.54,
+   "r": "P",
+   "legs": [
+    {
+     "name": "Dalton Schultz 15+ rec yds",
+     "mkt": "Receiving yards",
+     "r": "P",
+     "game": "HOU @ PIT",
+     "espn": {
+      "event": "401873107",
+      "player": "Dalton Schultz",
+      "stat": "receivingYards",
+      "cat": "receiving",
+      "target": 15
+     }
+    },
+    {
+     "name": "Nico Collins 30+ rec yds",
+     "mkt": "Receiving yards",
+     "r": "P",
+     "game": "HOU @ PIT",
+     "espn": {
+      "event": "401873107",
+      "player": "Nico Collins",
+      "stat": "receivingYards",
+      "cat": "receiving",
+      "target": 30
+     }
+    },
+    {
+     "name": "Tank Dell 10+ rec yds",
+     "mkt": "Receiving yards",
+     "r": "P",
+     "game": "HOU @ PIT",
+     "espn": {
+      "event": "401873107",
+      "player": "Tank Dell",
+      "stat": "receivingYards",
+      "cat": "receiving",
+      "target": 10
+     }
+    },
+    {
+     "name": "Woody Marks 10+ rec yds",
+     "mkt": "Receiving yards",
+     "r": "P",
+     "game": "HOU @ PIT",
+     "espn": {
+      "event": "401873107",
+      "player": "Woody Marks",
+      "stat": "receivingYards",
+      "cat": "receiving",
+      "target": 10
+     }
+    }
+   ]
+  },
+  {
    "day": "mon",
    "name": "3-pick combo",
    "cost": 100,

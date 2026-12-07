@@ -73,7 +73,8 @@ const GAMES={
   '401873095':{label:'SF @ NYG · 1:00 PM'},
   '401873101':{label:'LAC @ TB · 1:00 PM'},
   '401873104':{label:'PHI @ ARI · 4:05 PM'},
-  '401873105':{label:'BUF @ NE · 4:25 PM'}
+  '401873105':{label:'BUF @ NE · 4:25 PM'},
+  '401873107':{label:'HOU @ PIT · 8:20 PM'}
 };
 // pre = chance shown in the app before kickoff; sd = typical full-game spread for that stat
 const LEGS={
@@ -85,7 +86,13 @@ const LEGS={
   mcbride40:{game:'401873104',player:'Trey McBride',    stat:'recYds', target:40,pre:.69,sd:28,label:'Trey McBride: 40+ receiving yards'},
   cook70:   {game:'401873105',player:'James Cook III',  stat:'rushYds',target:70,pre:.71,sd:32,label:'James Cook III: 70+ rushing yards'},
   cook60:   {game:'401873105',player:'James Cook III',  stat:'rushYds',target:60,pre:.80,sd:32,label:'James Cook III: 60+ rushing yards'},
-  shakir25: {game:'401873105',player:'Khalil Shakir',   stat:'recYds', target:25,pre:.70,sd:22,label:'Khalil Shakir: 25+ receiving yards'}
+  shakir25: {game:'401873105',player:'Khalil Shakir',   stat:'recYds', target:25,pre:.70,sd:22,label:'Khalil Shakir: 25+ receiving yards'},
+  collins40:{game:'401873107',player:'Nico Collins',  stat:'recYds',target:40,pre:.69,sd:28,label:'Nico Collins: 40+ receiving yards'},
+  collins30:{game:'401873107',player:'Nico Collins',  stat:'recYds',target:30,pre:.79,sd:28,label:'Nico Collins: 30+ receiving yards'},
+  dell20:   {game:'401873107',player:'Tank Dell',     stat:'recYds',target:20,pre:.65,sd:22,label:'Tank Dell: 20+ receiving yards'},
+  dell10:   {game:'401873107',player:'Tank Dell',     stat:'recYds',target:10,pre:.82,sd:22,label:'Tank Dell: 10+ receiving yards'},
+  marks10:  {game:'401873107',player:'Woody Marks',   stat:'recYds',target:10,pre:.53,sd:14,label:'Woody Marks: 10+ receiving yards'},
+  schultz15:{game:'401873107',player:'Dalton Schultz',stat:'recYds',target:15,pre:.66,sd:20,label:'Dalton Schultz: 15+ receiving yards'}
 };
 const SINGLES=[
   {leg:'gibbs70',cost:100,pays:123.27},
@@ -94,11 +101,16 @@ const SINGLES=[
   {leg:'irving70',cost:99.99,pays:136.21},
   {leg:'mcbride40',cost:99.99,pays:141.84},
   {leg:'cook70',cost:100,pays:138.04},
-  {leg:'shakir25',cost:99.99,pays:139.91}
+  {leg:'shakir25',cost:99.99,pays:139.91},
+  {leg:'collins40',cost:99.99,pays:141.84},
+  {leg:'dell20',cost:100,pays:150.16},
+  {leg:'marks10',cost:99.99,pays:182.66},
+  {leg:'schultz15',cost:100,pays:147.99}
 ];
 const COMBOS=[
   {name:'4-pick combo (Williams / Gibbs / Kittle / Irving)',cost:99.98,pays:280.26,legs:['jwill30','gibbs70','kittle30','irving70']},
-  {name:'3-pick combo (Shakir / Cook / McBride)',cost:99.99,pays:249.62,legs:['shakir25','cook60','mcbride40']}
+  {name:'3-pick combo (Shakir / Cook / McBride)',cost:99.99,pays:249.62,legs:['shakir25','cook60','mcbride40']},
+  {name:'4-pick combo (Schultz / Collins / Dell / Marks)',cost:100,pays:412.54,legs:['schultz15','collins30','dell10','marks10']}
 ];
 const UNIT={under:'pts',passYds:'pass yds',rec:'catches',rushYds:'rush yds',recYds:'rec yds',rushAtt:'carries',td:'TD'};
 
