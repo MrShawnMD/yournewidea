@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Sunday Bets: Week 13 — Live</title>
+<title>Week 13 Bets — Live</title>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#F1F3F2;--card:#fff;--ink:#10261C;--ink2:#34433c;--mute:#6b7a72;--line:#dfe4e1;--track:#e6ebe8;
@@ -55,7 +55,7 @@ h2{font-family:'Bricolage Grotesque',sans-serif;font-size:20px;margin:22px 0 10p
 </head>
 <body>
 <header><div class="wrap">
-  <h1>🏈 Sunday Bets · Week 13</h1>
+  <h1>🏈 Week 13 Bets · Sun + MNF</h1>
   <div class="sub"><span class="dot"></span><span id="upd">Loading live stats from ESPN…</span><span>· updates every 30 seconds</span></div>
 </div></header>
 <div class="wrap">
@@ -74,7 +74,8 @@ const GAMES={
   '401873101':{label:'LAC @ TB · 1:00 PM'},
   '401873104':{label:'PHI @ ARI · 4:05 PM'},
   '401873105':{label:'BUF @ NE · 4:25 PM'},
-  '401873107':{label:'HOU @ PIT · 8:20 PM'}
+  '401873107':{label:'HOU @ PIT · 8:20 PM'},
+  '401873108':{label:'Mon: DAL @ SEA · 8:15 PM'}
 };
 // pre = chance shown in the app before kickoff; sd = typical full-game spread for that stat
 const LEGS={
@@ -92,7 +93,11 @@ const LEGS={
   dell20:   {game:'401873107',player:'Tank Dell',     stat:'recYds',target:20,pre:.65,sd:22,label:'Tank Dell: 20+ receiving yards'},
   dell10:   {game:'401873107',player:'Tank Dell',     stat:'recYds',target:10,pre:.82,sd:22,label:'Tank Dell: 10+ receiving yards'},
   marks10:  {game:'401873107',player:'Woody Marks',   stat:'recYds',target:10,pre:.53,sd:14,label:'Woody Marks: 10+ receiving yards'},
-  schultz15:{game:'401873107',player:'Dalton Schultz',stat:'recYds',target:15,pre:.66,sd:20,label:'Dalton Schultz: 15+ receiving yards'}
+  schultz15:{game:'401873107',player:'Dalton Schultz',stat:'recYds',target:15,pre:.66,sd:20,label:'Dalton Schultz: 15+ receiving yards'},
+  charb60:{game:'401873108',player:'Zach Charbonnet',   stat:'rushYds',target:60,pre:.69,sd:30,label:'Zach Charbonnet: 60+ rushing yards'},
+  charb50:{game:'401873108',player:'Zach Charbonnet',   stat:'rushYds',target:50,pre:.78,sd:30,label:'Zach Charbonnet: 50+ rushing yards'},
+  jsn80:  {game:'401873108',player:'Jaxon Smith-Njigba',stat:'recYds', target:80,pre:.76,sd:32,label:'Jaxon Smith-Njigba: 80+ receiving yards'},
+  jsn70:  {game:'401873108',player:'Jaxon Smith-Njigba',stat:'recYds', target:70,pre:.82,sd:32,label:'Jaxon Smith-Njigba: 70+ receiving yards'}
 };
 const SINGLES=[
   {leg:'gibbs70',cost:100,pays:123.27},
@@ -105,12 +110,15 @@ const SINGLES=[
   {leg:'collins40',cost:99.99,pays:141.84},
   {leg:'dell20',cost:100,pays:150.16},
   {leg:'marks10',cost:99.99,pays:182.66},
-  {leg:'schultz15',cost:100,pays:147.99}
+  {leg:'schultz15',cost:100,pays:147.99},
+  {leg:'charb60',cost:199.99,pays:283.68},
+  {leg:'jsn80',cost:199.99,pays:258.80}
 ];
 const COMBOS=[
   {name:'4-pick combo (Williams / Gibbs / Kittle / Irving)',cost:99.98,pays:280.26,legs:['jwill30','gibbs70','kittle30','irving70']},
   {name:'3-pick combo (Shakir / Cook / McBride)',cost:99.99,pays:249.62,legs:['shakir25','cook60','mcbride40']},
-  {name:'4-pick combo (Schultz / Collins / Dell / Marks)',cost:100,pays:412.54,legs:['schultz15','collins30','dell10','marks10']}
+  {name:'4-pick combo (Schultz / Collins / Dell / Marks)',cost:100,pays:412.54,legs:['schultz15','collins30','dell10','marks10']},
+  {name:'MNF 2-pick combo (Smith-Njigba / Charbonnet)',cost:199.97,pays:307.07,legs:['jsn70','charb50']}
 ];
 const UNIT={under:'pts',passYds:'pass yds',rec:'catches',rushYds:'rush yds',recYds:'rec yds',rushAtt:'carries',td:'TD'};
 

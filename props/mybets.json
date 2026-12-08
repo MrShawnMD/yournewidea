@@ -1,6 +1,12 @@
 {
- "updated": "2026-12-06",
+ "updated": "2026-12-07",
  "days": [
+  {
+   "id": "mon1207",
+   "label": "Mon Dec 7",
+   "sub": "Monday Night Football",
+   "link": "/week13-bets/"
+  },
   {
    "id": "sun1206",
    "label": "Sun Dec 6",
@@ -43,6 +49,73 @@
   }
  ],
  "bets": [
+  {
+   "day": "mon1207",
+   "name": "Zach Charbonnet 60+ rush yds",
+   "mkt": "Rushing yards",
+   "cost": 199.99,
+   "pays": 283.68,
+   "r": "P",
+   "game": "DAL @ SEA",
+   "espn": {
+    "event": "401873108",
+    "player": "Zach Charbonnet",
+    "stat": "rushingYards",
+    "cat": "rushing",
+    "target": 60
+   }
+  },
+  {
+   "day": "mon1207",
+   "name": "Jaxon Smith-Njigba 80+ rec yds",
+   "mkt": "Receiving yards",
+   "cost": 199.99,
+   "pays": 258.8,
+   "r": "P",
+   "game": "DAL @ SEA",
+   "espn": {
+    "event": "401873108",
+    "player": "Jaxon Smith-Njigba",
+    "stat": "receivingYards",
+    "cat": "receiving",
+    "target": 80
+   }
+  },
+  {
+   "day": "mon1207",
+   "name": "2-pick combo",
+   "cost": 199.97,
+   "pays": 307.07,
+   "r": "P",
+   "legs": [
+    {
+     "name": "Jaxon Smith-Njigba 70+ rec yds",
+     "mkt": "Receiving yards",
+     "r": "P",
+     "game": "DAL @ SEA",
+     "espn": {
+      "event": "401873108",
+      "player": "Jaxon Smith-Njigba",
+      "stat": "receivingYards",
+      "cat": "receiving",
+      "target": 70
+     }
+    },
+    {
+     "name": "Zach Charbonnet 50+ rush yds",
+     "mkt": "Rushing yards",
+     "r": "P",
+     "game": "DAL @ SEA",
+     "espn": {
+      "event": "401873108",
+      "player": "Zach Charbonnet",
+      "stat": "rushingYards",
+      "cat": "rushing",
+      "target": 50
+     }
+    }
+   ]
+  },
   {
    "day": "sun1206",
    "name": "Jahmyr Gibbs 70+ rush yds",
