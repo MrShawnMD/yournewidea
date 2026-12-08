@@ -76,14 +76,23 @@ const LEGS={
   charb60:{game:'401873108',player:'Zach Charbonnet',   stat:'rushYds',target:60,pre:.69,sd:30,label:'Zach Charbonnet: 60+ rushing yards'},
   charb50:{game:'401873108',player:'Zach Charbonnet',   stat:'rushYds',target:50,pre:.78,sd:30,label:'Zach Charbonnet: 50+ rushing yards'},
   jsn80:  {game:'401873108',player:'Jaxon Smith-Njigba',stat:'recYds', target:80,pre:.76,sd:32,label:'Jaxon Smith-Njigba: 80+ receiving yards'},
-  jsn70:  {game:'401873108',player:'Jaxon Smith-Njigba',stat:'recYds', target:70,pre:.82,sd:32,label:'Jaxon Smith-Njigba: 70+ receiving yards'}
+  jsn70:  {game:'401873108',player:'Jaxon Smith-Njigba',stat:'recYds', target:70,pre:.82,sd:32,label:'Jaxon Smith-Njigba: 70+ receiving yards'},
+  seawin: {game:'401873108',player:'Seahawks',team:'SEA',stat:'win',target:1,pre:.71,label:'Seahawks to win'},
+  lamb50: {game:'401873108',player:'CeeDee Lamb',       stat:'recYds', target:50, pre:.80,sd:30,label:'CeeDee Lamb: 50+ receiving yards'},
+  pick40: {game:'401873108',player:'George Pickens',    stat:'recYds', target:40, pre:.76,sd:28,label:'George Pickens: 40+ receiving yards'},
+  jsn100: {game:'401873108',player:'Jaxon Smith-Njigba',stat:'recYds', target:100,pre:.62,sd:32,label:'Jaxon Smith-Njigba: 100+ receiving yards'},
+  jwil40: {game:'401873108',player:'Javonte Williams',  stat:'rushYds',target:40, pre:.72,sd:25,label:'Javonte Williams: 40+ rushing yards'},
+  jwiltd: {game:'401873108',player:'Javonte Williams',  stat:'td',     target:1,  pre:.54,label:'Javonte Williams: 1+ touchdowns'},
+  jsntd:  {game:'401873108',player:'Jaxon Smith-Njigba',stat:'td',     target:1,  pre:.61,label:'Jaxon Smith-Njigba: 1+ touchdowns'},
+  charbtd:{game:'401873108',player:'Zach Charbonnet',   stat:'td',     target:1,  pre:.63,label:'Zach Charbonnet: 1+ touchdowns'}
 };
 const SINGLES=[
   {leg:'charb60',cost:199.99,pays:283.68},
   {leg:'jsn80',cost:199.99,pays:258.80}
 ];
 const COMBOS=[
-  {name:'2-pick combo (Smith-Njigba / Charbonnet)',cost:199.97,pays:307.07,legs:['jsn70','charb50']}
+  {name:'2-pick combo (Smith-Njigba / Charbonnet)',cost:199.97,pays:307.07,legs:['jsn70','charb50']},
+  {name:'9-pick combo (long shot)',cost:24.99,pays:544.66,legs:['seawin','lamb50','pick40','jsn100','jwil40','charb50','jwiltd','jsntd','charbtd']}
 ];
 const UNIT={under:'pts',passYds:'pass yds',rec:'catches',rushYds:'rush yds',recYds:'rec yds',rushAtt:'carries',td:'TD'};
 
@@ -117,6 +126,11 @@ function legStatus(id){
   }
   if(L.unknown)return{cur:null,p:L.pre,state:'pre',unknown:true};
   const g=STATE.games[L.game];const pl=STATE.players[L.game+'|'+norm(L.player)]||{};
+  if(L.stat==='win'){const f=remaining(g);const st=g?g.state:'pre';
+    const mine=g?(g.home===L.team?+g.homeScore:+g.awayScore):0,theirs=g?(g.home===L.team?+g.awayScore:+g.homeScore):0;const cur=mine-theirs;
+    if(st==='post'||(g&&f===0))return{cur,p:cur>0?1:0,state:cur>0?'hit':'lost'};
+    const sd=13.5,m0=sd*invPhi(L.pre);const p=Phi((cur+m0*f)/(sd*Math.sqrt(Math.max(f,.0001))));
+    return{cur,p:Math.min(.999,Math.max(.001,p)),state:st==='in'?'live':'pre'}}
   if(L.stat==='under'){const cur=g?(+g.homeScore||0)+(+g.awayScore||0):0;const f=remaining(g);const st=g?g.state:'pre';
     if(cur>L.target)return{cur,p:0,state:'lost'};
     if(st==='post'||f===0)return{cur,p:1,state:'hit'};
@@ -139,10 +153,11 @@ function legHTML(id,small){
   const L=LEGS[id],S=legStatus(id);
   if(L.unknown)return `<div class="leg"><div class="row"><span class="nm">${L.label}</span><span class="val">tap “View 1 more” in the app and tell me</span></div><div class="legpct">Estimated from the combo price: ~${pct(L.pre)}</div></div>`;
   let viz;
-  if(L.stat==='td'){viz=`<div class="tds" data-tip="${L.player}: ${S.cur} touchdown${S.cur==1?'':'s'}"><span class="${S.cur>=1?'on':''}"></span><span style="border:0;width:auto;height:auto;font-size:13px;color:var(--ink2)">${S.cur} TD</span></div>`}
+  if(L.stat==='win'){const g=STATE.games[L.game]||{};const m=S.cur;viz=`<div class="legpct">${L.team} ${m>0?'leads by '+m:m<0?'trails by '+(-m):'tied'}</div>`}
+  else if(L.stat==='td'){viz=`<div class="tds" data-tip="${L.player}: ${S.cur} touchdown${S.cur==1?'':'s'}"><span class="${S.cur>=1?'on':''}"></span><span style="border:0;width:auto;height:auto;font-size:13px;color:var(--ink2)">${S.cur} TD</span></div>`}
   else{const max=Math.max(L.target*1.35,S.cur*1.05);const w=Math.min(100,S.cur/max*100),tp=L.target/max*100;
     viz=`<div class="bar" data-tip="${L.no?L.player+': '+S.cur+' '+UNIT[L.stat]+', must stay under '+L.target:L.stat==='under'?L.player+': '+S.cur+' total points, must stay under '+L.target:L.player+': '+S.cur+' '+UNIT[L.stat]+' of '+L.target+' needed'}"><div class="f" style="width:${w}%;background:${S.state==='hit'?'var(--hit)':S.state==='lost'?'#b9c2bd':'var(--fill)'}"></div><div class="t" style="left:${tp}%"></div><div class="tl" style="left:${tp}%">${L.target}</div></div>`}
-  return `<div class="leg"><div class="row"><span class="nm">${L.label}${pill(S.state)}</span><span class="val">${L.stat==='td'?'':L.no?S.cur+' '+UNIT[L.stat]+' · must stay under '+L.target:L.stat==='under'?S.cur+' pts scored · line '+L.target:S.cur+' / '+L.target+' '+UNIT[L.stat]}</span></div>${viz}${small?`<div class="legpct">Chance: ${pct(S.p)}</div>`:''}</div>`;
+  return `<div class="leg"><div class="row"><span class="nm">${L.label}${pill(S.state)}</span><span class="val">${L.stat==='td'||L.stat==='win'?'':L.no?S.cur+' '+UNIT[L.stat]+' · must stay under '+L.target:L.stat==='under'?S.cur+' pts scored · line '+L.target:S.cur+' / '+L.target+' '+UNIT[L.stat]}</span></div>${viz}${small?`<div class="legpct">Chance: ${pct(S.p)}</div>`:''}</div>`;
 }
 
 function render(){

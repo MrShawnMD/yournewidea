@@ -117,6 +117,104 @@
    ]
   },
   {
+   "day": "mon1207",
+   "name": "9-pick combo",
+   "cost": 24.99,
+   "pays": 544.66,
+   "r": "P",
+   "legs": [
+    {
+     "name": "Seahawks to win",
+     "mkt": "Moneyline",
+     "r": "P",
+     "game": "DAL @ SEA"
+    },
+    {
+     "name": "CeeDee Lamb 50+ rec yds",
+     "mkt": "Receiving yards",
+     "r": "P",
+     "game": "DAL @ SEA",
+     "espn": {
+      "event": "401873108",
+      "player": "CeeDee Lamb",
+      "stat": "receivingYards",
+      "cat": "receiving",
+      "target": 50
+     }
+    },
+    {
+     "name": "George Pickens 40+ rec yds",
+     "mkt": "Receiving yards",
+     "r": "P",
+     "game": "DAL @ SEA",
+     "espn": {
+      "event": "401873108",
+      "player": "George Pickens",
+      "stat": "receivingYards",
+      "cat": "receiving",
+      "target": 40
+     }
+    },
+    {
+     "name": "Jaxon Smith-Njigba 100+ rec yds",
+     "mkt": "Receiving yards",
+     "r": "P",
+     "game": "DAL @ SEA",
+     "espn": {
+      "event": "401873108",
+      "player": "Jaxon Smith-Njigba",
+      "stat": "receivingYards",
+      "cat": "receiving",
+      "target": 100
+     }
+    },
+    {
+     "name": "Javonte Williams 40+ rush yds",
+     "mkt": "Rushing yards",
+     "r": "P",
+     "game": "DAL @ SEA",
+     "espn": {
+      "event": "401873108",
+      "player": "Javonte Williams",
+      "stat": "rushingYards",
+      "cat": "rushing",
+      "target": 40
+     }
+    },
+    {
+     "name": "Zach Charbonnet 50+ rush yds",
+     "mkt": "Rushing yards",
+     "r": "P",
+     "game": "DAL @ SEA",
+     "espn": {
+      "event": "401873108",
+      "player": "Zach Charbonnet",
+      "stat": "rushingYards",
+      "cat": "rushing",
+      "target": 50
+     }
+    },
+    {
+     "name": "Javonte Williams 1+ TD",
+     "mkt": "Touchdown",
+     "r": "P",
+     "game": "DAL @ SEA"
+    },
+    {
+     "name": "Jaxon Smith-Njigba 1+ TD",
+     "mkt": "Touchdown",
+     "r": "P",
+     "game": "DAL @ SEA"
+    },
+    {
+     "name": "Zach Charbonnet 1+ TD",
+     "mkt": "Touchdown",
+     "r": "P",
+     "game": "DAL @ SEA"
+    }
+   ]
+  },
+  {
    "day": "sun1206",
    "name": "Jahmyr Gibbs 70+ rush yds",
    "mkt": "Rushing yards",
