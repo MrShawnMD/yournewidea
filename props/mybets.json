@@ -1,6 +1,12 @@
 {
- "updated": "2026-12-07",
+ "updated": "2026-12-10",
  "days": [
+  {
+   "id": "thu1210",
+   "label": "Thu Dec 10",
+   "sub": "Thursday Night Football",
+   "link": "/tnf-week14/"
+  },
   {
    "id": "mon1207",
    "label": "Mon Dec 7",
@@ -49,6 +55,57 @@
   }
  ],
  "bets": [
+  {
+   "day": "thu1210",
+   "name": "Justin Jefferson 70+ rec yds",
+   "mkt": "Receiving yards",
+   "cost": 199.99,
+   "pays": 300.32,
+   "r": "P",
+   "game": "MIN @ NE",
+   "espn": {
+    "event": "401873109",
+    "player": "Justin Jefferson",
+    "stat": "receivingYards",
+    "cat": "receiving",
+    "target": 70
+   }
+  },
+  {
+   "day": "thu1210",
+   "name": "2-pick combo",
+   "cost": 149.97,
+   "pays": 226.54,
+   "r": "P",
+   "legs": [
+    {
+     "name": "Justin Jefferson 6+ receptions",
+     "mkt": "Receptions",
+     "r": "P",
+     "game": "MIN @ NE",
+     "espn": {
+      "event": "401873109",
+      "player": "Justin Jefferson",
+      "stat": "receptions",
+      "cat": "receiving",
+      "target": 6
+     }
+    },
+    {
+     "name": "Justin Jefferson 60+ rec yds",
+     "mkt": "Receiving yards",
+     "r": "P",
+     "game": "MIN @ NE",
+     "espn": {
+      "event": "401873109",
+      "player": "Justin Jefferson",
+      "stat": "receivingYards",
+      "cat": "receiving",
+      "target": 60
+     }
+    }
+   ]
+  },
   {
    "day": "mon1207",
    "name": "Zach Charbonnet 60+ rush yds",
