@@ -158,6 +158,73 @@
    ]
   },
   {
+   "day": "sun1213",
+   "name": "Ashton Jeanty 25+ rec yds",
+   "mkt": "Receiving yards",
+   "cost": 100,
+   "pays": 179.4,
+   "r": "P",
+   "game": "LAC @ LV",
+   "espn": {
+    "event": "401873118",
+    "player": "Ashton Jeanty",
+    "stat": "receivingYards",
+    "cat": "receiving",
+    "target": 25
+   }
+  },
+  {
+   "day": "sun1213",
+   "name": "Brock Bowers 40+ rec yds",
+   "mkt": "Receiving yards",
+   "cost": 100,
+   "pays": 134.44,
+   "r": "P",
+   "game": "LAC @ LV",
+   "espn": {
+    "event": "401873118",
+    "player": "Brock Bowers",
+    "stat": "receivingYards",
+    "cat": "receiving",
+    "target": 40
+   }
+  },
+  {
+   "day": "sun1213",
+   "name": "2-pick combo",
+   "cost": 199.98,
+   "pays": 491.76,
+   "r": "P",
+   "legs": [
+    {
+     "name": "Ashton Jeanty 25+ rec yds",
+     "mkt": "Receiving yards",
+     "r": "P",
+     "game": "LAC @ LV",
+     "espn": {
+      "event": "401873118",
+      "player": "Ashton Jeanty",
+      "stat": "receivingYards",
+      "cat": "receiving",
+      "target": 25
+     }
+    },
+    {
+     "name": "Brock Bowers 40+ rec yds",
+     "mkt": "Receiving yards",
+     "r": "P",
+     "game": "LAC @ LV",
+     "espn": {
+      "event": "401873118",
+      "player": "Brock Bowers",
+      "stat": "receivingYards",
+      "cat": "receiving",
+      "target": 40
+     }
+    }
+   ]
+  },
+  {
    "day": "thu1210",
    "name": "Justin Jefferson 70+ rec yds",
    "mkt": "Receiving yards",
