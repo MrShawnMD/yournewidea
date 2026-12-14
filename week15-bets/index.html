@@ -71,7 +71,8 @@ h2{font-family:'Bricolage Grotesque',sans-serif;font-size:20px;margin:22px 0 10p
 const GAMES={
   '401873119':{label:'KC @ CIN · 1:00 PM'},
   '401873117':{label:'TEN @ DET · 1:00 PM'},
-  '401873118':{label:'LAC @ LV · 4:05 PM'}
+  '401873118':{label:'LAC @ LV · 4:05 PM'},
+  '401873122':{label:'BUF @ GB · 8:20 PM'}
 };
 // pre = chance shown in the app before kickoff; sd = typical full-game spread for that stat
 const LEGS={
@@ -80,18 +81,26 @@ const LEGS={
   vaki50:{game:'401873117',player:'Sione Vaki',  stat:'rushYds',target:50,pre:.71,sd:28, label:'Sione Vaki: 50+ rushing yards'},
   vaki60:{game:'401873117',player:'Sione Vaki',  stat:'rushYds',target:60,pre:.60,sd:28, label:'Sione Vaki: 60+ rushing yards'},
   jea25: {game:'401873118',player:'Ashton Jeanty',stat:'recYds',target:25,pre:.53,sd:18,label:'Ashton Jeanty: 25+ receiving yards'},
-  bow40: {game:'401873118',player:'Brock Bowers', stat:'recYds',target:40,pre:.73,sd:26,label:'Brock Bowers: 40+ receiving yards'}
+  bow40: {game:'401873118',player:'Brock Bowers', stat:'recYds',target:40,pre:.73,sd:26,label:'Brock Bowers: 40+ receiving yards'},
+  moore30:{game:'401873122',player:'DJ Moore',        stat:'recYds',target:30,pre:.73,sd:24,label:'DJ Moore: 30+ receiving yards'},
+  shak25: {game:'401873122',player:'Khalil Shakir',   stat:'recYds',target:25,pre:.73,sd:22,label:'Khalil Shakir: 25+ receiving yards'},
+  wat40:  {game:'401873122',player:'Christian Watson',stat:'recYds',target:40,pre:.79,sd:30,label:'Christian Watson: 40+ receiving yards'},
+  wat50:  {game:'401873122',player:'Christian Watson',stat:'recYds',target:50,pre:.72,sd:30,label:'Christian Watson: 50+ receiving yards'}
 };
 const SINGLES=[
   {leg:'kel3r',cost:199.99,pays:258.80},
   {leg:'kel30',cost:199.99,pays:265.43},
   {leg:'vaki60',cost:100,pays:162.12},
   {leg:'jea25',cost:100,pays:179.40},
-  {leg:'bow40',cost:100,pays:134.44}
+  {leg:'bow40',cost:100,pays:134.44},
+  {leg:'moore30',cost:100,pays:131.04},
+  {leg:'shak25',cost:100,pays:134.44},
+  {leg:'wat50',cost:99.99,pays:136.21}
 ];
 const COMBOS=[
   {name:'3-pick combo (Kelce catches + yards / Vaki)',cost:199.99,pays:395.64,legs:['kel3r','kel30','vaki50']},
-  {name:'2-pick combo (Jeanty / Bowers)',cost:199.98,pays:491.76,legs:['jea25','bow40']}
+  {name:'2-pick combo (Jeanty / Bowers)',cost:199.98,pays:491.76,legs:['jea25','bow40']},
+  {name:'3-pick combo (Moore / Shakir / Watson)',cost:199.97,pays:438.30,legs:['moore30','shak25','wat40']}
 ];
 const UNIT={under:'pts',passYds:'pass yds',rec:'catches',rushYds:'rush yds',recYds:'rec yds',rushAtt:'carries',td:'TD'};
 

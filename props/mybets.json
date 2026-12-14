@@ -225,6 +225,102 @@
    ]
   },
   {
+   "day": "sun1213",
+   "name": "DJ Moore 30+ rec yds",
+   "mkt": "Receiving yards",
+   "cost": 100,
+   "pays": 131.04,
+   "r": "P",
+   "game": "BUF @ GB",
+   "espn": {
+    "event": "401873122",
+    "player": "DJ Moore",
+    "stat": "receivingYards",
+    "cat": "receiving",
+    "target": 30
+   }
+  },
+  {
+   "day": "sun1213",
+   "name": "Khalil Shakir 25+ rec yds",
+   "mkt": "Receiving yards",
+   "cost": 100,
+   "pays": 134.44,
+   "r": "P",
+   "game": "BUF @ GB",
+   "espn": {
+    "event": "401873122",
+    "player": "Khalil Shakir",
+    "stat": "receivingYards",
+    "cat": "receiving",
+    "target": 25
+   }
+  },
+  {
+   "day": "sun1213",
+   "name": "Christian Watson 50+ rec yds",
+   "mkt": "Receiving yards",
+   "cost": 99.99,
+   "pays": 136.21,
+   "r": "P",
+   "game": "BUF @ GB",
+   "espn": {
+    "event": "401873122",
+    "player": "Christian Watson",
+    "stat": "receivingYards",
+    "cat": "receiving",
+    "target": 50
+   }
+  },
+  {
+   "day": "sun1213",
+   "name": "3-pick combo",
+   "cost": 199.97,
+   "pays": 438.3,
+   "r": "P",
+   "legs": [
+    {
+     "name": "DJ Moore 30+ rec yds",
+     "mkt": "Receiving yards",
+     "r": "P",
+     "game": "BUF @ GB",
+     "espn": {
+      "event": "401873122",
+      "player": "DJ Moore",
+      "stat": "receivingYards",
+      "cat": "receiving",
+      "target": 30
+     }
+    },
+    {
+     "name": "Khalil Shakir 25+ rec yds",
+     "mkt": "Receiving yards",
+     "r": "P",
+     "game": "BUF @ GB",
+     "espn": {
+      "event": "401873122",
+      "player": "Khalil Shakir",
+      "stat": "receivingYards",
+      "cat": "receiving",
+      "target": 25
+     }
+    },
+    {
+     "name": "Christian Watson 40+ rec yds",
+     "mkt": "Receiving yards",
+     "r": "P",
+     "game": "BUF @ GB",
+     "espn": {
+      "event": "401873122",
+      "player": "Christian Watson",
+      "stat": "receivingYards",
+      "cat": "receiving",
+      "target": 40
+     }
+    }
+   ]
+  },
+  {
    "day": "thu1210",
    "name": "Justin Jefferson 70+ rec yds",
    "mkt": "Receiving yards",
