@@ -1,6 +1,12 @@
 {
- "updated": "2026-12-13",
+ "updated": "2026-12-17",
  "days": [
+  {
+   "id": "thu1217",
+   "label": "Thu Dec 17",
+   "sub": "Thursday Night Football",
+   "link": "/tnf-week15/"
+  },
   {
    "id": "sun1213",
    "label": "Sun Dec 13",
@@ -61,6 +67,115 @@
   }
  ],
  "bets": [
+  {
+   "day": "thu1217",
+   "name": "Ladd McConkey 40+ rec yds",
+   "mkt": "Receiving yards",
+   "cost": 100,
+   "pays": 129.4,
+   "r": "P",
+   "game": "SF @ LAC",
+   "espn": {
+    "event": "401873124",
+    "player": "Ladd McConkey",
+    "stat": "receivingYards",
+    "cat": "receiving",
+    "target": 40
+   }
+  },
+  {
+   "day": "thu1217",
+   "name": "Christian McCaffrey 3+ receptions",
+   "mkt": "Receptions",
+   "cost": 100,
+   "pays": 134.44,
+   "r": "P",
+   "game": "SF @ LAC",
+   "espn": {
+    "event": "401873124",
+    "player": "Christian McCaffrey",
+    "stat": "receptions",
+    "cat": "receiving",
+    "target": 3
+   }
+  },
+  {
+   "day": "thu1217",
+   "name": "Christian McCaffrey 50+ rush yds",
+   "mkt": "Rushing yards",
+   "cost": 100,
+   "pays": 147.99,
+   "r": "P",
+   "game": "SF @ LAC",
+   "espn": {
+    "event": "401873124",
+    "player": "Christian McCaffrey",
+    "stat": "rushingYards",
+    "cat": "rushing",
+    "target": 50
+   }
+  },
+  {
+   "day": "thu1217",
+   "name": "4-pick combo",
+   "cost": 149.99,
+   "pays": 262.54,
+   "r": "P",
+   "legs": [
+    {
+     "name": "Ladd McConkey 3+ receptions",
+     "mkt": "Receptions",
+     "r": "P",
+     "game": "SF @ LAC",
+     "espn": {
+      "event": "401873124",
+      "player": "Ladd McConkey",
+      "stat": "receptions",
+      "cat": "receiving",
+      "target": 3
+     }
+    },
+    {
+     "name": "Christian McCaffrey 2+ receptions",
+     "mkt": "Receptions",
+     "r": "P",
+     "game": "SF @ LAC",
+     "espn": {
+      "event": "401873124",
+      "player": "Christian McCaffrey",
+      "stat": "receptions",
+      "cat": "receiving",
+      "target": 2
+     }
+    },
+    {
+     "name": "Ladd McConkey 30+ rec yds",
+     "mkt": "Receiving yards",
+     "r": "P",
+     "game": "SF @ LAC",
+     "espn": {
+      "event": "401873124",
+      "player": "Ladd McConkey",
+      "stat": "receivingYards",
+      "cat": "receiving",
+      "target": 30
+     }
+    },
+    {
+     "name": "Christian McCaffrey 40+ rush yds",
+     "mkt": "Rushing yards",
+     "r": "P",
+     "game": "SF @ LAC",
+     "espn": {
+      "event": "401873124",
+      "player": "Christian McCaffrey",
+      "stat": "rushingYards",
+      "cat": "rushing",
+      "target": 40
+     }
+    }
+   ]
+  },
   {
    "day": "sun1213",
    "name": "Travis Kelce 3+ receptions",
