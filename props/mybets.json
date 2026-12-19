@@ -1,6 +1,12 @@
 {
- "updated": "2026-12-17",
+ "updated": "2026-12-19",
  "days": [
+  {
+   "id": "sat1219",
+   "label": "Sat Dec 19",
+   "sub": "Seahawks @ Eagles",
+   "link": "/sat-week16/"
+  },
   {
    "id": "thu1217",
    "label": "Thu Dec 17",
@@ -67,6 +73,162 @@
   }
  ],
  "bets": [
+  {
+   "day": "sat1219",
+   "name": "No: DeVonta Smith 90+ rec yds",
+   "mkt": "Receiving yards",
+   "cost": 99.99,
+   "pays": 127.81,
+   "r": "P",
+   "game": "SEA @ PHI",
+   "espn": {
+    "event": "401873125",
+    "player": "DeVonta Smith",
+    "stat": "receivingYards",
+    "cat": "receiving",
+    "target": 90,
+    "no": true
+   }
+  },
+  {
+   "day": "sat1219",
+   "name": "No: Saquon Barkley 70+ rush yds",
+   "mkt": "Rushing yards",
+   "cost": 99.99,
+   "pays": 124.74,
+   "r": "P",
+   "game": "SEA @ PHI",
+   "espn": {
+    "event": "401873125",
+    "player": "Saquon Barkley",
+    "stat": "rushingYards",
+    "cat": "rushing",
+    "target": 70,
+    "no": true
+   }
+  },
+  {
+   "day": "sat1219",
+   "name": "Zach Charbonnet 50+ rush yds",
+   "mkt": "Rushing yards",
+   "cost": 100,
+   "pays": 131.04,
+   "r": "P",
+   "game": "SEA @ PHI",
+   "espn": {
+    "event": "401873125",
+    "player": "Zach Charbonnet",
+    "stat": "rushingYards",
+    "cat": "rushing",
+    "target": 50
+   }
+  },
+  {
+   "day": "sat1219",
+   "name": "3-pick combo",
+   "cost": 100,
+   "pays": 197.04,
+   "r": "P",
+   "legs": [
+    {
+     "name": "No: DeVonta Smith 90+ rec yds",
+     "mkt": "Receiving yards",
+     "r": "P",
+     "game": "SEA @ PHI",
+     "espn": {
+      "event": "401873125",
+      "player": "DeVonta Smith",
+      "stat": "receivingYards",
+      "cat": "receiving",
+      "target": 90,
+      "no": true
+     }
+    },
+    {
+     "name": "No: Saquon Barkley 80+ rush yds",
+     "mkt": "Rushing yards",
+     "r": "P",
+     "game": "SEA @ PHI",
+     "espn": {
+      "event": "401873125",
+      "player": "Saquon Barkley",
+      "stat": "rushingYards",
+      "cat": "rushing",
+      "target": 80,
+      "no": true
+     }
+    },
+    {
+     "name": "Zach Charbonnet 50+ rush yds",
+     "mkt": "Rushing yards",
+     "r": "P",
+     "game": "SEA @ PHI",
+     "espn": {
+      "event": "401873125",
+      "player": "Zach Charbonnet",
+      "stat": "rushingYards",
+      "cat": "rushing",
+      "target": 50
+     }
+    }
+   ]
+  },
+  {
+   "day": "sat1219",
+   "name": "4-pick combo",
+   "cost": 99.99,
+   "pays": 303.85,
+   "r": "P",
+   "legs": [
+    {
+     "name": "No: DeVonta Smith 90+ rec yds",
+     "mkt": "Receiving yards",
+     "r": "P",
+     "game": "SEA @ PHI",
+     "espn": {
+      "event": "401873125",
+      "player": "DeVonta Smith",
+      "stat": "receivingYards",
+      "cat": "receiving",
+      "target": 90,
+      "no": true
+     }
+    },
+    {
+     "name": "No: Saquon Barkley 80+ rush yds",
+     "mkt": "Rushing yards",
+     "r": "P",
+     "game": "SEA @ PHI",
+     "espn": {
+      "event": "401873125",
+      "player": "Saquon Barkley",
+      "stat": "rushingYards",
+      "cat": "rushing",
+      "target": 80,
+      "no": true
+     }
+    },
+    {
+     "name": "Zach Charbonnet 40+ rush yds",
+     "mkt": "Rushing yards",
+     "r": "P",
+     "game": "SEA @ PHI",
+     "espn": {
+      "event": "401873125",
+      "player": "Zach Charbonnet",
+      "stat": "rushingYards",
+      "cat": "rushing",
+      "target": 40
+     }
+    },
+    {
+     "name": "Zach Charbonnet 1+ TD",
+     "mkt": "Touchdown",
+     "r": "P",
+     "game": "SEA @ PHI"
+    }
+   ]
+  },
   {
    "day": "thu1217",
    "name": "Ladd McConkey 40+ rec yds",
