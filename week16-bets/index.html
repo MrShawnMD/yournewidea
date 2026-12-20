@@ -70,13 +70,16 @@ h2{font-family:'Bricolage Grotesque',sans-serif;font-size:20px;margin:22px 0 10p
 <script>
 const GAMES={
   '401873129':{label:'CIN @ CAR · 1:00 PM'},
-  '401873131':{label:'IND @ TEN · 1:00 PM'}
+  '401873131':{label:'IND @ TEN · 1:00 PM'},
+  '401873136':{label:'DAL @ LAR · 4:25 PM'}
 };
 // pre = chance implied by the price paid; sd = typical full-game spread for that stat
 const LEGS={
   mcm40: {game:'401873129',player:'Tetairoa McMillan',stat:'recYds', target:40,pre:.84,sd:28,label:'Tetairoa McMillan: 40+ receiving yards'},
   hub60: {game:'401873129',player:'Chuba Hubbard',    stat:'rushYds',target:60,pre:.74,sd:30,label:'Chuba Hubbard: 60+ rushing yards'},
-  pol50: {game:'401873131',player:'Tony Pollard',     stat:'rushYds',target:50,pre:.82,sd:30,label:'Tony Pollard: 50+ rushing yards'}
+  pol50: {game:'401873131',player:'Tony Pollard',     stat:'rushYds',target:50,pre:.82,sd:30,label:'Tony Pollard: 50+ rushing yards'},
+  jw40:  {game:'401873136',player:'Javonte Williams',stat:'rushYds',target:40,pre:.80,sd:26,label:'Javonte Williams: 40+ rushing yards'},
+  cor60: {game:'401873136',player:'Blake Corum',     stat:'rushYds',target:60,pre:.75,sd:30,label:'Blake Corum: 60+ rushing yards'}
 };
 const SINGLES=[
   {leg:'mcm40',cost:149.99,pays:179.17},
@@ -84,6 +87,7 @@ const SINGLES=[
   {leg:'pol50',cost:149.99,pays:183.86}
 ];
 const COMBOS=[
+  {name:'2-pick combo (Javonte Williams / Corum)',cost:299.96,pays:496.64,legs:['jw40','cor60']}
 ];
 const UNIT={under:'pts',passYds:'pass yds',rec:'catches',rushYds:'rush yds',recYds:'rec yds',rushAtt:'carries',td:'TD'};
 

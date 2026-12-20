@@ -128,6 +128,41 @@
    }
   },
   {
+   "day": "sun1220",
+   "name": "2-pick combo",
+   "cost": 299.96,
+   "pays": 496.64,
+   "r": "P",
+   "legs": [
+    {
+     "name": "Javonte Williams 40+ rush yds",
+     "mkt": "Rushing yards",
+     "r": "P",
+     "game": "DAL @ LAR",
+     "espn": {
+      "event": "401873136",
+      "player": "Javonte Williams",
+      "stat": "rushingYards",
+      "cat": "rushing",
+      "target": 40
+     }
+    },
+    {
+     "name": "Blake Corum 60+ rush yds",
+     "mkt": "Rushing yards",
+     "r": "P",
+     "game": "DAL @ LAR",
+     "espn": {
+      "event": "401873136",
+      "player": "Blake Corum",
+      "stat": "rushingYards",
+      "cat": "rushing",
+      "target": 60
+     }
+    }
+   ]
+  },
+  {
    "day": "sat1219",
    "name": "No: DeVonta Smith 90+ rec yds",
    "mkt": "Receiving yards",
