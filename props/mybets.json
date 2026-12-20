@@ -1,6 +1,12 @@
 {
- "updated": "2026-12-19",
+ "updated": "2026-12-20",
  "days": [
+  {
+   "id": "sun1220",
+   "label": "Sun Dec 20",
+   "sub": "Week 16 Sunday",
+   "link": "/week16-bets/"
+  },
   {
    "id": "sat1219",
    "label": "Sat Dec 19",
@@ -73,6 +79,54 @@
   }
  ],
  "bets": [
+  {
+   "day": "sun1220",
+   "name": "Tetairoa McMillan 40+ rec yds",
+   "mkt": "Receiving yards",
+   "cost": 149.99,
+   "pays": 179.17,
+   "r": "P",
+   "game": "CIN @ CAR",
+   "espn": {
+    "event": "401873129",
+    "player": "Tetairoa McMillan",
+    "stat": "receivingYards",
+    "cat": "receiving",
+    "target": 40
+   }
+  },
+  {
+   "day": "sun1220",
+   "name": "Chuba Hubbard 60+ rush yds",
+   "mkt": "Rushing yards",
+   "cost": 149.99,
+   "pays": 201.66,
+   "r": "P",
+   "game": "CIN @ CAR",
+   "espn": {
+    "event": "401873129",
+    "player": "Chuba Hubbard",
+    "stat": "rushingYards",
+    "cat": "rushing",
+    "target": 60
+   }
+  },
+  {
+   "day": "sun1220",
+   "name": "Tony Pollard 50+ rush yds",
+   "mkt": "Rushing yards",
+   "cost": 149.99,
+   "pays": 183.86,
+   "r": "P",
+   "game": "IND @ TEN",
+   "espn": {
+    "event": "401873131",
+    "player": "Tony Pollard",
+    "stat": "rushingYards",
+    "cat": "rushing",
+    "target": 50
+   }
+  },
   {
    "day": "sat1219",
    "name": "No: DeVonta Smith 90+ rec yds",
