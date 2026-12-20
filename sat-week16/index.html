@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Saturday Bets: Seahawks @ Eagles — Live</title>
+<title>Saturday Bets: Week 16 — Live</title>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#F1F3F2;--card:#fff;--ink:#10261C;--ink2:#34433c;--mute:#6b7a72;--line:#dfe4e1;--track:#e6ebe8;
@@ -55,7 +55,7 @@ h2{font-family:'Bricolage Grotesque',sans-serif;font-size:20px;margin:22px 0 10p
 </head>
 <body>
 <header><div class="wrap">
-  <h1>🏈 Saturday Bets · Seahawks @ Eagles</h1>
+  <h1>🏈 Saturday Bets · Seahawks @ Eagles + Bears @ Bills</h1>
   <div class="sub"><span class="dot"></span><span id="upd">Loading live stats from ESPN…</span><span>· updates every 30 seconds</span></div>
 </div></header>
 <div class="wrap">
@@ -69,7 +69,8 @@ h2{font-family:'Bricolage Grotesque',sans-serif;font-size:20px;margin:22px 0 10p
 <div class="tip" id="tip"></div>
 <script>
 const GAMES={
-  '401873125':{label:'SEA @ PHI'}
+  '401873125':{label:'SEA @ PHI'},
+  '401873126':{label:'CHI @ BUF · 8:20 PM'}
 };
 // pre = chance shown in the app before kickoff; sd = typical full-game spread for that stat
 // no:true = a "No" bet: pre is the chance he stays UNDER the number
@@ -79,16 +80,24 @@ const LEGS={
   sb70n:   {game:'401873125',player:'Saquon Barkley', stat:'rushYds',target:70,no:true,pre:.79,sd:32,label:'No · Saquon Barkley: 70+ rushing yards'},
   cb50:    {game:'401873125',player:'Zach Charbonnet',stat:'rushYds',target:50,pre:.76,sd:30,label:'Zach Charbonnet: 50+ rushing yards'},
   cb40:    {game:'401873125',player:'Zach Charbonnet',stat:'rushYds',target:40,pre:.85,sd:30,label:'Zach Charbonnet: 40+ rushing yards'},
-  cbtd:    {game:'401873125',player:'Zach Charbonnet',stat:'td',     target:1, pre:.56,label:'Zach Charbonnet: 1+ touchdowns'}
+  cbtd:    {game:'401873125',player:'Zach Charbonnet',stat:'td',     target:1, pre:.56,label:'Zach Charbonnet: 1+ touchdowns'},
+  odu30: {game:'401873126',player:'Rome Odunze',      stat:'recYds', target:30,pre:.81,sd:26,label:'Rome Odunze: 30+ receiving yards'},
+  bur40: {game:'401873126',player:'Luther Burden III',stat:'recYds', target:40,pre:.72,sd:26,label:'Luther Burden III: 40+ receiving yards'},
+  swi30: {game:'401873126',player:"D'Andre Swift",    stat:'rushYds',target:30,pre:.74,sd:24,label:"D'Andre Swift: 30+ rushing yards"},
+  mon25: {game:'401873126',player:'Kyle Monangai',    stat:'rushYds',target:25,pre:.72,sd:22,label:'Kyle Monangai: 25+ rushing yards'}
 };
 const SINGLES=[
   {leg:'smith90n',cost:99.99,pays:127.81},
   {leg:'sb70n',cost:99.99,pays:124.74},
-  {leg:'cb50',cost:100,pays:131.04}
+  {leg:'cb50',cost:100,pays:131.04},
+  {leg:'bur40',cost:99.99,pays:136.34},
+  {leg:'mon25',cost:99.99,pays:136.21},
+  {leg:'swi30',cost:99.99,pays:132.71}
 ];
 const COMBOS=[
   {name:'3-pick combo (Smith No / Barkley No / Charbonnet)',cost:100,pays:197.04,legs:['smith90n','sb80n','cb50']},
-  {name:'4-pick combo (+ Charbonnet TD)',cost:99.99,pays:303.85,legs:['smith90n','sb80n','cb40','cbtd']}
+  {name:'4-pick combo (+ Charbonnet TD)',cost:99.99,pays:303.85,legs:['smith90n','sb80n','cb40','cbtd']},
+  {name:'3-pick combo (Odunze / Swift / Monangai)',cost:199.98,pays:435.44,legs:['odu30','swi30','mon25']}
 ];
 const UNIT={under:'pts',passYds:'pass yds',rec:'catches',rushYds:'rush yds',recYds:'rec yds',rushAtt:'carries',td:'TD'};
 

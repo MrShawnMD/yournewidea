@@ -4,7 +4,7 @@
   {
    "id": "sat1219",
    "label": "Sat Dec 19",
-   "sub": "Seahawks @ Eagles",
+   "sub": "Seahawks @ Eagles, Bears @ Bills",
    "link": "/sat-week16/"
   },
   {
@@ -226,6 +226,102 @@
      "mkt": "Touchdown",
      "r": "P",
      "game": "SEA @ PHI"
+    }
+   ]
+  },
+  {
+   "day": "sat1219",
+   "name": "Luther Burden III 40+ rec yds",
+   "mkt": "Receiving yards",
+   "cost": 99.99,
+   "pays": 136.34,
+   "r": "P",
+   "game": "CHI @ BUF",
+   "espn": {
+    "event": "401873126",
+    "player": "Luther Burden III",
+    "stat": "receivingYards",
+    "cat": "receiving",
+    "target": 40
+   }
+  },
+  {
+   "day": "sat1219",
+   "name": "Kyle Monangai 25+ rush yds",
+   "mkt": "Rushing yards",
+   "cost": 99.99,
+   "pays": 136.21,
+   "r": "P",
+   "game": "CHI @ BUF",
+   "espn": {
+    "event": "401873126",
+    "player": "Kyle Monangai",
+    "stat": "rushingYards",
+    "cat": "rushing",
+    "target": 25
+   }
+  },
+  {
+   "day": "sat1219",
+   "name": "D'Andre Swift 30+ rush yds",
+   "mkt": "Rushing yards",
+   "cost": 99.99,
+   "pays": 132.71,
+   "r": "P",
+   "game": "CHI @ BUF",
+   "espn": {
+    "event": "401873126",
+    "player": "D'Andre Swift",
+    "stat": "rushingYards",
+    "cat": "rushing",
+    "target": 30
+   }
+  },
+  {
+   "day": "sat1219",
+   "name": "3-pick combo",
+   "cost": 199.98,
+   "pays": 435.44,
+   "r": "P",
+   "legs": [
+    {
+     "name": "Rome Odunze 30+ rec yds",
+     "mkt": "Receiving yards",
+     "r": "P",
+     "game": "CHI @ BUF",
+     "espn": {
+      "event": "401873126",
+      "player": "Rome Odunze",
+      "stat": "receivingYards",
+      "cat": "receiving",
+      "target": 30
+     }
+    },
+    {
+     "name": "D'Andre Swift 30+ rush yds",
+     "mkt": "Rushing yards",
+     "r": "P",
+     "game": "CHI @ BUF",
+     "espn": {
+      "event": "401873126",
+      "player": "D'Andre Swift",
+      "stat": "rushingYards",
+      "cat": "rushing",
+      "target": 30
+     }
+    },
+    {
+     "name": "Kyle Monangai 25+ rush yds",
+     "mkt": "Rushing yards",
+     "r": "P",
+     "game": "CHI @ BUF",
+     "espn": {
+      "event": "401873126",
+      "player": "Kyle Monangai",
+      "stat": "rushingYards",
+      "cat": "rushing",
+      "target": 25
+     }
     }
    ]
   },
