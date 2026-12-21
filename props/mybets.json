@@ -163,6 +163,95 @@
    ]
   },
   {
+   "day": "sun1220",
+   "name": "3-pick combo",
+   "cost": 149.98,
+   "pays": 215.73,
+   "r": "P",
+   "legs": [
+    {
+     "name": "Kirk Cousins 200+ pass yds",
+     "mkt": "Passing yards",
+     "r": "P",
+     "game": "DET @ MIN",
+     "espn": {
+      "event": "401873138",
+      "player": "Kirk Cousins",
+      "stat": "passingYards",
+      "cat": "passing",
+      "target": 200
+     }
+    },
+    {
+     "name": "Justin Jefferson 5+ receptions",
+     "mkt": "Receptions",
+     "r": "P",
+     "game": "DET @ MIN",
+     "espn": {
+      "event": "401873138",
+      "player": "Justin Jefferson",
+      "stat": "receptions",
+      "cat": "receiving",
+      "target": 5
+     }
+    },
+    {
+     "name": "Justin Jefferson 50+ rec yds",
+     "mkt": "Receiving yards",
+     "r": "P",
+     "game": "DET @ MIN",
+     "espn": {
+      "event": "401873138",
+      "player": "Justin Jefferson",
+      "stat": "receivingYards",
+      "cat": "receiving",
+      "target": 50
+     }
+    }
+   ]
+  },
+  {
+   "day": "sun1220",
+   "name": "3-pick combo",
+   "cost": 99.98,
+   "pays": 342.34,
+   "r": "P",
+   "legs": [
+    {
+     "name": "Justin Jefferson 5+ receptions",
+     "mkt": "Receptions",
+     "r": "P",
+     "game": "DET @ MIN",
+     "espn": {
+      "event": "401873138",
+      "player": "Justin Jefferson",
+      "stat": "receptions",
+      "cat": "receiving",
+      "target": 5
+     }
+    },
+    {
+     "name": "Justin Jefferson 50+ rec yds",
+     "mkt": "Receiving yards",
+     "r": "P",
+     "game": "DET @ MIN",
+     "espn": {
+      "event": "401873138",
+      "player": "Justin Jefferson",
+      "stat": "receivingYards",
+      "cat": "receiving",
+      "target": 50
+     }
+    },
+    {
+     "name": "Jordan Mason 1+ TD",
+     "mkt": "Touchdown",
+     "r": "P",
+     "game": "DET @ MIN"
+    }
+   ]
+  },
+  {
    "day": "sat1219",
    "name": "No: DeVonta Smith 90+ rec yds",
    "mkt": "Receiving yards",
