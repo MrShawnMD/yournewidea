@@ -1,6 +1,12 @@
 {
- "updated": "2026-12-20",
+ "updated": "2026-12-21",
  "days": [
+  {
+   "id": "mon1221",
+   "label": "Mon Dec 21",
+   "sub": "Monday Night Football",
+   "link": "/mnf-week16/"
+  },
   {
    "id": "sun1220",
    "label": "Sun Dec 20",
@@ -79,6 +85,121 @@
   }
  ],
  "bets": [
+  {
+   "day": "mon1221",
+   "name": "Travis Kelce 3+ receptions",
+   "mkt": "Receptions",
+   "cost": 100,
+   "pays": 131.04,
+   "r": "P",
+   "game": "NE @ KC",
+   "espn": {
+    "event": "401873139",
+    "player": "Travis Kelce",
+    "stat": "receptions",
+    "cat": "receiving",
+    "target": 3
+   }
+  },
+  {
+   "day": "mon1221",
+   "name": "Kenneth Walker III 2+ receptions",
+   "mkt": "Receptions",
+   "cost": 100,
+   "pays": 131.04,
+   "r": "P",
+   "game": "NE @ KC",
+   "espn": {
+    "event": "401873139",
+    "player": "Kenneth Walker III",
+    "stat": "receptions",
+    "cat": "receiving",
+    "target": 2
+   }
+  },
+  {
+   "day": "mon1221",
+   "name": "Travis Kelce 25+ rec yds",
+   "mkt": "Receiving yards",
+   "cost": 99.99,
+   "pays": 132.71,
+   "r": "P",
+   "game": "NE @ KC",
+   "espn": {
+    "event": "401873139",
+    "player": "Travis Kelce",
+    "stat": "receivingYards",
+    "cat": "receiving",
+    "target": 25
+   }
+  },
+  {
+   "day": "mon1221",
+   "name": "Hunter Henry 15+ rec yds",
+   "mkt": "Receiving yards",
+   "cost": 100,
+   "pays": 138.04,
+   "r": "P",
+   "game": "NE @ KC",
+   "espn": {
+    "event": "401873139",
+    "player": "Hunter Henry",
+    "stat": "receivingYards",
+    "cat": "receiving",
+    "target": 15
+   }
+  },
+  {
+   "day": "mon1221",
+   "name": "Mack Hollins 15+ rec yds",
+   "mkt": "Receiving yards",
+   "cost": 99.99,
+   "pays": 136.21,
+   "r": "P",
+   "game": "NE @ KC",
+   "espn": {
+    "event": "401873139",
+    "player": "Mack Hollins",
+    "stat": "receivingYards",
+    "cat": "receiving",
+    "target": 15
+   }
+  },
+  {
+   "day": "mon1221",
+   "name": "2-pick combo",
+   "cost": 99.69,
+   "pays": 146.69,
+   "r": "P",
+   "legs": [
+    {
+     "name": "Kenneth Walker III 2+ receptions",
+     "mkt": "Receptions",
+     "r": "P",
+     "game": "NE @ KC",
+     "espn": {
+      "event": "401873139",
+      "player": "Kenneth Walker III",
+      "stat": "receptions",
+      "cat": "receiving",
+      "target": 2
+     }
+    },
+    {
+     "name": "Travis Kelce 2+ receptions",
+     "mkt": "Receptions",
+     "r": "P",
+     "game": "NE @ KC",
+     "espn": {
+      "event": "401873139",
+      "player": "Travis Kelce",
+      "stat": "receptions",
+      "cat": "receiving",
+      "target": 2
+     }
+    }
+   ]
+  },
   {
    "day": "sun1220",
    "name": "Tetairoa McMillan 40+ rec yds",
