@@ -2,6 +2,12 @@
  "updated": "2026-12-21",
  "days": [
   {
+   "id": "thu1224",
+   "label": "Thu Dec 24",
+   "sub": "Christmas Eve \u00b7 Texans @ Eagles",
+   "link": "/xmas-eve/"
+  },
+  {
    "id": "mon1221",
    "label": "Mon Dec 21",
    "sub": "Monday Night Football",
@@ -2098,6 +2104,104 @@
       "stat": "receivingYards",
       "cat": "receiving",
       "target": 25
+     }
+    }
+   ]
+  },
+  {
+   "day": "thu1224",
+   "name": "2-pick combo",
+   "cost": 199.96,
+   "pays": 379.86,
+   "r": "P",
+   "legs": [
+    {
+     "name": "No \u00b7 Tanner McKee 225+ passing yards",
+     "mkt": "Passing Yards",
+     "r": "P",
+     "game": "HOU @ PHI",
+     "espn": {
+      "event": "401873140",
+      "player": "Tanner McKee",
+      "stat": "passingYards",
+      "cat": "passing",
+      "target": 225,
+      "no": true
+     }
+    },
+    {
+     "name": "Nico Collins 40+ receiving yards",
+     "mkt": "Receiving Yards",
+     "r": "P",
+     "game": "HOU @ PHI",
+     "espn": {
+      "event": "401873140",
+      "player": "Nico Collins",
+      "stat": "receivingYards",
+      "cat": "receiving",
+      "target": 40
+     }
+    }
+   ]
+  },
+  {
+   "day": "thu1224",
+   "name": "4-pick combo",
+   "cost": 99.98,
+   "pays": 633.31,
+   "r": "P",
+   "legs": [
+    {
+     "name": "C.J. Stroud 1+ interceptions",
+     "mkt": "Interceptions",
+     "r": "P",
+     "game": "HOU @ PHI",
+     "espn": {
+      "event": "401873140",
+      "player": "C.J. Stroud",
+      "stat": "interceptions",
+      "cat": "passing",
+      "target": 1
+     }
+    },
+    {
+     "name": "Tanner McKee 1+ interceptions",
+     "mkt": "Interceptions",
+     "r": "P",
+     "game": "HOU @ PHI",
+     "espn": {
+      "event": "401873140",
+      "player": "Tanner McKee",
+      "stat": "interceptions",
+      "cat": "passing",
+      "target": 1
+     }
+    },
+    {
+     "name": "No \u00b7 Tanner McKee 225+ passing yards",
+     "mkt": "Passing Yards",
+     "r": "P",
+     "game": "HOU @ PHI",
+     "espn": {
+      "event": "401873140",
+      "player": "Tanner McKee",
+      "stat": "passingYards",
+      "cat": "passing",
+      "target": 225,
+      "no": true
+     }
+    },
+    {
+     "name": "Nico Collins 30+ receiving yards",
+     "mkt": "Receiving Yards",
+     "r": "P",
+     "game": "HOU @ PHI",
+     "espn": {
+      "event": "401873140",
+      "player": "Nico Collins",
+      "stat": "receivingYards",
+      "cat": "receiving",
+      "target": 30
      }
     }
    ]
