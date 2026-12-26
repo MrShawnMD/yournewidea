@@ -4,7 +4,7 @@
   {
    "id": "fri1225",
    "label": "Fri Dec 25",
-   "sub": "Christmas \u00b7 Packers @ Bears, Bills @ Broncos",
+   "sub": "Christmas \u00b7 Packers @ Bears, Bills @ Broncos, Rams @ Seahawks",
    "link": "/christmas/"
   },
   {
@@ -2448,6 +2448,75 @@
       "stat": "rushingYards",
       "cat": "rushing",
       "target": 50
+     }
+    }
+   ]
+  },
+  {
+   "day": "fri1225",
+   "name": "No \u00b7 Blake Corum 90+ rushing yards",
+   "mkt": "Rushing Yards",
+   "game": "LAR @ SEA",
+   "espn": {
+    "event": "401873143",
+    "player": "Blake Corum",
+    "stat": "rushingYards",
+    "cat": "rushing",
+    "target": 90,
+    "no": true
+   },
+   "cost": 150.0,
+   "pays": 218.82,
+   "r": "P"
+  },
+  {
+   "day": "fri1225",
+   "name": "Emanuel Wilson 40+ rushing yards",
+   "mkt": "Rushing Yards",
+   "game": "LAR @ SEA",
+   "espn": {
+    "event": "401873143",
+    "player": "Emanuel Wilson",
+    "stat": "rushingYards",
+    "cat": "rushing",
+    "target": 40
+   },
+   "cost": 149.99,
+   "pays": 204.32,
+   "r": "P"
+  },
+  {
+   "day": "fri1225",
+   "name": "2-pick combo",
+   "cost": 299.98,
+   "pays": 524.17,
+   "r": "P",
+   "legs": [
+    {
+     "name": "No \u00b7 Blake Corum 100+ rushing yards",
+     "mkt": "Rushing Yards",
+     "r": "P",
+     "game": "LAR @ SEA",
+     "espn": {
+      "event": "401873143",
+      "player": "Blake Corum",
+      "stat": "rushingYards",
+      "cat": "rushing",
+      "target": 100,
+      "no": true
+     }
+    },
+    {
+     "name": "Emanuel Wilson 40+ rushing yards",
+     "mkt": "Rushing Yards",
+     "r": "P",
+     "game": "LAR @ SEA",
+     "espn": {
+      "event": "401873143",
+      "player": "Emanuel Wilson",
+      "stat": "rushingYards",
+      "cat": "rushing",
+      "target": 40
      }
     }
    ]
