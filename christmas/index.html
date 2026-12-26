@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Christmas Day Bets: Packers @ Bears — Live</title>
+<title>Christmas Day Bets: Packers @ Bears, Bills @ Broncos — Live</title>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#F1F3F2;--card:#fff;--ink:#10261C;--ink2:#34433c;--mute:#6b7a72;--line:#dfe4e1;--track:#e6ebe8;
@@ -55,7 +55,7 @@ h2{font-family:'Bricolage Grotesque',sans-serif;font-size:20px;margin:22px 0 10p
 </head>
 <body>
 <header><div class="wrap">
-  <h1>🏈 Christmas Day Bets · Packers @ Bears</h1>
+  <h1>🏈 Christmas Day Bets · Packers @ Bears, Bills @ Broncos</h1>
   <div class="sub"><span class="dot"></span><span id="upd">Loading live stats from ESPN…</span><span>· updates every 30 seconds</span></div>
 </div></header>
 <div class="wrap">
@@ -69,10 +69,16 @@ h2{font-family:'Bricolage Grotesque',sans-serif;font-size:20px;margin:22px 0 10p
 <div class="tip" id="tip"></div>
 <script>
 const GAMES={
-  '401873141':{label:'GB @ CHI · 1:00 PM'}
+  '401873141':{label:'GB @ CHI · 1:00 PM'},
+  '401873142':{label:'BUF @ DEN · 4:30 PM'}
 };
 // pre = chance implied by the price paid; sd = typical full-game spread for that stat
 const LEGS={
+  kin2r: {game:'401873142',player:'Dalton Kincaid',stat:'rec',target:2,pre:.84,sd:1.8,label:'Dalton Kincaid: 2+ receptions'},
+  har2r: {game:'401873142',player:'RJ Harvey',stat:'rec',target:2,pre:.90,sd:1.6,label:'RJ Harvey: 2+ receptions'},
+  har3r: {game:'401873142',player:'RJ Harvey',stat:'rec',target:3,pre:.78,sd:1.6,label:'RJ Harvey: 3+ receptions'},
+  coo50: {game:'401873142',player:'James Cook III',stat:'rushYds',target:50,pre:.87,sd:28,label:'James Cook III: 50+ rushing yards'},
+  coo60: {game:'401873142',player:'James Cook III',stat:'rushYds',target:60,pre:.81,sd:28,label:'James Cook III: 60+ rushing yards'},
   odu30: {game:'401873141',player:'Rome Odunze',  stat:'recYds', target:30,pre:.77,sd:28,label:'Rome Odunze: 30+ receiving yards'},
   odu40: {game:'401873141',player:'Rome Odunze',  stat:'recYds', target:40,pre:.68,sd:28,label:'Rome Odunze: 40+ receiving yards'},
   swi30: {game:'401873141',player:"D'Andre Swift",stat:'rushYds',target:30,pre:.77,sd:25,label:"D'Andre Swift: 30+ rushing yards"},
@@ -83,10 +89,14 @@ const SINGLES=[
   {leg:'mon30',cost:149.99,pays:194.10},
   {leg:'swi30',cost:149.99,pays:191.71},
   {leg:'jac40',cost:149.99,pays:204.32},
-  {leg:'odu40',cost:150.00,pays:215.75}
+  {leg:'odu40',cost:150.00,pays:215.75},
+  {leg:'coo60',cost:150.00,pays:182.75},
+  {leg:'har3r',cost:150.00,pays:189.39}
 ];
 const COMBOS=[
-  {name:'4-pick combo (Odunze / Swift / Monangai / Jacobs)',cost:149.97,pays:479.69,legs:['odu30','swi30','mon30','jac40']}
+  {name:'4-pick combo (Odunze / Swift / Monangai / Jacobs)',cost:149.97,pays:479.69,legs:['odu30','swi30','mon30','jac40']},
+  {name:'3-pick combo (Kincaid / Harvey / Cook)',cost:149.97,pays:223.23,legs:['kin2r','har2r','coo50']},
+  {name:'2-pick combo (Harvey / Cook)',cost:299.93,pays:368.00,legs:['har2r','coo50']}
 ];
 const UNIT={under:'pts',passYds:'pass yds',rec:'catches',rushYds:'rush yds',recYds:'rec yds',rushAtt:'carries',td:'TD',int:'INT'};
 

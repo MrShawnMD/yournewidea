@@ -4,7 +4,7 @@
   {
    "id": "fri1225",
    "label": "Fri Dec 25",
-   "sub": "Christmas \u00b7 Packers @ Bears",
+   "sub": "Christmas \u00b7 Packers @ Bears, Bills @ Broncos",
    "link": "/christmas/"
   },
   {
@@ -2333,6 +2333,121 @@
       "stat": "rushingYards",
       "cat": "rushing",
       "target": 40
+     }
+    }
+   ]
+  },
+  {
+   "day": "fri1225",
+   "name": "James Cook III 60+ rushing yards",
+   "mkt": "Rushing Yards",
+   "game": "BUF @ DEN",
+   "espn": {
+    "event": "401873142",
+    "player": "James Cook III",
+    "stat": "rushingYards",
+    "cat": "rushing",
+    "target": 60
+   },
+   "cost": 150.0,
+   "pays": 182.75,
+   "r": "P"
+  },
+  {
+   "day": "fri1225",
+   "name": "RJ Harvey 3+ receptions",
+   "mkt": "Receptions",
+   "game": "BUF @ DEN",
+   "espn": {
+    "event": "401873142",
+    "player": "RJ Harvey",
+    "stat": "receptions",
+    "cat": "receiving",
+    "target": 3
+   },
+   "cost": 150.0,
+   "pays": 189.39,
+   "r": "P"
+  },
+  {
+   "day": "fri1225",
+   "name": "3-pick combo",
+   "cost": 149.97,
+   "pays": 223.23,
+   "r": "P",
+   "legs": [
+    {
+     "name": "Dalton Kincaid 2+ receptions",
+     "mkt": "Receptions",
+     "r": "P",
+     "game": "BUF @ DEN",
+     "espn": {
+      "event": "401873142",
+      "player": "Dalton Kincaid",
+      "stat": "receptions",
+      "cat": "receiving",
+      "target": 2
+     }
+    },
+    {
+     "name": "RJ Harvey 2+ receptions",
+     "mkt": "Receptions",
+     "r": "P",
+     "game": "BUF @ DEN",
+     "espn": {
+      "event": "401873142",
+      "player": "RJ Harvey",
+      "stat": "receptions",
+      "cat": "receiving",
+      "target": 2
+     }
+    },
+    {
+     "name": "James Cook III 50+ rushing yards",
+     "mkt": "Rushing Yards",
+     "r": "P",
+     "game": "BUF @ DEN",
+     "espn": {
+      "event": "401873142",
+      "player": "James Cook III",
+      "stat": "rushingYards",
+      "cat": "rushing",
+      "target": 50
+     }
+    }
+   ]
+  },
+  {
+   "day": "fri1225",
+   "name": "2-pick combo",
+   "cost": 299.93,
+   "pays": 368.0,
+   "r": "P",
+   "legs": [
+    {
+     "name": "RJ Harvey 2+ receptions",
+     "mkt": "Receptions",
+     "r": "P",
+     "game": "BUF @ DEN",
+     "espn": {
+      "event": "401873142",
+      "player": "RJ Harvey",
+      "stat": "receptions",
+      "cat": "receiving",
+      "target": 2
+     }
+    },
+    {
+     "name": "James Cook III 50+ rushing yards",
+     "mkt": "Rushing Yards",
+     "r": "P",
+     "game": "BUF @ DEN",
+     "espn": {
+      "event": "401873142",
+      "player": "James Cook III",
+      "stat": "rushingYards",
+      "cat": "rushing",
+      "target": 50
      }
     }
    ]
