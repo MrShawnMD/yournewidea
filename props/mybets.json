@@ -2,6 +2,12 @@
  "updated": "2026-12-21",
  "days": [
   {
+   "id": "sun1227",
+   "label": "Sun Dec 27",
+   "sub": "Week 17 \u00b7 Panthers @ Steelers, Browns @ Ravens",
+   "link": "/week17-bets/"
+  },
+  {
    "id": "fri1225",
    "label": "Fri Dec 25",
    "sub": "Christmas \u00b7 Packers @ Bears, Bills @ Broncos, Rams @ Seahawks",
@@ -2517,6 +2523,102 @@
       "stat": "rushingYards",
       "cat": "rushing",
       "target": 40
+     }
+    }
+   ]
+  },
+  {
+   "day": "sun1227",
+   "name": "Tetairoa McMillan 40+ receiving yards",
+   "mkt": "Receiving Yards",
+   "game": "CAR @ PIT",
+   "espn": {
+    "event": "401873144",
+    "player": "Tetairoa McMillan",
+    "stat": "receivingYards",
+    "cat": "receiving",
+    "target": 40
+   },
+   "cost": 149.99,
+   "pays": 193.08,
+   "r": "P"
+  },
+  {
+   "day": "sun1227",
+   "name": "Zay Flowers 50+ receiving yards",
+   "mkt": "Receiving Yards",
+   "game": "CLE @ BAL",
+   "espn": {
+    "event": "401873149",
+    "player": "Zay Flowers",
+    "stat": "receivingYards",
+    "cat": "receiving",
+    "target": 50
+   },
+   "cost": 99.99,
+   "pays": 136.53,
+   "r": "P"
+  },
+  {
+   "day": "sun1227",
+   "name": "Harold Fannin Jr. 30+ receiving yards",
+   "mkt": "Receiving Yards",
+   "game": "CLE @ BAL",
+   "espn": {
+    "event": "401873149",
+    "player": "Harold Fannin Jr.",
+    "stat": "receivingYards",
+    "cat": "receiving",
+    "target": 30
+   },
+   "cost": 149.99,
+   "pays": 191.71,
+   "r": "P"
+  },
+  {
+   "day": "sun1227",
+   "name": "3-pick combo",
+   "cost": 199.99,
+   "pays": 401.2,
+   "r": "P",
+   "legs": [
+    {
+     "name": "Tetairoa McMillan 40+ receiving yards",
+     "mkt": "Receiving Yards",
+     "r": "P",
+     "game": "CAR @ PIT",
+     "espn": {
+      "event": "401873144",
+      "player": "Tetairoa McMillan",
+      "stat": "receivingYards",
+      "cat": "receiving",
+      "target": 40
+     }
+    },
+    {
+     "name": "Zay Flowers 40+ receiving yards",
+     "mkt": "Receiving Yards",
+     "r": "P",
+     "game": "CLE @ BAL",
+     "espn": {
+      "event": "401873149",
+      "player": "Zay Flowers",
+      "stat": "receivingYards",
+      "cat": "receiving",
+      "target": 40
+     }
+    },
+    {
+     "name": "Harold Fannin Jr. 30+ receiving yards",
+     "mkt": "Receiving Yards",
+     "r": "P",
+     "game": "CLE @ BAL",
+     "espn": {
+      "event": "401873149",
+      "player": "Harold Fannin Jr.",
+      "stat": "receivingYards",
+      "cat": "receiving",
+      "target": 30
      }
     }
    ]
