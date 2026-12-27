@@ -4,7 +4,7 @@
   {
    "id": "sun1227",
    "label": "Sun Dec 27",
-   "sub": "Week 17 \u00b7 Panthers @ Steelers, Browns @ Ravens",
+   "sub": "Week 17 \u00b7 Panthers @ Steelers, Browns @ Ravens, 49ers @ Chiefs",
    "link": "/week17-bets/"
   },
   {
@@ -2618,6 +2618,75 @@
       "player": "Harold Fannin Jr.",
       "stat": "receivingYards",
       "cat": "receiving",
+      "target": 30
+     }
+    }
+   ]
+  },
+  {
+   "day": "sun1227",
+   "name": "No \u00b7 George Kittle 100+ receiving yards",
+   "mkt": "Receiving Yards",
+   "game": "SF @ KC",
+   "espn": {
+    "event": "401873153",
+    "player": "George Kittle",
+    "stat": "receivingYards",
+    "cat": "receiving",
+    "target": 100,
+    "no": true
+   },
+   "cost": 100.0,
+   "pays": 127.81,
+   "r": "P"
+  },
+  {
+   "day": "sun1227",
+   "name": "Christian McCaffrey 40+ rushing yards",
+   "mkt": "Rushing Yards",
+   "game": "SF @ KC",
+   "espn": {
+    "event": "401873153",
+    "player": "Christian McCaffrey",
+    "stat": "rushingYards",
+    "cat": "rushing",
+    "target": 40
+   },
+   "cost": 99.99,
+   "pays": 132.71,
+   "r": "P"
+  },
+  {
+   "day": "sun1227",
+   "name": "2-pick combo",
+   "cost": 199.94,
+   "pays": 292.09,
+   "r": "P",
+   "legs": [
+    {
+     "name": "No \u00b7 George Kittle 100+ receiving yards",
+     "mkt": "Receiving Yards",
+     "r": "P",
+     "game": "SF @ KC",
+     "espn": {
+      "event": "401873153",
+      "player": "George Kittle",
+      "stat": "receivingYards",
+      "cat": "receiving",
+      "target": 100,
+      "no": true
+     }
+    },
+    {
+     "name": "Christian McCaffrey 30+ rushing yards",
+     "mkt": "Rushing Yards",
+     "r": "P",
+     "game": "SF @ KC",
+     "espn": {
+      "event": "401873153",
+      "player": "Christian McCaffrey",
+      "stat": "rushingYards",
+      "cat": "rushing",
       "target": 30
      }
     }

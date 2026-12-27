@@ -70,10 +70,14 @@ h2{font-family:'Bricolage Grotesque',sans-serif;font-size:20px;margin:22px 0 10p
 <script>
 const GAMES={
   '401873144':{label:'CAR @ PIT · 1:00 PM'},
-  '401873149':{label:'CLE @ BAL · 1:00 PM'}
+  '401873149':{label:'CLE @ BAL · 1:00 PM'},
+  '401873153':{label:'SF @ KC · 4:25 PM'}
 };
 // pre = chance implied by the price paid; sd = typical full-game spread for that stat
 const LEGS={
+  kit100:{game:'401873153',player:'George Kittle',stat:'recYds',target:100,pre:.77,sd:30,no:true,label:'No · George Kittle: 100+ receiving yards'},
+  cmc30: {game:'401873153',player:'Christian McCaffrey',stat:'rushYds',target:30,pre:.85,sd:28,label:'Christian McCaffrey: 30+ rushing yards'},
+  cmc40: {game:'401873153',player:'Christian McCaffrey',stat:'rushYds',target:40,pre:.74,sd:28,label:'Christian McCaffrey: 40+ rushing yards'},
   mcm40: {game:'401873144',player:'Tetairoa McMillan',stat:'recYds',target:40,pre:.71,sd:28,label:'Tetairoa McMillan: 40+ receiving yards'},
   zay40: {game:'401873149',player:'Zay Flowers',      stat:'recYds',target:40,pre:.79,sd:28,label:'Zay Flowers: 40+ receiving yards'},
   zay50: {game:'401873149',player:'Zay Flowers',      stat:'recYds',target:50,pre:.72,sd:28,label:'Zay Flowers: 50+ receiving yards'},
@@ -82,10 +86,13 @@ const LEGS={
 const SINGLES=[
   {leg:'mcm40',cost:149.99,pays:193.08},
   {leg:'zay50',cost:99.99,pays:136.53},
-  {leg:'fan30',cost:149.99,pays:191.71}
+  {leg:'fan30',cost:149.99,pays:191.71},
+  {leg:'kit100',cost:100.00,pays:127.81},
+  {leg:'cmc40',cost:99.99,pays:132.71}
 ];
 const COMBOS=[
-  {name:'3-pick combo (McMillan / Flowers / Fannin)',cost:199.99,pays:401.20,legs:['mcm40','zay40','fan30']}
+  {name:'3-pick combo (McMillan / Flowers / Fannin)',cost:199.99,pays:401.20,legs:['mcm40','zay40','fan30']},
+  {name:'2-pick combo (Kittle under 100 / McCaffrey 30+)',cost:199.94,pays:292.09,legs:['kit100','cmc30']}
 ];
 const UNIT={under:'pts',passYds:'pass yds',rec:'catches',rushYds:'rush yds',recYds:'rec yds',rushAtt:'carries',td:'TD',int:'INT'};
 
