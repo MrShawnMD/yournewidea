@@ -2,6 +2,12 @@
  "updated": "2026-12-21",
  "days": [
   {
+   "id": "mon1228",
+   "label": "Mon Dec 28",
+   "sub": "Monday Night Football \u00b7 Giants @ Lions",
+   "link": "/mnf-week17/"
+  },
+  {
    "id": "sun1227",
    "label": "Sun Dec 27",
    "sub": "Week 17 \u00b7 Panthers @ Steelers, Browns @ Ravens, 49ers @ Chiefs",
@@ -2687,6 +2693,101 @@
       "player": "Christian McCaffrey",
       "stat": "rushingYards",
       "cat": "rushing",
+      "target": 30
+     }
+    }
+   ]
+  },
+  {
+   "day": "mon1228",
+   "name": "Jameson Williams 30+ receiving yards",
+   "mkt": "Receiving Yards",
+   "game": "NYG @ DET",
+   "espn": {
+    "event": "401873155",
+    "player": "Jameson Williams",
+    "stat": "receivingYards",
+    "cat": "receiving",
+    "target": 30
+   },
+   "cost": 100.0,
+   "pays": 119.06,
+   "r": "P"
+  },
+  {
+   "day": "mon1228",
+   "name": "Detroit 2+ sacks",
+   "mkt": "Team Sacks",
+   "game": "NYG @ DET",
+   "cost": 99.99,
+   "pays": 123.84,
+   "r": "P"
+  },
+  {
+   "day": "mon1228",
+   "name": "Detroit 3+ sacks",
+   "mkt": "Team Sacks",
+   "game": "NYG @ DET",
+   "cost": 100.0,
+   "pays": 164.76,
+   "r": "P"
+  },
+  {
+   "day": "mon1228",
+   "name": "4-pick combo",
+   "cost": 149.98,
+   "pays": 256.74,
+   "r": "P",
+   "legs": [
+    {
+     "name": "Jahmyr Gibbs 2+ receptions",
+     "mkt": "Receptions",
+     "r": "P",
+     "game": "NYG @ DET",
+     "espn": {
+      "event": "401873155",
+      "player": "Jahmyr Gibbs",
+      "stat": "receptions",
+      "cat": "receiving",
+      "target": 2
+     }
+    },
+    {
+     "name": "Sam LaPorta 2+ receptions",
+     "mkt": "Receptions",
+     "r": "P",
+     "game": "NYG @ DET",
+     "espn": {
+      "event": "401873155",
+      "player": "Sam LaPorta",
+      "stat": "receptions",
+      "cat": "receiving",
+      "target": 2
+     }
+    },
+    {
+     "name": "Isaiah Likely 3+ receptions",
+     "mkt": "Receptions",
+     "r": "P",
+     "game": "NYG @ DET",
+     "espn": {
+      "event": "401873155",
+      "player": "Isaiah Likely",
+      "stat": "receptions",
+      "cat": "receiving",
+      "target": 3
+     }
+    },
+    {
+     "name": "Jameson Williams 30+ receiving yards",
+     "mkt": "Receiving Yards",
+     "r": "P",
+     "game": "NYG @ DET",
+     "espn": {
+      "event": "401873155",
+      "player": "Jameson Williams",
+      "stat": "receivingYards",
+      "cat": "receiving",
       "target": 30
      }
     }
