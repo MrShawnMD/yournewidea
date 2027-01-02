@@ -166,7 +166,7 @@
     "rb_ypc": 4.45,
     "rb_ypc_rank": 9,
     "rb_rush_ypg": 105.9,
-    "rb_rush_ypg_rank": 8
+    "rb_rush_ypg_rank": 9
    }
   },
   "BAL": {
@@ -175,7 +175,7 @@
    "offense": {
     "rush_rate": 0.472,
     "rush_rate_label": "run-heavy",
-    "r_rush": 0.085,
+    "r_rush": 0.104,
     "r_rush_label": "matchup-neutral",
     "r_script": 0.15,
     "r_script_label": "script-neutral",
@@ -418,7 +418,7 @@
     "rb_ypc": 4.84,
     "rb_ypc_rank": 3,
     "rb_rush_ypg": 103.7,
-    "rb_rush_ypg_rank": 10
+    "rb_rush_ypg_rank": 11
    }
   },
   "CHI": {
@@ -668,9 +668,9 @@
    },
    "defense": {
     "rb_ypc": 4.61,
-    "rb_ypc_rank": 5,
+    "rb_ypc_rank": 6,
     "rb_rush_ypg": 101.9,
-    "rb_rush_ypg_rank": 12
+    "rb_rush_ypg_rank": 13
    }
   },
   "DAL": {
@@ -679,7 +679,7 @@
    "offense": {
     "rush_rate": 0.429,
     "rush_rate_label": "balanced",
-    "r_rush": -0.292,
+    "r_rush": -0.273,
     "r_rush_label": "matchup-neutral",
     "r_script": 0.531,
     "r_script_label": "runs to protect a lead",
@@ -753,7 +753,7 @@
    "defense": {
     "rb_ypc": 4.86,
     "rb_ypc_rank": 1,
-    "rb_rush_ypg": 121.6,
+    "rb_rush_ypg": 119.4,
     "rb_rush_ypg_rank": 1
    }
   },
@@ -1015,7 +1015,7 @@
    "offense": {
     "rush_rate": 0.394,
     "rush_rate_label": "balanced",
-    "r_rush": 0.363,
+    "r_rush": 0.389,
     "r_rush_label": "attacks soft run fronts",
     "r_script": 0.55,
     "r_script_label": "runs to protect a lead",
@@ -1171,10 +1171,10 @@
     ]
    },
    "defense": {
-    "rb_ypc": 4.53,
-    "rb_ypc_rank": 6,
-    "rb_rush_ypg": 101.1,
-    "rb_rush_ypg_rank": 13
+    "rb_ypc": 4.63,
+    "rb_ypc_rank": 5,
+    "rb_rush_ypg": 106.6,
+    "rb_rush_ypg_rank": 8
    }
   },
   "JAX": {
@@ -1183,7 +1183,7 @@
    "offense": {
     "rush_rate": 0.494,
     "rush_rate_label": "run-heavy",
-    "r_rush": -0.146,
+    "r_rush": -0.109,
     "r_rush_label": "matchup-neutral",
     "r_script": 0.814,
     "r_script_label": "runs to protect a lead",
@@ -1267,7 +1267,7 @@
    "offense": {
     "rush_rate": 0.446,
     "rush_rate_label": "balanced, run-leaning",
-    "r_rush": 0.425,
+    "r_rush": 0.401,
     "r_rush_label": "attacks soft run fronts",
     "r_script": 0.368,
     "r_script_label": "runs to protect a lead",
@@ -1426,7 +1426,7 @@
     "rb_ypc": 4.01,
     "rb_ypc_rank": 21,
     "rb_rush_ypg": 103.5,
-    "rb_rush_ypg_rank": 11
+    "rb_rush_ypg_rank": 12
    }
   },
   "LAR": {
@@ -1603,7 +1603,7 @@
    "offense": {
     "rush_rate": 0.471,
     "rush_rate_label": "run-heavy",
-    "r_rush": -0.086,
+    "r_rush": -0.091,
     "r_rush_label": "matchup-neutral",
     "r_script": 0.433,
     "r_script_label": "runs to protect a lead",
@@ -1687,7 +1687,7 @@
    "offense": {
     "rush_rate": 0.446,
     "rush_rate_label": "balanced, run-leaning",
-    "r_rush": 0.765,
+    "r_rush": 0.772,
     "r_rush_label": "attacks soft run fronts",
     "r_script": 0.189,
     "r_script_label": "script-neutral",
@@ -1939,7 +1939,7 @@
    "offense": {
     "rush_rate": 0.475,
     "rush_rate_label": "run-heavy",
-    "r_rush": 0.543,
+    "r_rush": 0.545,
     "r_rush_label": "attacks soft run fronts",
     "r_script": 0.097,
     "r_script_label": "script-neutral",
@@ -2098,7 +2098,7 @@
     "rb_ypc": 4.39,
     "rb_ypc_rank": 11,
     "rb_rush_ypg": 105.1,
-    "rb_rush_ypg_rank": 9
+    "rb_rush_ypg_rank": 10
    }
   },
   "PHI": {
@@ -2107,7 +2107,7 @@
    "offense": {
     "rush_rate": 0.424,
     "rush_rate_label": "balanced",
-    "r_rush": -0.536,
+    "r_rush": -0.539,
     "r_rush_label": "ignores the matchup",
     "r_script": 0.483,
     "r_script_label": "runs to protect a lead",
@@ -2191,7 +2191,7 @@
    "offense": {
     "rush_rate": 0.427,
     "rush_rate_label": "balanced",
-    "r_rush": 0.095,
+    "r_rush": 0.091,
     "r_rush_label": "matchup-neutral",
     "r_script": 0.734,
     "r_script_label": "runs to protect a lead",
@@ -2527,7 +2527,7 @@
    "offense": {
     "rush_rate": 0.44,
     "rush_rate_label": "balanced, run-leaning",
-    "r_rush": -0.027,
+    "r_rush": -0.015,
     "r_rush_label": "matchup-neutral",
     "r_script": 0.242,
     "r_script_label": "script-neutral",
@@ -2611,7 +2611,7 @@
    "offense": {
     "rush_rate": 0.468,
     "rush_rate_label": "balanced, run-leaning",
-    "r_rush": 0.151,
+    "r_rush": 0.13,
     "r_rush_label": "matchup-neutral",
     "r_script": 0.316,
     "r_script_label": "script-neutral",
