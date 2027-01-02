@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en" style="--accent:#6E6BFF">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Thank you — Your download | Your New Idea</title>
+<meta name="description" content="Download your music.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://yournewidea.com/music/thanks/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Your New Idea">
+<meta property="og:title" content="Thank you — Your download | Your New Idea">
+<meta property="og:description" content="Download your music.">
+<meta property="og:url" content="https://yournewidea.com/music/thanks/">
+<meta property="og:image" content="https://yournewidea.com/img/buildpro.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0A0B10">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/music/assets/music.css">
+
+</head>
+<body>
+<a class="sr" href="#main">Skip to content</a>
+<header><div class="wrap hbar">
+  <a class="logo" href="/"><svg viewBox="0 0 28 28" aria-hidden="true"><defs><radialGradient id="lg" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#C9C8FF"/><stop offset=".55" stop-color="#6E6BFF"/><stop offset="1" stop-color="#3B38C9"/></radialGradient></defs><circle cx="14" cy="14" r="12" fill="url(#lg)"/><path d="M10.5 15.5L14 11l3.5 4.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Your New Idea</a>
+  <nav class="hnav" aria-label="Main">
+    <a class="hide-sm" href="/">Websites</a>
+    <a href="/music/" aria-current="page"><span class="long">Music &amp; AI Creations</span><span class="short">Music</span></a>
+    <button class="cartbtn" id="cartOpen" type="button" aria-label="Open cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>Cart <span class="n" id="cartN" hidden>0</span></button>
+  </nav>
+</div></header>
+<main id="main" data-song="">
+<div class="wrap thanks">
+  <h1>Thank you. Your music is ready.</h1>
+  <p>Your download buttons are below. We also sent them to your email, so you can come back to them later.</p>
+  <div class="dl" id="dl"><p class="small">Confirming your payment…</p></div>
+  <p style="margin-top:32px"><a href="/music/">Back to all songs</a></p>
+</div>
+</main>
+<footer><div class="wrap">
+  <span>© 2027 Your New Idea, Sarasota, Florida</span>
+  <span><a href="/music/">Music</a> &nbsp; <a href="/privacy/">Privacy</a> &nbsp; <a href="mailto:shawn@globalwheelsource.com">Contact</a></span>
+</div></footer>
+
+<div class="mini" id="mini" role="region" aria-label="Now playing">
+  <div class="in">
+    <button class="play" id="miniPlay" type="button" aria-pressed="false" aria-label="Play"><svg class="go" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><svg class="pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
+    <a class="now" id="miniLink" href="/music/"><img id="miniArt" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt=""><span><b id="miniTitle"></b><small id="miniSub">Preview</small></span></a>
+    <div class="seek"><span id="miniCur">0:00</span><input id="miniSeek" type="range" min="0" max="1" step="0.1" value="0" aria-label="Seek within preview"><span id="miniDur">0:00</span></div>
+    <label class="vol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg><span class="sr">Volume</span><input id="miniVol" type="range" min="0" max="1" step="0.05" value="0.9"></label>
+  </div>
+</div>
+
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="cartH">
+  <div class="scrim"></div>
+  <div class="panel">
+    <div class="top"><h2 id="cartH">Your cart</h2><button class="x" type="button" aria-label="Close cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="items" id="cartItems"></div>
+    <div class="foot" id="cartFoot" hidden>
+      <p class="small">Want to add a little extra to support the music? Totally optional.</p>
+      <div class="tips"><button type="button" data-tip="1" aria-pressed="false">+$1</button><button type="button" data-tip="3" aria-pressed="false">+$3</button><button type="button" data-tip="5" aria-pressed="false">+$5</button></div>
+      <div class="tot"><span>Total</span><span id="cartTotal">$0.00</span></div>
+      <p class="saving" id="cartSave"></p>
+      <p class="small" id="cartHint"></p>
+      <button class="btn buy" id="cartCheckout" type="button">Checkout</button>
+      <p class="small" style="margin-top:10px">No account needed. Pay with card, Apple Pay or Google Pay. Your download starts right after payment.</p>
+      <p class="msg" id="cartMsg" role="status"></p>
+    </div>
+  </div>
+</div>
+<script src="/music/assets/music.js" defer></script>
+</body>
+</html>
